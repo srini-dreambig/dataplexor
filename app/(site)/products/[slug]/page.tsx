@@ -77,7 +77,7 @@ export default async function ProductPage({
           <PageHero
             path={`/products/${product.slug}`}
             crumbs={crumbs}
-            label={<ProductLockup slug={product.slug} name={product.name} size="md" />}
+            label={<ProductLockup slug={product.slug} name={product.name} size="md" dark />}
             title={product.headline}
             lead={product.summary}
             actions={

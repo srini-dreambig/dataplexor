@@ -28,7 +28,7 @@ export async function ProductRichPage({
       <PageHero
         path={`/products/${product.slug}`}
         crumbs={crumbs}
-        label={<ProductLockup slug={product.slug} name={product.name} size="md" />}
+        label={<ProductLockup slug={product.slug} name={product.name} size="md" dark />}
         title={page.hero.title}
         lead={page.hero.subtitle}
         actions={

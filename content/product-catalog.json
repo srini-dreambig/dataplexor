@@ -388,6 +388,36 @@
     "scope": []
   },
   {
+    "slug": "semora",
+    "name": "Semora",
+    "tag": "Conversational BI",
+    "status": "",
+    "headline": "Ask your data in plain language, inside Databricks.",
+    "summary": "Semora is conversational BI that works within Databricks. A semantic layer and your business context sit behind every question, so answers use the definitions your organisation has agreed.",
+    "description": "Asking a question of data is easy. Getting an answer that means the same thing to finance as it does to sales is the hard part. Semora puts a semantic layer and business context between the question and the data, and it runs where the data already lives: inside Databricks.",
+    "capabilities": [
+      {
+        "title": "Questions in plain language",
+        "body": "People ask in their own words and get an answer, without writing a query or waiting for a report."
+      },
+      {
+        "title": "A semantic layer",
+        "body": "Metrics and terms are defined once, so the same question gets the same answer whoever asks it."
+      },
+      {
+        "title": "Context behind every answer",
+        "body": "Business context travels with the question, so an answer reflects how your organisation actually uses its terms."
+      },
+      {
+        "title": "Works within Databricks",
+        "body": "Semora runs in the Databricks environment you already have, on the data where it lives."
+      }
+    ],
+    "stats": [],
+    "scope": [],
+    "faqs": []
+  },
+  {
     "slug": "nimblis",
     "name": "Nimblis",
     "tag": "Streaming data reliability",

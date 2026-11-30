@@ -44,7 +44,7 @@ Notes:
 | Home | `/` |
 | Solutions | `/solutions/data-analytics`, `/solutions/ai`, `/solutions/agentic-ai`, `/solutions/app-building`, `/solutions/product-building` |
 | Industries | `/industries` + retail, banking, insurance, healthcare, manufacturing, telecom-media |
-| Products | `/products` + plexusqual, plexuspact, plexuscore, plexusiq, nimblis, caro |
+| Products | `/products` + plexusqual, plexuspact, plexuscore, plexusiq, semora, nimblis, caro |
 | Services & Consulting | `/services` (Consulting, Engineering, Managed) |
 | Insights (blog) | `/insights`, `/insights/[slug]` |
 | Company | `/company/about`, `/company/leadership`, `/company/careers`, `/company/contact` |
@@ -100,7 +100,7 @@ Static navigation and the coded defaults for solutions, industries and company p
 - **Photography** (`lib/photos.ts`, `public/photos/`): one Pexels photograph per page, keyed by path and shown by `PageHero` when given a `path`; sources are in `public/photos/CREDITS.md`
 - **Abstract plates** (`components/Motif.tsx`): five flat geometric compositions, one per step of the story
 - **Story** (`lib/story.ts`, `components/story.tsx`): the site reads in seven parts; every hero names its part and every page ends with a hand-off to the next page in reading order
-- **Product marks** (`components/ProductLogo.tsx`, `public/brand/<slug>/mark.svg`): shown in the menu, catalogue and product heroes; a product without artwork gets a serif monogram
+- **Product marks** (`components/ProductLogo.tsx`, `public/brand/<slug>/mark.svg`): one system, each mark drawn from a ring and a bar at a single weight in the brand blue with one lighter accent piece. Shown in the menu, catalogue and product heroes; a product without a mark gets a serif initial
 - **Logo**: brand mark SVG (`components/Logo.tsx`, `public/logo.svg`, favicon at `app/icon.svg`), rendered in any color via `currentColor`
 
 ## Products
