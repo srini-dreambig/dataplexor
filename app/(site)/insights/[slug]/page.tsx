@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPost, getPosts, getSettings, readingTime } from "@/lib/content";
+import { getPost, getPosts, getSettings } from "@/lib/content";
 import { Markdown } from "@/lib/markdown";
-import { Container, ArrowIcon } from "@/components/ui";
+import { Container, Label, Section } from "@/components/ui";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
-import { CtaBanner, InsightCard } from "@/components/sections";
-import { WaveBackground } from "@/components/WaveBackground";
+import { Breadcrumbs, CtaBanner, InsightCard, PostMeta } from "@/components/sections";
 
 type Params = { slug: string };
 
@@ -45,7 +43,7 @@ export default async function InsightPage({
     .filter((p) => p.slug !== post.slug)
     .slice(0, 3);
 
-  const date = new Date(post.date + "T00:00:00").toLocaleDateString("en-US", {
+  const date = new Date(post.date + "T00:00:00").toLocaleDateString("en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -75,105 +73,85 @@ export default async function InsightPage({
           { name: post.title, path: `/insights/${post.slug}` },
         ])}
       />
-      <section className="relative isolate text-white">
-        {post.cover ? (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={post.cover}
-              alt=""
-              className="absolute inset-0 -z-10 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 -z-10 bg-ink/70" />
-          </>
-        ) : (
-          <WaveBackground variant="calm" idPrefix="insight-hero" />
-        )}
-        <Container className="relative py-20 sm:py-28">
-          <Link
-            href="/insights"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-teal hover:text-white"
-          >
-            <span className="inline-block rotate-[225deg]">
-              <ArrowIcon />
-            </span>
-            All insights
-          </Link>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
-            {post.category}
-          </p>
-          <h1 className="mt-4 max-w-4xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-            {post.title}
-          </h1>
-          <p className="mt-6 text-sm text-white/70">
-            {post.author} · {date} · {readingTime(post.body)} min read
-          </p>
+      <section className="border-b border-rule bg-sand">
+        <Container className="pb-14 pt-10 lg:pb-20">
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Insights", href: "/insights" },
+              { name: post.category },
+            ]}
+          />
+          <div className="mt-12 max-w-[60rem] lg:mt-16">
+            <PostMeta post={post} />
+            <h1 className="display display-1 mt-7 !text-[clamp(2.25rem,1.4rem+3.4vw,4rem)]">
+              {post.title}
+            </h1>
+            <p className="mt-8 text-[16px] text-ink-soft">
+              By <span className="text-ink">{post.author}</span> · {date}
+            </p>
+          </div>
         </Container>
+        {post.cover ? (
+          <Container className="pb-14">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.cover} alt="" className="aspect-[21/9] w-full object-cover" />
+          </Container>
+        ) : null}
       </section>
 
-      <section>
-        <Container className="py-16 sm:py-20">
-          <div className="mx-auto max-w-3xl">
-            <p className="text-xl font-medium leading-relaxed text-ink">
-              {post.excerpt}
-            </p>
+      <Section tone="white">
+        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
+          <aside className="lg:col-span-4">
             {post.takeaways?.length ? (
-              <aside className="mt-10 rounded-2xl border-l-4 border-brand bg-brand-soft p-7 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
-                  Key takeaways
-                </p>
-                <ul className="mt-4 space-y-3">
+              <div className="lg:sticky lg:top-32">
+                <Label>Key takeaways</Label>
+                <ul>
                   {post.takeaways.map((t) => (
-                    <li key={t} className="flex gap-3 text-[15px] leading-relaxed text-ink">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                    <li
+                      key={t}
+                      className="flex gap-4 border-b border-rule py-4 text-[15.5px] leading-relaxed text-ink"
+                    >
+                      <span className="mt-[0.6em] h-1.5 w-1.5 flex-none bg-brand" aria-hidden />
                       {t}
                     </li>
                   ))}
                 </ul>
-              </aside>
+              </div>
             ) : null}
-            <div className="prose-dpx mt-8">
+          </aside>
+          <article className="lg:col-span-7 lg:col-start-6">
+            <p className="display display-3 text-ink">{post.excerpt}</p>
+            <div className="prose-dpx mt-10">
               <Markdown text={post.body} />
             </div>
-            <div className="mt-12 flex items-center gap-4 rounded-2xl bg-mist p-6">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold text-white">
-                {post.author
-                  .split(/\s+/)
-                  .filter(Boolean)
-                  .slice(0, 2)
-                  .map((w) => w[0]?.toUpperCase() ?? "")
-                  .join("")}
-              </span>
-              <div>
-                <p className="font-bold text-ink">{post.author}</p>
-                <p className="mt-0.5 text-sm text-ink-soft">
-                  {post.authorRole ||
-                    "Research and field perspectives from the practitioners who design, build and run these systems for our clients."}
-                </p>
-              </div>
+            <div className="mt-14 border-t border-ink pt-6">
+              <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-muted">
+                Written by
+              </p>
+              <p className="mt-3 text-[19px] text-ink">{post.author}</p>
+              {post.authorRole ? (
+                <p className="mt-1 text-[15.5px] text-ink-soft">{post.authorRole}</p>
+              ) : null}
             </div>
-          </div>
-        </Container>
-      </section>
+          </article>
+        </div>
+      </Section>
 
       {related.length > 0 ? (
-        <section className="bg-mist">
-          <Container className="py-16 sm:py-20">
-            <h2 className="text-2xl font-bold tracking-tight text-brand sm:text-3xl">
-              Keep reading
-            </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {related.map((p) => (
-                <InsightCard key={p.slug} post={p} />
-              ))}
-            </div>
-          </Container>
-        </section>
+        <Section>
+          <Label>Keep reading</Label>
+          <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
+            {related.map((p) => (
+              <InsightCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </Section>
       ) : null}
 
       <CtaBanner
-        title="Discuss this research with our team"
-        body="We're happy to walk through the findings and what they mean for your organization."
+        title="Want to talk through this article?"
+        body="We are glad to walk through it and what it means for your organisation."
       />
     </>
   );

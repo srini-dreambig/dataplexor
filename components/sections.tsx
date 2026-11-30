@@ -1,155 +1,314 @@
 import Link from "next/link";
-import { Container, Eyebrow, PillButton, ArrowIcon } from "@/components/ui";
-import { WaveBackground, type WaveVariant } from "@/components/WaveBackground";
+import React from "react";
+import {
+  Arrow,
+  ArrowBox,
+  Button,
+  Container,
+  Label,
+  Section,
+  SectionHead,
+  formatDate,
+} from "@/components/ui";
+import type { Post } from "@/lib/content";
+import { readingTime } from "@/lib/content";
+import type { Product } from "@/lib/site";
 import { getSections } from "@/lib/sitecontent";
-import { MarkBackdrop } from "@/components/Logo";
-import { ConceptArt, conceptForCategory, IllustrationCard } from "@/components/ConceptArt";
-import { readingTime, type Post } from "@/lib/content";
 
+/* ------------------------------------------------------------------ */
+/* Page hero                                                          */
+/* ------------------------------------------------------------------ */
+
+export type Crumb = { name: string; href?: string };
+
+export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-muted">
+        {items.map((item, i) => (
+          <li key={item.name} className="flex items-center gap-2.5">
+            {i > 0 ? <span aria-hidden>/</span> : null}
+            {item.href ? (
+              <Link href={item.href} className="underline-offset-4 hover:text-ink hover:underline">
+                {item.name}
+              </Link>
+            ) : (
+              <span className="text-ink" aria-current="page">
+                {item.name}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/**
+ * Inner-page hero. Sand ground, breadcrumb, serif title; an optional
+ * `aside` takes the right-hand columns on wide screens.
+ */
 export function PageHero({
+  crumbs,
+  label,
   title,
-  subtitle,
+  lead,
   actions,
+  aside,
   compact = false,
-  wave = "flow",
-  bgImage,
 }: {
-  /** Accepted for backward compatibility but no longer rendered. */
-  eyebrow?: string;
-  title: string;
-  subtitle?: string;
+  crumbs?: Crumb[];
+  label?: string;
+  title: React.ReactNode;
+  lead?: React.ReactNode;
   actions?: React.ReactNode;
+  aside?: React.ReactNode;
   compact?: boolean;
-  wave?: WaveVariant;
-  /** subject artwork rendered as the full hero background */
-  bgImage?: string;
 }) {
   return (
-    <section className="relative isolate text-white">
-      <WaveBackground variant={wave} image={bgImage} idPrefix={`hero-${wave}`} />
-      <Container
-        className={`relative ${compact ? "py-20 sm:py-24" : "py-24 sm:py-32"}`}
-      >
-        <h1 className="max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-          {title}
-        </h1>
-        {subtitle ? (
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
-            {subtitle}
-          </p>
-        ) : null}
-        {actions ? (
-          <div className="mt-9 flex flex-wrap items-center gap-4">{actions}</div>
-        ) : null}
-      </Container>
-    </section>
-  );
-}
-
-export function CtaBanner({
-  title = "Ready to put your data to work?",
-  body = "Talk to our team about your data, AI and agentic ambitions — and how to get there faster.",
-  ctaLabel = "Get in touch",
-  ctaHref = "/company/contact",
-}: {
-  title?: string;
-  body?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
-}) {
-  return (
-    <section className="relative overflow-hidden bg-brand text-white">
-      <MarkBackdrop
-        className="right-[-4%] top-1/2 h-[230%] -translate-y-1/2"
-        opacity={0.09}
-      />
-      <Container className="relative flex flex-col items-start gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {title}
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-white/85">{body}</p>
+    <section className="border-b border-rule bg-sand">
+      <Container className={compact ? "pb-14 pt-10 lg:pb-16" : "pb-16 pt-10 lg:pb-24"}>
+        {crumbs ? <Breadcrumbs items={crumbs} /> : null}
+        <div className={`grid gap-x-12 gap-y-12 lg:grid-cols-12 ${crumbs ? "mt-12 lg:mt-16" : ""}`}>
+          <div className={aside ? "lg:col-span-7" : "lg:col-span-9"}>
+            {label ? <Label rule={false}>{label}</Label> : null}
+            <h1 className={`display ${compact ? "display-2" : "display-1"} ${label ? "mt-6" : ""}`}>
+              {title}
+            </h1>
+            {lead ? (
+              <p className="mt-7 max-w-[46rem] text-[19px] leading-[1.6] text-ink-soft">
+                {lead}
+              </p>
+            ) : null}
+            {actions ? <div className="mt-10 flex flex-wrap gap-3">{actions}</div> : null}
+          </div>
+          {aside ? <div className="lg:col-span-4 lg:col-start-9">{aside}</div> : null}
         </div>
-        <PillButton href={ctaHref} variant="teal" className="shrink-0">
-          {ctaLabel}
-        </PillButton>
       </Container>
     </section>
   );
 }
 
-export function InsightCard({ post, featured = false }: { post: Post; featured?: boolean }) {
-  const date = new Date(post.date + "T00:00:00").toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+/* ------------------------------------------------------------------ */
+/* Lists and grids                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Hairline grid of text cells. Cells share their rules, so the grid reads
+ * as one ruled table rather than a row of floating cards.
+ */
+export function CellGrid({
+  items,
+  columns = 3,
+  dark = false,
+  numbered = false,
+}: {
+  items: { title: string; body: string; kicker?: string }[];
+  columns?: 2 | 3 | 4;
+  dark?: boolean;
+  numbered?: boolean;
+}) {
+  const cols = {
+    2: "sm:grid-cols-2",
+    3: "sm:grid-cols-2 lg:grid-cols-3",
+    4: "sm:grid-cols-2 lg:grid-cols-4",
+  }[columns];
+  const rule = dark ? "border-white/18" : "border-rule";
+  return (
+    <ul className={`grid border-l border-t ${rule} ${cols}`}>
+      {items.map((item, i) => (
+        <li key={item.title} className={`border-b border-r p-7 lg:p-8 ${rule}`}>
+          {numbered || item.kicker ? (
+            <p
+              className={`figures text-[13px] font-medium uppercase tracking-[0.09em] ${
+                dark ? "text-white/55" : "text-brand"
+              }`}
+            >
+              {item.kicker ?? String(i + 1).padStart(2, "0")}
+            </p>
+          ) : null}
+          <h3
+            className={`text-[19px] font-medium leading-snug tracking-[-0.012em] ${
+              numbered || item.kicker ? "mt-5" : ""
+            }`}
+          >
+            {item.title}
+          </h3>
+          <p
+            className={`mt-3 text-[15.5px] leading-relaxed ${
+              dark ? "text-white/70" : "text-ink-soft"
+            }`}
+          >
+            {item.body}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Full-width linked rows: index, serif title, description, arrow tile. */
+export function LinkRows({
+  items,
+}: {
+  items: { href: string; title: string; body?: string; meta?: string }[];
+}) {
+  return (
+    <ul className="border-t border-rule">
+      {items.map((item, i) => (
+        <li key={item.href} className="border-b border-rule">
+          <Link
+            href={item.href}
+            className="group grid items-center gap-x-8 gap-y-2 py-7 transition-colors hover:bg-sand/70 md:grid-cols-12 lg:py-8"
+          >
+            <span className="figures text-[14px] text-muted md:col-span-1 md:pl-2">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="display display-3 md:col-span-4 group-hover:text-brand">
+              {item.title}
+            </span>
+            <span className="text-[16px] leading-relaxed text-ink-soft md:col-span-5">
+              {item.body}
+            </span>
+            <span className="flex items-center gap-5 md:col-span-2 md:justify-end md:pr-2">
+              {item.meta ? (
+                <span className="text-[13px] uppercase tracking-[0.09em] text-muted">
+                  {item.meta}
+                </span>
+              ) : null}
+              <ArrowBox />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Plain bulleted list with square markers. */
+export function CheckList({ items, dark = false }: { items: string[]; dark?: boolean }) {
+  return (
+    <ul className={`border-t ${dark ? "border-white/18" : "border-rule"}`}>
+      {items.map((item) => (
+        <li
+          key={item}
+          className={`flex gap-4 border-b py-4 text-[16px] leading-relaxed ${
+            dark ? "border-white/18 text-white/85" : "border-rule text-ink"
+          }`}
+        >
+          <span
+            className={`mt-[0.6em] h-1.5 w-1.5 flex-none ${dark ? "bg-white" : "bg-brand"}`}
+            aria-hidden
+          />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Products                                                           */
+/* ------------------------------------------------------------------ */
+
+export function StatusTag({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <span
+      className={`inline-flex h-6 items-center border px-2 text-[12px] font-medium uppercase tracking-[0.07em] ${
+        dark ? "border-white/40 text-white" : "border-ink/25 text-ink-soft"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function ProductGrid({ products }: { products: Product[] }) {
+  return (
+    <ul className="grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((product) => (
+        <li key={product.slug} className="border-b border-r border-rule">
+          <Link
+            href={`/products/${product.slug}`}
+            className="group flex h-full flex-col p-7 transition-colors hover:bg-white lg:p-9"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+                {product.tag}
+              </p>
+              {product.status ? <StatusTag>{product.status}</StatusTag> : null}
+            </div>
+            <h3 className="display mt-10 text-[34px] leading-none">{product.name}</h3>
+            <p className="mt-5 text-[16px] leading-relaxed text-ink-soft">{product.summary}</p>
+            <div className="mt-auto flex items-center justify-between pt-9">
+              <span className="text-[15px] font-medium text-ink group-hover:text-brand">
+                View product
+              </span>
+              <ArrowBox />
+            </div>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Insights                                                           */
+/* ------------------------------------------------------------------ */
+
+export function PostMeta({ post, dark = false }: { post: Post; dark?: boolean }) {
+  return (
+    <p
+      className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] uppercase tracking-[0.09em] ${
+        dark ? "text-white/60" : "text-muted"
+      }`}
+    >
+      <span className={dark ? "text-white" : "text-brand"}>{post.category}</span>
+      <span aria-hidden>·</span>
+      <time dateTime={post.date} className="figures">
+        {formatDate(post.date, "short")}
+      </time>
+      <span aria-hidden>·</span>
+      <span>{readingTime(post.body)} min read</span>
+    </p>
+  );
+}
+
+/** Compact article entry, used in lists and "keep reading" rows. */
+export function InsightCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/insights/${post.slug}`}
-      className={`card-hover group flex flex-col overflow-hidden rounded-2xl border border-line bg-white ${
-        featured ? "sm:col-span-2" : ""
-      }`}
+      className="group flex h-full flex-col border-t border-ink pt-6"
     >
-      <div
-        className={`relative overflow-hidden ${
-          featured ? "aspect-[24/9]" : "aspect-[16/9]"
-        }`}
-      >
-        {post.cover ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={post.cover}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-            loading="lazy"
-            draggable={false}
-          />
-        ) : (
-          <ConceptArt
-            concept={conceptForCategory(post.category)}
-            className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:scale-[1.04]"
-          />
-        )}
-      </div>
-      <div className={`flex flex-1 flex-col p-6 ${featured ? "sm:p-8" : "sm:p-7"}`}>
-        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
-          <span>{post.category}</span>
-          <span className="h-1 w-1 rounded-full bg-line" />
-          <span className="font-medium normal-case tracking-normal text-ink-soft">
-            {date} · {readingTime(post.body)} min read
-          </span>
-        </div>
-        <h3
-          className={`mt-3.5 font-bold tracking-tight text-ink group-hover:text-brand ${
-            featured ? "text-2xl sm:text-3xl" : "text-xl"
-          }`}
-        >
-          {post.title}
-        </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-soft">
-          {post.excerpt}
-        </p>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-          <span className="truncate text-sm font-medium text-ink-soft">
-            {post.author}
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand">
-            Read more <ArrowIcon />
-          </span>
-        </div>
-      </div>
+      <PostMeta post={post} />
+      <h3 className="display mt-5 text-[26px] leading-[1.18] group-hover:text-brand">
+        {post.title}
+      </h3>
+      <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">{post.excerpt}</p>
+      <span className="mt-auto flex items-center gap-2.5 pt-7 text-[15px] font-medium text-ink group-hover:text-brand">
+        Read the article
+        <Arrow className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+      </span>
     </Link>
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* FAQ                                                                */
+/* ------------------------------------------------------------------ */
+
 export function FaqSection({
   faqs,
-  title = "Frequently asked questions",
+  title = "Questions we are asked",
+  tone = "paper",
 }: {
   faqs: { q: string; a: string }[];
   title?: string;
+  tone?: "paper" | "white" | "sand";
 }) {
+  if (!faqs?.length) return null;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -160,256 +319,177 @@ export function FaqSection({
     })),
   };
   return (
-    <section className="bg-mist">
-      <Container className="py-20 sm:py-24">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <h2 className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
-          {title}
-        </h2>
-        <div className="mt-10 max-w-4xl divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 p-6 text-left font-bold text-ink transition-colors hover:text-brand [&::-webkit-details-marker]:hidden">
-                {f.q}
+    <Section tone={tone}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Label rule={false}>FAQ</Label>
+          <h2 className="display display-2 mt-6">{title}</h2>
+        </div>
+        <div className="border-t border-ink lg:col-span-7 lg:col-start-6">
+          {faqs.map((faq) => (
+            <details key={faq.q} className="group border-b border-rule">
+              <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 text-[19px] font-medium leading-snug tracking-[-0.012em] hover:text-brand">
+                {faq.q}
                 <span
-                  className="shrink-0 text-brand transition-transform duration-200 group-open:rotate-45"
-                  aria-hidden="true"
+                  className="relative mt-1 h-5 w-5 flex-none text-brand"
+                  aria-hidden
                 >
-                  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none">
-                    <path
-                      d="M8 2v12M2 8h12"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <span className="absolute left-0 top-1/2 h-[1.5px] w-5 -translate-y-1/2 bg-current" />
+                  <span className="absolute left-1/2 top-0 h-5 w-[1.5px] -translate-x-1/2 bg-current transition-transform duration-150 group-open:scale-y-0" />
                 </span>
               </summary>
-              <p className="px-6 pb-6 text-[15px] leading-relaxed text-ink-soft">
-                {f.a}
+              <p className="max-w-2xl pb-7 text-[16px] leading-relaxed text-ink-soft">
+                {faq.a}
               </p>
             </details>
           ))}
         </div>
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }
 
-export function TechStrip({ technologies }: { technologies: string[] }) {
-  return (
-    <section className="border-y border-line">
-      <Container className="py-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-soft">
-          Technologies we work with
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          {technologies.map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Engagement                                                         */
+/* ------------------------------------------------------------------ */
 
-export async function EngageOptions({
-  title = "Three ways to start",
-  intro = "Every engagement begins with a bounded, fixed-scope first step — priced upfront, delivered by practitioners, and designed so you know exactly what you learn and what you get.",
-}: {
-  title?: string;
-  intro?: string;
-}) {
-  const { entryOffers: ENTRY_OFFERS } = await getSections();
+/** The three fixed-scope ways clients usually begin working with us. */
+export async function EngageOptions({ tone = "white" }: { tone?: "white" | "paper" | "sand" }) {
+  const { entryOffers } = await getSections();
+  if (!entryOffers?.length) return null;
   return (
-    <section className="bg-brand-soft">
-      <Container className="py-20 sm:py-24">
-        <Eyebrow>Getting started</Eyebrow>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
-          {title}
-        </h2>
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
-          {intro}
-        </p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {ENTRY_OFFERS.map((offer) => (
-            <div
-              key={offer.name}
-              className="card-hover flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line"
-            >
-              <div className="relative flex h-32 items-center justify-center overflow-hidden bg-gradient-to-b from-white to-[#f3f5ff] sm:h-36">
-                <ConceptArt
-                  label={offer.name}
-                  className="h-full w-full"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
-                {offer.duration}
-              </p>
-              <h3 className="mt-3 text-xl font-bold tracking-tight text-ink">
-                {offer.name}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                {offer.body}
-              </p>
-              <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
-                {offer.deliverables.map((d) => (
-                  <li key={d} className="flex gap-2.5 text-sm leading-relaxed text-ink-soft">
-                    <svg viewBox="0 0 16 16" className="mt-1 h-3.5 w-3.5 shrink-0 text-teal" fill="none" aria-hidden>
-                      <path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {d}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-7">
-                <PillButton href="/company/contact" className="w-full">
-                  {offer.cta}
-                </PillButton>
-              </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export async function Testimonials() {
-  const { testimonials: TESTIMONIALS } = await getSections();
-  return (
-    <section className="bg-ink text-white">
-      <Container className="py-20 sm:py-24">
-        <Eyebrow dark>What clients say about our people</Eyebrow>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <figure
-              key={t.org}
-              className="flex flex-col rounded-2xl border border-white/15 bg-white/5 p-8"
-            >
-              <svg viewBox="0 0 24 24" className="h-7 w-7 text-teal" fill="currentColor" aria-hidden>
-                <path d="M4.5 13.5C4.5 8.8 7.6 5.6 12 4.5l.8 1.8c-2.9 1-4.5 2.9-4.8 5.2.4-.2.9-.3 1.5-.3 1.9 0 3.2 1.4 3.2 3.3 0 2-1.5 3.5-3.5 3.5-2.7 0-4.7-2-4.7-4.5Zm10.7 0c0-4.7 3.1-7.9 7.5-9l.8 1.8c-2.9 1-4.5 2.9-4.8 5.2.4-.2.9-.3 1.5-.3 1.9 0 3.2 1.4 3.2 3.3 0 2-1.5 3.5-3.5 3.5-2.7 0-4.7-2-4.7-4.5Z" />
-              </svg>
-              <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-white/85">
-                {t.quote}
-              </blockquote>
-              <figcaption className="mt-6 border-t border-white/10 pt-5">
-                <p className="font-bold">{t.author}</p>
-                <p className="mt-0.5 text-sm text-white/60">{t.org}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p className="mt-8 text-xs text-white/40">
-          Perspectives from engagements our founding team delivered in prior
-          roles; roles and organizations anonymized under confidentiality
-          agreements.
-        </p>
-      </Container>
-    </section>
-  );
-}
-
-export async function DeliveryTimeline({
-  title = "What working with us looks like",
-}: {
-  title?: string;
-}) {
-  const { deliveryPhases: DELIVERY_PHASES } = await getSections();
-  return (
-    <section>
-      <Container className="py-20 sm:py-24">
-        <Eyebrow>How we deliver</Eyebrow>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
-          {title}
-        </h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {DELIVERY_PHASES.map((p) => (
-            <IllustrationCard
-              key={p.phase}
-              eyebrow={p.phase}
-              title={p.title}
-              body={p.body}
-              label={p.title}
-            />
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function CaseStudySnapshot({
-  caseStudy,
-}: {
-  caseStudy: {
-    client: string;
-    challenge: string;
-    approach: string;
-    results: { metric: string; label: string }[];
-  };
-}) {
-  return (
-    <section className="bg-mist">
-      <Container className="py-20 sm:py-24">
-        <div className="overflow-hidden rounded-3xl bg-ink text-white">
-          <div className="grid lg:grid-cols-[1.4fr_1fr]">
-            <div className="p-10 sm:p-14">
-              <Eyebrow dark>From our team's track record</Eyebrow>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                {caseStudy.client}
-              </h2>
-              <div className="mt-8 space-y-6">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">
-                    The challenge
-                  </p>
-                  <p className="mt-2 leading-relaxed text-white/80">
-                    {caseStudy.challenge}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">
-                    What we did
-                  </p>
-                  <p className="mt-2 leading-relaxed text-white/80">
-                    {caseStudy.approach}
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="flex flex-col justify-center gap-6 border-t border-white/10 bg-white/5 p-10 sm:p-14 lg:border-l lg:border-t-0">
-              {caseStudy.results.map((r) => (
-                <div key={r.label}>
-                  <p className="font-display text-4xl font-bold tabular-nums tracking-tight text-teal">
-                    {r.metric}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                    {r.label}
-                  </p>
-                </div>
+    <Section tone={tone} id="engage">
+      <SectionHead
+        label="Ways to start"
+        title="Three fixed-scope ways to begin"
+        lead="Each is small enough to approve without a procurement marathon, and each ends with something you keep whether or not we work together again."
+      />
+      <ul className="mt-14 grid border-l border-t border-rule lg:grid-cols-3">
+        {entryOffers.map((offer) => (
+          <li key={offer.name} className="flex flex-col border-b border-r border-rule p-7 lg:p-9">
+            <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+              {offer.duration}
+            </p>
+            <h3 className="display display-3 mt-6">{offer.name}</h3>
+            <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">{offer.body}</p>
+            <p className="mt-8 text-[13px] font-medium uppercase tracking-[0.09em] text-muted">
+              You receive
+            </p>
+            <ul className="mt-3 border-t border-rule">
+              {offer.deliverables.map((d) => (
+                <li
+                  key={d}
+                  className="flex gap-3.5 border-b border-rule py-3 text-[15px] leading-relaxed text-ink"
+                >
+                  <span className="mt-[0.62em] h-1.5 w-1.5 flex-none bg-brand" aria-hidden />
+                  {d}
+                </li>
               ))}
+            </ul>
+            <div className="mt-auto pt-8">
+              <Button href="/company/contact" variant="secondary" size="sm">
+                {offer.cta}
+              </Button>
             </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** How an engagement runs, phase by phase. */
+export async function DeliveryTimeline({
+  title = "How an engagement runs",
+}: {
+  title?: string;
+}) {
+  const { deliveryPhases } = await getSections();
+  if (!deliveryPhases?.length) return null;
+  return (
+    <Section tone="ink">
+      <SectionHead
+        dark
+        label="Delivery"
+        title={title}
+        lead="Working software in your environment from the first sprint, measured against a baseline agreed at the start."
+      />
+      <ol className="mt-14 grid border-l border-t border-white/18 sm:grid-cols-2 lg:grid-cols-4">
+        {deliveryPhases.map((phase) => (
+          <li key={phase.title} className="border-b border-r border-white/18 p-7 lg:p-8">
+            <p className="figures text-[13px] font-medium uppercase tracking-[0.09em] text-white/55">
+              {phase.phase}
+            </p>
+            <h3 className="display display-3 mt-6">{phase.title}</h3>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-white/70">{phase.body}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+/** Technologies as a ruled, wrapping list. */
+export function TechList({ technologies }: { technologies: string[] }) {
+  if (!technologies?.length) return null;
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {technologies.map((t) => (
+        <li
+          key={t}
+          className="border border-rule bg-white px-3.5 py-2 text-[15px] text-ink"
+        >
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Closing call to action                                             */
+/* ------------------------------------------------------------------ */
+
+export function CtaBanner({
+  title = "Tell us what you are trying to build",
+  body = "A practitioner reads every message and replies within one business day.",
+  ctaLabel = "Contact us",
+  ctaHref = "/company/contact",
+  secondary,
+}: {
+  title?: string;
+  body?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondary?: { label: string; href: string };
+}) {
+  return (
+    <section className="bg-brand text-white">
+      <Container className="grid gap-x-12 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
+        <div className="lg:col-span-7">
+          <Label dark rule={false}>
+            Get in touch
+          </Label>
+          <h2 className="display display-2 mt-6">{title}</h2>
+        </div>
+        <div className="lg:col-span-4 lg:col-start-9 lg:pt-10">
+          <p className="text-[18px] leading-relaxed text-white/85">{body}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={ctaHref} variant="inverse">
+              {ctaLabel}
+            </Button>
+            {secondary ? (
+              <Button href={secondary.href} variant="outline-inverse">
+                {secondary.label}
+              </Button>
+            ) : null}
           </div>
         </div>
-        <p className="mt-6 text-xs text-ink-soft/70">
-          Engagement delivered by Dataplexor team members in prior roles; client anonymized under confidentiality.
-        </p>
       </Container>
     </section>
   );
-}
-
-export function FeatureCard({ title, body }: { title: string; body: string }) {
-  return <IllustrationCard title={title} body={body} label={title} />;
 }

@@ -256,7 +256,7 @@
       },
       {
         "title": "Agent engineering",
-        "body": "Tool integration, memory, planning and multi-agent coordination built on robust runtimes — including our AgentMesh product."
+        "body": "Tool integration, memory, planning and multi-agent coordination built on robust runtimes."
       },
       {
         "title": "Safety & guardrails",
@@ -288,7 +288,7 @@
     "caseStudy": {
       "client": "European corporate bank",
       "challenge": "KYC periodic reviews consuming analyst-days per case with a growing backlog, while the second line demanded more evidence per decision, not less — headcount could not close the gap.",
-      "approach": "AgentMesh agents assembling evidence, screening media and drafting assessments in propose-only mode first; graduated autonomy earned per action class with a complete decision log the validators helped design.",
+      "approach": "Agents assembling evidence, screening media and drafting assessments in propose-only mode first; graduated autonomy earned per action class with a complete decision log the validators helped design.",
       "results": [
         {
           "metric": "8x",
@@ -305,7 +305,6 @@
       ]
     },
     "technologies": [
-      "AgentMesh",
       "Anthropic Claude",
       "Model Context Protocol",
       "LangGraph",
@@ -334,7 +333,7 @@
         "a": "Yes — that is most of the engineering. Agents integrate through your existing APIs and access-control model, holding scoped credentials like any other principal. If your identity and permission hygiene needs work first, we will tell you, because agent safety inherits it."
       }
     ],
-    "relatedProduct": "agentmesh"
+    "relatedProduct": "plexusqual"
   },
   {
     "slug": "app-building",

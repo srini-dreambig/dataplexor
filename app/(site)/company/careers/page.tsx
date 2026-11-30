@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, CtaBanner } from "@/components/sections";
-import { Container, SectionTitle, ArrowIcon } from "@/components/ui";
+import { CellGrid, CtaBanner, PageHero } from "@/components/sections";
+import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
 import { getCareers } from "@/lib/sitecontent";
-import { IllustrationCard } from "@/components/ConceptArt";
 
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Careers at Dataplexor — join a team building data platforms, production AI and agentic systems for the world's most demanding enterprises.",
+    "Careers at Dataplexor: open roles in data engineering, AI, agentic systems and consulting, and how we hire.",
   alternates: { canonical: "/company/careers" },
 };
 
@@ -17,90 +16,78 @@ export default async function CareersPage() {
   return (
     <>
       <PageHero
-        wave="aurora"
-        eyebrow="Careers"
+        crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "Careers" }]}
+        label="Careers"
         title={hero.title}
-        subtitle={hero.subtitle}
+        lead={hero.subtitle}
+        actions={
+          <Button href="#openings">
+            {openings.length ? `See ${openings.length} open roles` : "Open roles"}
+          </Button>
+        }
       />
 
-      <section>
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>Why Dataplexor</SectionTitle>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((b) => (
-              <IllustrationCard key={b.title} title={b.title} body={b.body} label={b.title} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-mist" id="openings">
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>Open positions</SectionTitle>
-          {openings.length > 0 ? (
-            <div className="mt-10 divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
-              {openings.map((job) => (
+      {/* Openings */}
+      <Section id="openings">
+        <SectionHead
+          label="Open roles"
+          title="Where we are hiring"
+          lead="Do not see your role? Write to us anyway. We read every note."
+        />
+        {openings.length ? (
+          <ul className="mt-12 border-t border-ink">
+            {openings.map((job) => (
+              <li key={`${job.title}-${job.location}`} className="border-b border-rule">
                 <Link
-                  key={job.title}
                   href={job.applyHref || "/company/contact"}
-                  className="group flex flex-col gap-2 p-6 transition-colors hover:bg-brand-soft sm:flex-row sm:items-center sm:justify-between"
+                  className="group grid items-center gap-x-8 gap-y-2 py-6 transition-colors hover:bg-sand/70 md:grid-cols-12"
                 >
-                  <div>
-                    <h3 className="font-bold text-ink group-hover:text-brand">
-                      {job.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-ink-soft">
-                      {job.team} · {job.location} · {job.type}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand">
-                    Apply <ArrowIcon />
+                  <span className="display display-3 md:col-span-5 md:pl-2 group-hover:text-brand">
+                    {job.title}
+                  </span>
+                  <span className="text-[16px] text-ink md:col-span-3">{job.team}</span>
+                  <span className="text-[16px] text-ink-soft md:col-span-2">{job.location}</span>
+                  <span className="flex items-center justify-between gap-4 md:col-span-2 md:justify-end md:pr-2">
+                    <span className="text-[13px] uppercase tracking-[0.09em] text-muted">
+                      {job.type}
+                    </span>
+                    <ArrowBox size="sm" />
                   </span>
                 </Link>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-8 text-lg text-ink-soft">
-              We don&apos;t have open roles posted right now — but we always want
-              to hear from exceptional people.
-            </p>
-          )}
-          <p className="mt-6 text-sm text-ink-soft">
-            Don&apos;t see your role? We always want to hear from exceptional
-            people —{" "}
-            <Link href="/company/contact" className="font-semibold text-brand underline underline-offset-4">
-              send us a note
-            </Link>
-            .
-          </p>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>How we hire</SectionTitle>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            Four steps, two to three weeks end to end, and feedback at every
-            stage — because how a company hires is how it works.
-          </p>
-          <div className="mt-12 grid gap-10 md:grid-cols-4">
-            {hiringProcess.map((s) => (
-              <IllustrationCard
-                key={s.step}
-                eyebrow={`Step ${s.step}`}
-                title={s.title}
-                body={s.body}
-                label={s.title}
-              />
+              </li>
             ))}
-          </div>
-        </Container>
-      </section>
+          </ul>
+        ) : (
+          <p className="mt-12 border-t border-ink pt-8 text-[18px] text-ink-soft">
+            There are no open roles at the moment.
+          </p>
+        )}
+      </Section>
+
+      {/* Benefits */}
+      <Section tone="white">
+        <SectionHead label="Working here" title="What you can expect from us" />
+        <div className="mt-14">
+          <CellGrid items={benefits} columns={3} />
+        </div>
+      </Section>
+
+      {/* Hiring process */}
+      <Section tone="ink">
+        <SectionHead dark label="How we hire" title="Four conversations, no surprises" />
+        <div className="mt-14">
+          <CellGrid
+            dark
+            columns={4}
+            items={hiringProcess.map((s) => ({ kicker: s.step, title: s.title, body: s.body }))}
+          />
+        </div>
+      </Section>
 
       <CtaBanner
-        title="Ready to apply?"
-        body="Tell us about yourself and the work you're proudest of. A human reads every application."
-        ctaLabel="Get in touch"
+        title="Introduce yourself"
+        body="Tell us what you have built and what you would like to work on next."
+        ctaLabel="Write to us"
       />
     </>
   );

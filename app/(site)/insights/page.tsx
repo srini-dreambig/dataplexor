@@ -1,42 +1,70 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getPosts } from "@/lib/content";
-import { PageHero, InsightCard } from "@/components/sections";
-import { Container } from "@/components/ui";
+import { Arrow, Label, Section } from "@/components/ui";
+import { CtaBanner, InsightCard, PageHero, PostMeta } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Insights & Research",
+  title: "Insights",
   description:
-    "Research and perspectives from Dataplexor on data & analytics, artificial intelligence, agentic AI and technology consulting.",
+    "Research and field notes from Dataplexor on data platforms, analytics, AI and agentic systems.",
   alternates: { canonical: "/insights" },
 };
 
 export default async function InsightsPage() {
   const posts = await getPosts();
-  const [featured, ...rest] = posts;
+  const [lead, ...rest] = posts;
 
   return (
     <>
       <PageHero
-        wave="calm"
-        compact
-        eyebrow="Research & Insights"
-        title="Stay ahead of changing technology"
-        subtitle="The data and AI landscape reinvents itself every few months — new models, new regulations, new playbooks, and a great deal of noise in between. These are the field notes, benchmarks and hard-won perspectives from the practitioners who actually design, build and run these systems: signal for the people doing the work."
+        crumbs={[{ name: "Home", href: "/" }, { name: "Insights" }]}
+        label="Insights"
+        title="Research and field notes"
+        lead="What we are learning from building and running data and AI systems, written by the people doing the work."
       />
-      <section className="bg-mist">
-        <Container className="py-16 sm:py-20">
-          {posts.length === 0 ? (
-            <p className="text-ink-soft">No insights published yet.</p>
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2">
-              {featured ? <InsightCard post={featured} featured /> : null}
-              {rest.map((post) => (
-                <InsightCard key={post.slug} post={post} />
-              ))}
+
+      {lead ? (
+        <Section>
+          <Label>Latest</Label>
+          <Link
+            href={`/insights/${lead.slug}`}
+            className="group mt-10 grid gap-x-12 gap-y-6 lg:grid-cols-12"
+          >
+            <div className="lg:col-span-7">
+              <PostMeta post={lead} />
+              <h2 className="display display-2 mt-6 group-hover:text-brand">{lead.title}</h2>
             </div>
-          )}
-        </Container>
-      </section>
+            <div className="lg:col-span-4 lg:col-start-9 lg:pt-10">
+              <p className="text-[17px] leading-relaxed text-ink-soft">{lead.excerpt}</p>
+              <span className="mt-7 inline-flex items-center gap-2.5 text-[15px] font-medium text-brand">
+                Read the article
+                <Arrow className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </Link>
+        </Section>
+      ) : (
+        <Section>
+          <p className="text-[18px] text-ink-soft">Nothing published yet.</p>
+        </Section>
+      )}
+
+      {rest.length ? (
+        <Section tone="white">
+          <Label>All articles</Label>
+          <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+            {rest.map((post) => (
+              <InsightCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
+      <CtaBanner
+        title="Want to talk through any of this?"
+        body="We are glad to walk through the research and what it means for your organisation."
+      />
     </>
   );
 }

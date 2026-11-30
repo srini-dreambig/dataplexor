@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getIndustry, getSolutions } from "@/lib/sitecontent";
-import { PageHero, CtaBanner, FeatureCard, FaqSection } from "@/components/sections";
-import { Container, Eyebrow, PillButton, SectionTitle, ArrowIcon } from "@/components/ui";
-import { MarkBackdrop } from "@/components/Logo";
+import Link from "next/link";
+import { getIndustries, getIndustry, getSolutions } from "@/lib/sitecontent";
+import { CellGrid, CtaBanner, FaqSection, PageHero } from "@/components/sections";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
-import { heroArtForIndustry } from "@/lib/art";
-import { ConceptArt, conceptForSolution } from "@/components/ConceptArt";
-import { ConceptIcon, iconForTitleBody } from "@/components/ConceptIcon";
+import { ArrowBox, Button, Label, Section, SectionHead } from "@/components/ui";
 
 type Params = { slug: string };
 
@@ -22,7 +18,7 @@ export async function generateMetadata({
   const industry = await getIndustry(slug);
   if (!industry) return {};
   return {
-    title: `${industry.name} — Data & AI Solutions`,
+    title: `${industry.name} — Data & AI`,
     description: industry.intro,
     alternates: { canonical: `/industries/${industry.slug}` },
     openGraph: { title: `${industry.name} | Dataplexor`, description: industry.intro },
@@ -37,10 +33,13 @@ export default async function IndustryPage({
   const { slug } = await params;
   const industry = await getIndustry(slug);
   if (!industry) notFound();
-  const settings = await getSettings();
-  const related = (await getSolutions()).filter((s) =>
-    industry.solutions.includes(s.slug)
-  );
+  const [settings, industries, solutions] = await Promise.all([
+    getSettings(),
+    getIndustries(),
+    getSolutions(),
+  ]);
+  const related = solutions.filter((s) => industry.solutions?.includes(s.slug));
+  const others = industries.filter((i) => i.slug !== industry.slug);
 
   return (
     <>
@@ -52,172 +51,121 @@ export default async function IndustryPage({
         ])}
       />
       <PageHero
-        wave="horizon"
-        eyebrow="Industries"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Industries", href: "/industries" },
+          { name: industry.name },
+        ]}
+        label={industry.name}
         title={industry.headline}
-        subtitle={industry.heroTagline}
-        bgImage={heroArtForIndustry(industry.slug)}
+        lead={industry.intro}
         actions={
           <>
-            <PillButton href="/company/contact" variant="teal">
-              Talk to an industry lead
-            </PillButton>
-            <PillButton href="/industries" variant="outline">
-              All industries
-            </PillButton>
+            <Button href="/company/contact">Talk to our team</Button>
+            <Button href="#use-cases" variant="secondary">
+              See use cases
+            </Button>
           </>
         }
       />
 
-      <section className="relative overflow-hidden bg-brand-soft">
-        <MarkBackdrop
-          className="right-[-6%] top-[-15%] h-[110%] text-brand"
-          opacity={0.06}
+      {/* Point of view + focus areas */}
+      <Section>
+        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Label rule={false}>Our view</Label>
+            <h2 className="display display-2 mt-6">{industry.statement}</h2>
+          </div>
+          <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
+            {industry.heroTagline}
+          </p>
+        </div>
+        <div className="mt-16">
+          <CellGrid
+            items={industry.challenges}
+            columns={industry.challenges.length % 3 === 0 ? 3 : 4}
+            numbered
+          />
+        </div>
+      </Section>
+
+      {/* Use cases */}
+      <Section tone="white" id="use-cases">
+        <SectionHead
+          label="Use cases"
+          title="Where we are asked to help"
+          lead="The work clients in this sector bring to us most often, and why it has become pressing."
         />
-        <Container className="relative py-20 sm:py-24">
-          <h2 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-brand sm:text-4xl">
-            {industry.statement}
-          </h2>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
-            {industry.intro}
-          </p>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>What we solve</SectionTitle>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {industry.challenges.map((c) => (
-              <FeatureCard key={c.title} title={c.title} body={c.body} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-mist">
-        <Container className="py-20 sm:py-24">
-          <Eyebrow>Use cases</Eyebrow>
-          <h2 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-brand sm:text-4xl">
-            The use cases on every {industry.name} agenda right now
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            Not a lab wishlist — the initiatives leaders are funding this year,
-            with the reason each one became urgent and the impact on the
-            table.
-          </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {industry.useCases.map((useCase, i) => (
-              <article
-                key={useCase.title}
-                className="card-hover flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line"
-              >
-                <div className="relative flex h-32 items-center justify-center overflow-hidden bg-gradient-to-b from-white to-[#f3f5ff] sm:h-36">
-                  <ConceptArt
-                    icon={iconForTitleBody(useCase.title, useCase.body)}
-                    className="h-full w-full"
-                  />
-                  <span className="absolute right-4 top-3 font-display text-sm font-bold text-ink-soft/50">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-7">
-                <h3 className="text-lg font-bold tracking-tight text-ink">
-                  {useCase.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
-                  {useCase.body}
-                </p>
-                <div className="mt-5 border-t border-line pt-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft/60">
-                    Why now
+        <div className="mt-12 border-t border-ink">
+          {industry.useCases.map((uc, i) => (
+            <article
+              key={uc.title}
+              className="grid gap-x-12 gap-y-4 border-b border-rule py-9 lg:grid-cols-12"
+            >
+              <p className="figures text-[14px] text-muted lg:col-span-1 lg:pt-2">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h3 className="display display-3 lg:col-span-4">{uc.title}</h3>
+              <div className="lg:col-span-7">
+                <p className="text-[17px] leading-relaxed text-ink">{uc.body}</p>
+                {uc.whyNow ? (
+                  <p className="mt-5 text-[15.5px] leading-relaxed text-ink-soft">
+                    <span className="mr-3 text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+                      Why now
+                    </span>
+                    {uc.whyNow}
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                    {useCase.whyNow}
-                  </p>
-                </div>
-                <p className="mt-auto flex items-center gap-2.5 pt-5 text-sm font-semibold text-ink">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal" />
-                  {useCase.impact}
-                </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-ink text-white">
-        <Container className="py-20 sm:py-24">
-          <Eyebrow dark>Outcomes</Eyebrow>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-            Results our clients measure
-          </h2>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {industry.outcomes.map((o) => (
-              <div
-                key={o.title}
-                className="rounded-2xl border border-white/15 bg-white/5 p-8"
-              >
-                <ConceptIcon label={o.title} dark className="mb-5" />
-                <p className="text-5xl font-bold tracking-tight text-teal">
-                  {o.metric}
-                </p>
-                <h3 className="mt-4 text-xl font-bold tracking-tight">
-                  {o.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-white/75">{o.body}</p>
+                ) : null}
               </div>
-            ))}
-          </div>
-          <p className="mt-8 text-xs text-white/50">
-            Results from engagements delivered by our team across their careers;
-            anonymized, and outcomes vary by context and baseline.
-          </p>
-        </Container>
-      </section>
+            </article>
+          ))}
+        </div>
+      </Section>
 
-      <section className="bg-mist">
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>How we get there</SectionTitle>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+      {/* Related solutions */}
+      {related.length ? (
+        <Section tone="sand">
+          <Label>Solutions we bring to {industry.name}</Label>
+          <ul className="grid lg:grid-cols-3 lg:gap-x-12">
             {related.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/solutions/${s.slug}`}
-                className="card-hover group overflow-hidden rounded-2xl bg-white ring-1 ring-line"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  <ConceptArt
-                    concept={conceptForSolution(s.slug)}
-                    className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="p-7">
-                  <h3 className="text-lg font-bold tracking-tight text-ink group-hover:text-brand">
-                    {s.name}
-                  </h3>
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-soft">
-                    {s.intro}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
-                    Explore <ArrowIcon />
+              <li key={s.slug} className="border-b border-rule">
+                <Link href={`/solutions/${s.slug}`} className="group flex h-full items-start justify-between gap-5 py-7">
+                  <span>
+                    <span className="display display-3 block group-hover:text-brand">{s.name}</span>
+                    <span className="mt-3 block text-[15.5px] leading-relaxed text-ink-soft">
+                      {s.statement}
+                    </span>
                   </span>
-                </div>
-              </Link>
+                  <ArrowBox size="sm" />
+                </Link>
+              </li>
             ))}
-          </div>
-        </Container>
-      </section>
+          </ul>
+        </Section>
+      ) : null}
 
-      <FaqSection
-        faqs={industry.faqs}
-        title={`${industry.name}: your questions, answered`}
-      />
+      <FaqSection faqs={industry.faqs} title={`Questions from ${industry.name}`} />
+
+      {/* Other industries */}
+      <Section tone="sand">
+        <Label>Other industries</Label>
+        <ul className="grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
+          {others.map((i) => (
+            <li key={i.slug} className="border-b border-rule">
+              <Link href={`/industries/${i.slug}`} className="group flex items-center justify-between gap-5 py-5">
+                <span className="text-[19px] tracking-[-0.012em] text-ink group-hover:text-brand">
+                  {i.name}
+                </span>
+                <ArrowBox size="sm" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <CtaBanner
-        title={`Let's talk ${industry.name}`}
-        body="Bring us a workflow, a margin problem or a modernization mandate — we'll bring the blueprint and the team."
+        title={`Talk to us about ${industry.name}`}
+        body="You will hear from someone who has worked in the sector, not a sales queue."
       />
     </>
   );

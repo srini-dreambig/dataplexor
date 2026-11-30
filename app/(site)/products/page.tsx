@@ -1,200 +1,117 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getProducts } from "@/lib/sitecontent";
-import { PageHero, CtaBanner } from "@/components/sections";
-import { Container, Eyebrow, PillButton, SectionTitle, ArrowIcon } from "@/components/ui";
-import { ProductMark, hasProductMark } from "@/components/ProductLogo";
-import { IllustrationCard } from "@/components/ConceptArt";
+import { Button, Label, Section, SectionHead } from "@/components/ui";
+import { CellGrid, CtaBanner, PageHero, ProductGrid, StatusTag } from "@/components/sections";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "The Dataplexor product family: PlexusCore data platform accelerator, PlexusIQ decision intelligence and AgentMesh agentic AI runtime.",
+    "Software from Dataplexor for data quality, data contracts, data engineering, decision intelligence, streaming reliability and clinical protocol consistency.",
   alternates: { canonical: "/products" },
 };
 
+const PRINCIPLES = [
+  {
+    title: "Works with what you run",
+    body: "Our products sit on top of the warehouses, streams and tools you already have. None of them asks you to move your data.",
+  },
+  {
+    title: "A person decides",
+    body: "Where a product proposes a change or a finding, a named person approves it. Automation is something you grant, step by step.",
+  },
+  {
+    title: "A record you can show",
+    body: "Verdicts, findings and changes are logged and signed, so what happened can be shown to an auditor or a regulator later.",
+  },
+  {
+    title: "Honest about scope",
+    body: "Each product page says what the product does today and, where it matters, what it does not do.",
+  },
+];
+
 export default async function ProductsPage() {
-  const PRODUCTS = await getProducts();
+  const products = await getProducts();
+
   return (
     <>
       <PageHero
-        wave="orbit"
-        eyebrow="Products"
-        title="Software that carries our delivery experience inside it"
-        subtitle="Every Dataplexor product packages patterns our founders proved across a hundred-plus builds in their careers — launched now as supported, versioned platforms, deployable on your cloud with no lock-in."
+        crumbs={[{ name: "Home", href: "/" }, { name: "Products" }]}
+        label="Products"
+        title="Software we build and stand behind"
+        lead="Each Dataplexor product began as a problem we kept meeting in client work. They are sold on their own, work with the stack you already run, and are supported by the people who built them."
         actions={
           <>
-            <PillButton href="/company/contact" variant="teal">
-              Request a demo
-            </PillButton>
-            <PillButton href="/services" variant="outline">
-              Explore services
-            </PillButton>
+            <Button href="/company/contact">Request a demo</Button>
+            <Button href="#catalogue" variant="secondary">
+              See the catalogue
+            </Button>
           </>
         }
       />
 
-      <section className="bg-mist">
-        <Container className="space-y-8 py-20 sm:py-24">
-          {PRODUCTS.map((product, i) => (
-            <div
-              key={product.slug}
-              className={`grid gap-10 rounded-3xl p-10 sm:p-14 lg:grid-cols-2 ${
-                i % 2 === 0 ? "bg-white ring-1 ring-line" : "bg-ink text-white"
-              }`}
-            >
-              <div>
-                <div className="flex items-center gap-4">
-                  {hasProductMark(product.slug) ? (
-                    <ProductMark
-                      slug={product.slug}
-                      className={`h-12 w-12 shrink-0 ${
-                        i % 2 === 0 ? "text-brand" : "text-teal"
-                      }`}
-                    />
-                  ) : null}
-                  <div>
-                    <Eyebrow dark={i % 2 !== 0}>{product.tag}</Eyebrow>
-                    <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-                      {product.name}
-                    </h2>
-                  </div>
-                </div>
-                <p
-                  className={`mt-3 text-xl font-semibold ${
-                    i % 2 === 0 ? "text-brand" : "text-teal"
-                  }`}
-                >
-                  {product.headline}
-                </p>
-                <p
-                  className={`mt-5 leading-relaxed ${
-                    i % 2 === 0 ? "text-ink-soft" : "text-white/80"
-                  }`}
-                >
-                  {product.description}
-                </p>
-                <div className="mt-8">
-                  <PillButton
-                    href={`/products/${product.slug}`}
-                    variant={i % 2 === 0 ? "primary" : "teal"}
-                  >
-                    Explore {product.name}
-                  </PillButton>
-                </div>
-              </div>
-              <div className="grid content-start gap-4 sm:grid-cols-2">
-                {product.capabilities.map((cap) => (
-                  <IllustrationCard
-                    key={cap.title}
-                    title={cap.title}
-                    body={cap.body}
-                    label={cap.title}
-                    dark={i % 2 !== 0}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </Container>
-      </section>
+      <Section id="catalogue">
+        <Label>Catalogue</Label>
+        <div className="mt-10">
+          <ProductGrid products={products} />
+        </div>
+      </Section>
 
-      <section className="bg-mist">
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>
-            One family, from raw data to autonomous action
-          </SectionTitle>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
-            You don&apos;t have to adopt everything at once. Most teams start
-            with a single product and grow into the others as their data and
-            ambitions mature — each layer building on the trust established by
-            the one beneath it.
-          </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                name: "PlexusCore",
-                role: "Build the data",
-                body: "Agentic data engineering stands up the pipelines, models and quality monitors on your warehouse — governed and reviewable from day one.",
-              },
-              {
-                step: "02",
-                name: "PlexusIQ",
-                role: "Turn it into decisions",
-                body: "A decision-intelligence layer defines metrics once and answers questions from that governed data — with the query, lineage and confidence shown.",
-              },
-              {
-                step: "03",
-                name: "AgentMesh",
-                role: "Put decisions into action",
-                body: "A runtime for fleets of agents that act on those decisions under policy guardrails, full observability and human oversight.",
-              },
-            ].map((s) => (
-              <div
-                key={s.name}
-                className="flex flex-col rounded-2xl bg-white p-8 ring-1 ring-line"
-              >
-                <div className="flex items-center gap-3">
-                  <ProductMark slug={s.name.toLowerCase()} className="h-8 w-8 text-brand" />
-                  <span className="font-display text-sm font-bold text-brand/40">
-                    {s.step}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-xl font-bold tracking-tight text-ink">
-                  {s.name}
-                </h3>
-                <p className="mt-1 text-sm font-semibold text-brand">{s.role}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  {s.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {/* Comparison table */}
+      <Section tone="white">
+        <SectionHead
+          label="At a glance"
+          title="Which product answers which question"
+        />
+        <div className="mt-12 overflow-x-auto">
+          <table className="w-full min-w-[720px] border-t border-ink text-left">
+            <thead>
+              <tr className="border-b border-rule text-[13px] uppercase tracking-[0.09em] text-muted">
+                <th scope="col" className="w-[22%] py-4 pr-6 font-medium">Product</th>
+                <th scope="col" className="w-[24%] py-4 pr-6 font-medium">Area</th>
+                <th scope="col" className="py-4 pr-6 font-medium">What it does</th>
+                <th scope="col" className="w-[14%] py-4 font-medium">Stage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.map((p) => (
+                <tr key={p.slug} className="border-b border-rule align-top">
+                  <th scope="row" className="py-5 pr-6 font-normal">
+                    <Link
+                      href={`/products/${p.slug}`}
+                      className="display text-[24px] leading-tight underline-offset-4 hover:text-brand hover:underline"
+                    >
+                      {p.name}
+                    </Link>
+                  </th>
+                  <td className="py-5 pr-6 text-[16px] text-ink">{p.tag}</td>
+                  <td className="py-5 pr-6 text-[16px] leading-relaxed text-ink-soft">
+                    {p.headline}
+                  </td>
+                  <td className="py-5">
+                    {p.status ? <StatusTag>{p.status}</StatusTag> : <span className="text-muted">—</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
 
-      <section>
-        <Container className="py-20 sm:py-24">
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
-                Products and services, one practice
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-                Our products are strongest in the hands of our services teams —
-                and our services move faster because of our products. Engage
-                either way: license the software, or let us deliver outcomes
-                with it.
-              </p>
-            </div>
-            <div className="grid content-center gap-4">
-              <Link
-                href="/services"
-                className="card-hover group flex items-center justify-between rounded-2xl border border-line p-6 hover:border-brand"
-              >
-                <span className="font-semibold text-ink group-hover:text-brand">
-                  Services &amp; Consulting
-                </span>
-                <ArrowIcon className="h-5 w-5 text-brand" />
-              </Link>
-              <Link
-                href="/company/contact"
-                className="card-hover group flex items-center justify-between rounded-2xl border border-line p-6 hover:border-brand"
-              >
-                <span className="font-semibold text-ink group-hover:text-brand">
-                  Talk to a product specialist
-                </span>
-                <ArrowIcon className="h-5 w-5 text-brand" />
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <Section tone="ink">
+        <SectionHead
+          dark
+          label="How we build"
+          title="Four things every product has in common"
+        />
+        <div className="mt-14">
+          <CellGrid items={PRINCIPLES} columns={4} dark numbered />
+        </div>
+      </Section>
 
       <CtaBanner
-        title="See the products on your data"
-        body="Request a working session — we demo on scenarios that look like yours, not canned datasets."
+        title="See a product on data like yours"
+        body="Tell us which product and what you would like to see. We will set up a walkthrough with someone who works on it."
         ctaLabel="Request a demo"
       />
     </>

@@ -58,7 +58,7 @@ export async function getIndustry(slug: string): Promise<Industry | undefined> {
 }
 
 export async function getProducts(): Promise<Product[]> {
-  return readDoc<Product[]>("products", PRODUCTS);
+  return readDoc<Product[]>("product-catalog", PRODUCTS);
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
@@ -85,7 +85,7 @@ export async function getCareers(): Promise<CareersContent> {
 export const EDITABLE_DOCS = {
   solutions: { kind: "array" as const, label: "Solutions" },
   industries: { kind: "array" as const, label: "Industries" },
-  products: { kind: "array" as const, label: "Products" },
+  "product-catalog": { kind: "array" as const, label: "Products" },
   sections: { kind: "object" as const, label: "Shared sections" },
   about: { kind: "object" as const, label: "About page" },
   leadership: { kind: "object" as const, label: "Leadership & team" },

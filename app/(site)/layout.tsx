@@ -1,13 +1,20 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { getSettings } from "@/lib/content";
+import { getPosts, getSettings } from "@/lib/content";
+import { getProducts } from "@/lib/sitecontent";
+import { buildMenus } from "@/lib/menu";
 
 export default async function SiteLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const settings = await getSettings();
+  const [settings, products, posts] = await Promise.all([
+    getSettings(),
+    getProducts(),
+    getPosts(),
+  ]);
+  const menus = buildMenus(products, posts);
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -43,12 +50,11 @@ export default async function SiteLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      <Header
-        announcement={settings.announcement}
-        announcementHref={settings.announcementHref}
-      />
-      <main className="flex-1">{children}</main>
-      <Footer settings={settings} />
+      <div className="site flex min-h-full flex-1 flex-col">
+        <Header menus={menus} />
+        <main className="flex-1">{children}</main>
+        <Footer settings={settings} products={products} />
+      </div>
     </>
   );
 }

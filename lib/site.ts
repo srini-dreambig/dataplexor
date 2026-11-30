@@ -1,3 +1,5 @@
+import productsSeed from "@/content/product-catalog.json";
+
 export type NavItem = {
   label: string;
   href?: string;
@@ -76,31 +78,6 @@ export const NAV: NavItem[] = [
     ],
   },
   {
-    label: "Products",
-    items: [
-      {
-        label: "PlexusCore",
-        href: "/products/plexuscore",
-        description: "Agentic data engineering, in plain English",
-      },
-      {
-        label: "PlexusIQ",
-        href: "/products/plexusiq",
-        description: "Decision intelligence and analytics suite",
-      },
-      {
-        label: "AgentMesh",
-        href: "/products/agentmesh",
-        description: "Agent orchestration and governance runtime",
-      },
-      {
-        label: "All products",
-        href: "/products",
-        description: "Explore the full Dataplexor product family",
-      },
-    ],
-  },
-  {
     label: "Services",
     items: [
       {
@@ -118,16 +95,21 @@ export const NAV: NavItem[] = [
         href: "/services#managed",
         description: "Run, optimize and evolve what we build",
       },
+      {
+        label: "All services",
+        href: "/services",
+        description: "How we advise, build and run",
+      },
     ],
   },
   { label: "Insights", href: "/insights" },
   {
     label: "Company",
     items: [
-      { label: "About us", href: "/company/about" },
-      { label: "Leadership", href: "/company/leadership" },
-      { label: "Careers", href: "/company/careers" },
-      { label: "Contact", href: "/company/contact" },
+      { label: "About us", href: "/company/about", description: "Who we are and how we work" },
+      { label: "Leadership", href: "/company/leadership", description: "The people accountable for the work" },
+      { label: "Careers", href: "/company/careers", description: "Open roles and how we hire" },
+      { label: "Contact", href: "/company/contact", description: "Start a conversation" },
     ],
   },
 ];
@@ -187,296 +169,20 @@ export type Product = {
   slug: string;
   name: string;
   tag: string;
+  /** Release stage shown beside the name, e.g. "Version 1.0" or "Pilot". */
+  status?: string;
   headline: string;
   summary: string;
   description: string;
   capabilities: { title: string; body: string }[];
   stats: { value: string; label: string }[];
+  /** Plain statements of what the product is and is not, shown as-is. */
+  scope?: string[];
   faqs: { q: string; a: string }[];
   page?: ProductPage;
 };
 
-export const PRODUCTS: Product[] = [
-  {
-    slug: "plexuscore",
-    name: "PlexusCore",
-    tag: "Agentic data engineering",
-    headline: "Describe the data you need. PlexusCore builds the pipeline.",
-    summary:
-      "An agentic data engineering platform — ask for a model, metric or pipeline in plain language and the agent builds it, tests it, and ships it through a human review gate.",
-    description:
-      "PlexusCore is an agentic data engineering platform. Describe what you need in plain English and the agent explores your warehouse, writes the SQL or dbt, tests it, and ships it through a human review gate — with proof of exactly what it did on every run. It works on top of Snowflake, Databricks, dbt and your Git repo, with no rip-and-replace.",
-    capabilities: [
-      {
-        title: "Model your data",
-        body: "Generate staging models, dimensional models and star schemas from a sentence. PlexusCore draws the ER diagram — dims, facts and their relationships — then writes the build SQL.",
-      },
-      {
-        title: "Move your data",
-        body: "Connect sources and warehouses and let PlexusCore build and schedule the pipelines. Extract, load and transform — orchestrated and monitored.",
-      },
-      {
-        title: "Guard your quality",
-        body: "Profile tables for nulls, duplicates and freshness, and stand up monitors for the ones that matter — freshness, volume, schema drift and custom SQL assertions.",
-      },
-      {
-        title: "Explore and answer",
-        body: "Ask questions in plain language and get grounded answers from live tables — with the query it ran, not a guess.",
-      },
-      {
-        title: "Track lineage and metrics",
-        body: "See what feeds a table and what depends on it before you change it. Define governed metrics once and reuse them everywhere.",
-      },
-      {
-        title: "Ship through Git",
-        body: "Deploy to Snowflake and Databricks, or push to GitHub with two-way sync. Your warehouse and your repo stay in step.",
-      },
-    ],
-    stats: [],
-    faqs: [
-      {
-        q: "Does PlexusCore replace my data warehouse or dbt?",
-        a: "No. PlexusCore works on top of what you already run \u2014 Snowflake, Databricks, dbt, your Git repo. It builds and operates your pipelines; your data never leaves your warehouse.",
-      },
-      {
-        q: "Can it make changes on its own?",
-        a: "Only if you let it. By default, changes go through a human approval gate. You set the autonomy level per workspace \u2014 from propose-only to fully autonomous.",
-      },
-      {
-        q: "How do I know what the agent actually did?",
-        a: "Every run produces a verifiable record of the tools it called, the tables it read and the writes it made \u2014 and it's marked Verified only when everything checked out.",
-      },
-      {
-        q: "Which platforms does it generate code for?",
-        a: "The one you're connected to. Ask on a Snowflake connection and you get Snowflake SQL; ask with dbt connected and you get dbt models. It won't hand you code it can't run.",
-      },
-      {
-        q: "Is my data secure?",
-        a: "Credentials are encrypted in a secrets vault, access is controlled by role and connection, and every action is audit-logged. PlexusCore operates on your data in place.",
-      },
-    ],
-    page: {
-      hero: {
-        eyebrow: "Agentic data engineering \u00b7 A dataplexor product",
-        title: "Describe the data you need. PlexusCore builds the pipeline.",
-        subtitle:
-          "PlexusCore is an agentic data engineering platform. Ask for a model, a metric or a pipeline in plain language \u2014 the agent explores your warehouse, writes the SQL or dbt, tests it, and ships it through a human review gate. Every run comes with proof of exactly what it did.",
-        primaryCta: { label: "Request a demo", href: "/company/contact" },
-        secondaryCta: { label: "See how it works", href: "#how-it-works" },
-        microcopy:
-          "Works with Snowflake, Databricks, dbt and 600+ sources. No rip-and-replace.",
-      },
-      problem: {
-        heading: "Data work is bottlenecked on people, not ideas.",
-        body: [
-          "Every dashboard, model and metric waits in the same queue: a small team of engineers translating requests into SQL, dbt and pipelines by hand. Analysts wait days for a column. Simple changes turn into tickets. And when something ships, no one can say precisely what ran or whether it was checked.",
-          "PlexusCore removes the translation bottleneck without removing the human judgment. The agent does the building; your team does the deciding.",
-        ],
-      },
-      how: {
-        heading: "Chat in. Reviewed pipeline out.",
-        intro:
-          "PlexusCore runs a real engineering loop on every request \u2014 and shows its work at each step.",
-        steps: [
-          {
-            step: "01",
-            title: "Ask",
-            body: "Describe what you want: \u201cBuild a customer revenue model,\u201d \u201cProfile the orders table for quality issues,\u201d \u201cSync Salesforce into the warehouse nightly.\u201d",
-          },
-          {
-            step: "02",
-            title: "Plan",
-            body: "The agent restates the goal and lays out a step-by-step plan before touching anything. Ambiguous request? It asks one sharp question instead of guessing.",
-          },
-          {
-            step: "03",
-            title: "Build",
-            body: "It inspects your live schema, then writes SQL or dbt in your platform's own dialect \u2014 never boilerplate it can't run.",
-          },
-          {
-            step: "04",
-            title: "Test",
-            body: "It runs the code, checks row counts, nulls and freshness, and fixes its own errors before handing anything over.",
-          },
-          {
-            step: "05",
-            title: "Review",
-            body: "Nothing ships silently. Finished work goes to an approvals inbox for a human to approve, edit or reject.",
-          },
-          {
-            step: "06",
-            title: "Ship",
-            body: "On approval, deploy to the warehouse or open a pull request in Git. Every change is versioned and reversible.",
-          },
-        ],
-        closing: "You stay in the loop at exactly one point \u2014 the decision to ship.",
-      },
-      capabilities: {
-        heading: "One platform for the whole data-engineering lifecycle.",
-      },
-      differentiators: [
-        {
-          eyebrow: "Verified autonomy",
-          heading: "Autonomy you can audit.",
-          body: "Most AI tools ask you to trust the output. PlexusCore gives you the receipts. Every run produces a proof-of-work record \u2014 which tools it called, which tables it read, which writes it made, and whether they passed. A run is only marked Verified when nothing failed and every write went through the approval gate. If the agent couldn't finish, it says so plainly instead of pretending it did.",
-          callout: "Every run, logged and verifiable.",
-        },
-        {
-          eyebrow: "Review-first governance",
-          heading: "The agent proposes. Your team disposes.",
-          body: "PlexusCore is built so nothing reaches production unreviewed. Writes to your warehouse, dbt mutations and pipeline runs are governed by policy: in suggest-only mode the agent proposes and stops; in approval mode changes wait in an inbox for a human decision; only in fully autonomous mode does it act on its own \u2014 and even then, every action is logged. You choose how much rope to give it, per workspace.",
-        },
-        {
-          eyebrow: "Self-learning skills",
-          heading: "It gets better at your data every week.",
-          body: "When PlexusCore solves a task well, it can save the recipe as a reusable skill. Skills that succeed repeatedly \u2014 with no failures \u2014 earn certification, and certified skills replay deterministically: the same request returns the same result, without re-invoking the model. Your platform accumulates a library of proven, repeatable operations tuned to your warehouse \u2014 not generic prompts.",
-        },
-      ],
-      integrations: {
-        heading: "Connect what you already run.",
-        intro: "PlexusCore speaks to your stack directly \u2014 no rip-and-replace.",
-        groups: [
-          { label: "Warehouses & lakehouses", items: "Snowflake, Databricks, DuckDB, Postgres" },
-          { label: "Transform", items: "dbt Core and dbt Cloud" },
-          { label: "Orchestration", items: "Airflow, Dagster, Prefect" },
-          { label: "Sources", items: "600+ connectors, from SaaS apps to databases to object storage" },
-          { label: "Version control", items: "GitHub, with bidirectional sync" },
-        ],
-        footnote: "Don't see yours? Talk to us \u2014 the connector catalog is growing.",
-      },
-      security: {
-        heading: "Enterprise-ready from day one.",
-        intro:
-          "PlexusCore is built for teams that answer to security and compliance, not just deadlines.",
-        items: [
-          { label: "Access", body: "SSO via OIDC, role-based access control and SCIM user provisioning." },
-          { label: "Identity", body: "Multi-factor authentication and per-connection access controls." },
-          { label: "Secrets", body: "Credentials stored in a secrets vault, encrypted at rest \u2014 never in plain text." },
-          { label: "Audit", body: "A complete, exportable audit trail of every action, human or agent." },
-          { label: "Control", body: "Policy-gated writes and a human approval inbox on every change." },
-        ],
-        closing:
-          "Your data stays in your warehouse. PlexusCore operates on it \u2014 it doesn't take custody of it.",
-      },
-      audiences: {
-        heading: "Built for the people who move data.",
-        items: [
-          { role: "Data engineers", body: "Offload the repetitive build work \u2014 staging models, tests, backfills \u2014 and spend your time on architecture, not tickets." },
-          { role: "Analytics engineers", body: "Turn a request into a reviewed dbt model in minutes, with lineage and tests included." },
-          { role: "Data & analytics leaders", body: "Cut the backlog and get governance you can prove, without adding headcount." },
-          { role: "Analysts", body: "Ask for the table or metric you need in plain language, and get an answer grounded in real data." },
-        ],
-      },
-      pilot: {
-        heading: "Start with a guided pilot.",
-        body: "See PlexusCore build a real pipeline against your own warehouse, in a working session with our team. No rip-and-replace, no long setup.",
-        primaryCta: { label: "Request a demo", href: "/company/contact" },
-        secondaryCta: { label: "Talk to sales", href: "/company/contact" },
-      },
-      finalCta: {
-        heading: "Give your data team an agent that ships.",
-        subhead:
-          "See PlexusCore turn a plain-English request into a reviewed, production-ready pipeline \u2014 against your own data.",
-        primaryCta: { label: "Request a demo", href: "/company/contact" },
-        secondaryCta: { label: "See how it works", href: "#how-it-works" },
-      },
-    },
-  },
-  {
-    slug: "plexusiq",
-    name: "PlexusIQ",
-    tag: "Decision intelligence",
-    headline: "From metrics to decisions in one governed layer",
-    summary:
-      "A decision-intelligence suite that unifies metrics, ML predictions and natural-language analytics on top of your data platform.",
-    description:
-      "PlexusIQ gives your organization a single semantic layer where every metric is defined once and used everywhere — in dashboards, forecasts and conversational analytics. Business users ask questions in plain language; PlexusIQ answers with governed, explainable numbers backed by lineage you can audit.",
-    capabilities: [
-      {
-        title: "Semantic metrics layer",
-        body: "Version-controlled metric definitions consumed consistently by BI tools, notebooks, APIs and AI assistants.",
-      },
-      {
-        title: "Conversational analytics",
-        body: "Natural-language questions answered from governed metrics — with the SQL, lineage and confidence shown, not hidden.",
-      },
-      {
-        title: "Forecasting & ML",
-        body: "Built-in forecasting, anomaly detection and propensity models that publish predictions back into the metrics layer.",
-      },
-      {
-        title: "Decision workflows",
-        body: "Alerts, approvals and scenario planning that connect insight to the operational systems where decisions execute.",
-      },
-    ],
-    stats: [
-      { value: "10x", label: "Faster time-to-answer for business questions" },
-      { value: "1", label: "Definition per metric, everywhere it is consumed" },
-      { value: "85%", label: "Of routine reporting questions self-served by business users" },
-    ],
-    faqs: [
-      {
-        q: "Does PlexusIQ replace our BI tools?",
-        a: "No \u2014 it feeds them. The semantic layer serves the same governed metrics to your existing BI, notebooks, APIs and the built-in conversational analytics, so adoption starts from the tools people already use.",
-      },
-      {
-        q: "How does conversational analytics stay trustworthy?",
-        a: "Every answer shows its work: the metric definition used, the generated SQL, the lineage and a confidence signal. Analysts can verify in one click, which is why finance teams sign off on it.",
-      },
-      {
-        q: "What does implementation involve?",
-        a: "A metrics discovery sprint with your analysts, then the semantic layer built over your existing platform \u2014 most clients see their first governed metrics live inside four weeks.",
-      },
-    ],
-  },
-  {
-    slug: "agentmesh",
-    name: "AgentMesh",
-    tag: "Agentic AI runtime",
-    headline: "Run AI agents you can actually trust",
-    summary:
-      "An orchestration and governance runtime for deploying fleets of AI agents with policy guardrails, observability and human oversight.",
-    description:
-      "AgentMesh is the control plane for the agentic enterprise. It lets teams compose agents from models, tools and knowledge; enforces declarative policies on every action; and records complete decision traces. Graduated autonomy means agents earn independence with evidence — and every irreversible action keeps a human hand on the switch.",
-    capabilities: [
-      {
-        title: "Agent orchestration",
-        body: "Compose single agents or multi-agent workflows with tool access, memory and structured handoffs between agents and humans.",
-      },
-      {
-        title: "Policy guardrails",
-        body: "Declarative rules evaluated on every tool call: permissions, budgets, rate limits and hard stops for irreversible operations.",
-      },
-      {
-        title: "Full observability",
-        body: "Complete traces of inputs, reasoning, actions and outcomes — searchable, auditable and wired to your monitoring stack.",
-      },
-      {
-        title: "Evaluation harness",
-        body: "Continuous regression suites and model-graded scoring so every prompt, model or tool change is proven before release.",
-      },
-    ],
-    stats: [
-      { value: "100%", label: "Of agent actions policy-checked and logged" },
-      { value: "70%", label: "Average reduction in manual effort on automated workflows" },
-      { value: "0", label: "Irreversible actions without explicit authorization" },
-    ],
-    faqs: [
-      {
-        q: "Which model providers does AgentMesh support?",
-        a: "All major providers \u2014 Anthropic, OpenAI, the cloud model platforms \u2014 plus private deployments. Policy, logging and evaluation sit above the model layer, so you can switch or mix providers without rebuilding governance.",
-      },
-      {
-        q: "How does AgentMesh satisfy risk and compliance teams?",
-        a: "Declarative policy rules the second line can read and version, complete decision logs retained as a book of record, graduated autonomy with measured reliability, and hard stops on irreversible actions. It was designed with bank validators in the room.",
-      },
-      {
-        q: "Can we start small?",
-        a: "That is the intended path: one workflow, propose-only mode, four to six weeks to a measured baseline \u2014 then autonomy expands with evidence. The platform grows from one agent to a governed fleet without re-architecture.",
-      },
-    ],
-  },
-];
+export const PRODUCTS: Product[] = productsSeed as Product[];
 
 export type Solution = {
   slug: string;
@@ -701,7 +407,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         title: "Agent engineering",
-        body: "Tool integration, memory, planning and multi-agent coordination built on robust runtimes — including our AgentMesh product.",
+        body: "Tool integration, memory, planning and multi-agent coordination built on robust runtimes.",
       },
       {
         title: "Safety & guardrails",
@@ -721,14 +427,14 @@ export const SOLUTIONS: Solution[] = [
     caseStudy: {
       client: "European corporate bank",
       challenge: "KYC periodic reviews consuming analyst-days per case with a growing backlog, while the second line demanded more evidence per decision, not less \u2014 headcount could not close the gap.",
-      approach: "AgentMesh agents assembling evidence, screening media and drafting assessments in propose-only mode first; graduated autonomy earned per action class with a complete decision log the validators helped design.",
+      approach: "Agents assembling evidence, screening media and drafting assessments in propose-only mode first; graduated autonomy earned per action class with a complete decision log the validators helped design.",
       results: [
         { metric: "8x", label: "faster review cycle times" },
         { metric: "100%", label: "of agent actions policy-checked and logged" },
         { metric: "0", label: "findings on the process in the next exam" },
       ],
     },
-    technologies: ["AgentMesh", "Anthropic Claude", "Model Context Protocol", "LangGraph", "OpenAI", "AWS Bedrock", "Azure AI Foundry", "Temporal", "Kubernetes", "OpenTelemetry"],
+    technologies: ["Anthropic Claude", "Model Context Protocol", "LangGraph", "OpenAI", "AWS Bedrock", "Azure AI Foundry", "Temporal", "Kubernetes", "OpenTelemetry"],
     faqs: [
       {
         q: "How is agentic AI different from the copilots we already deployed?",
@@ -747,7 +453,7 @@ export const SOLUTIONS: Solution[] = [
         a: "Yes \u2014 that is most of the engineering. Agents integrate through your existing APIs and access-control model, holding scoped credentials like any other principal. If your identity and permission hygiene needs work first, we will tell you, because agent safety inherits it.",
       },
     ],
-    relatedProduct: "agentmesh",
+    relatedProduct: "plexusqual",
   },
   {
     slug: "app-building",
@@ -1051,7 +757,7 @@ export const INDUSTRIES: Industry[] = [
       {
         metric: "8x",
         title: "Faster KYC periodic reviews with governed agents",
-        body: "Agentic workflows on AgentMesh assemble evidence and draft assessments for human approval; review cycle time dropped from days to hours with a complete decision log.",
+        body: "Agentic workflows assemble evidence and draft assessments for human approval; review cycle time dropped from days to hours with a complete decision log.",
       },
     ],
     useCases: [
@@ -1471,15 +1177,6 @@ export const FOOTER_LINKS: { heading: string; links: { label: string; href: stri
     ],
   },
   {
-    heading: "Products",
-    links: [
-      { label: "PlexusCore", href: "/products/plexuscore" },
-      { label: "PlexusIQ", href: "/products/plexusiq" },
-      { label: "AgentMesh", href: "/products/agentmesh" },
-      { label: "All products", href: "/products" },
-    ],
-  },
-  {
     heading: "Services",
     links: [
       { label: "Consulting & Advisory", href: "/services#consulting" },
@@ -1619,7 +1316,7 @@ export const ABOUT: AboutContent = {
       { year: "2000s", event: "Our founders cut their teeth building enterprise data warehouses and BI programs inside global consultancies and Fortune 500 data teams." },
       { year: "2010s", event: "Leading platform practices through the big-data and cloud era — lakehouse migrations, streaming architectures, data organizations built from scratch." },
       { year: "2020–24", event: "Taking machine learning and then generative AI into production for banks, insurers, retailers and manufacturers — and learning what survives contact with reality." },
-      { year: "2025", event: "First agentic systems delivered into regulated industries across our prior roles — the experience that became the AgentMesh design." },
+      { year: "2025", event: "First agentic systems delivered into regulated industries across our prior roles." },
       { year: "2026", event: "Dataplexor founded: the patterns of a hundred-plus builds productized, a senior-only team, and nothing to unlearn." },
     ],
   },
@@ -1715,7 +1412,7 @@ export const CAREERS: CareersContent = {
   openings: [
     { title: "Senior Data Engineer", team: "Platform Engineering", location: "San Francisco / Remote", type: "Full-time", applyHref: "/company/contact" },
     { title: "Machine Learning Engineer", team: "AI Practice", location: "Remote (US/EU)", type: "Full-time", applyHref: "/company/contact" },
-    { title: "Agentic Systems Engineer", team: "AgentMesh Product", location: "San Francisco", type: "Full-time", applyHref: "/company/contact" },
+    { title: "Agentic Systems Engineer", team: "Agentic AI Practice", location: "San Francisco", type: "Full-time", applyHref: "/company/contact" },
     { title: "Principal Consultant, Data Strategy", team: "Consulting & Advisory", location: "New York / Remote", type: "Full-time", applyHref: "/company/contact" },
     { title: "Analytics Engineer", team: "PlexusIQ Product", location: "Remote (US)", type: "Full-time", applyHref: "/company/contact" },
     { title: "Engagement Manager", team: "Consulting & Advisory", location: "London", type: "Full-time", applyHref: "/company/contact" },

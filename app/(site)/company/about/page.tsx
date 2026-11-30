@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { PageHero, CtaBanner } from "@/components/sections";
-import { Container, Eyebrow, PillButton, SectionTitle, StatTile } from "@/components/ui";
-import { MarkBackdrop } from "@/components/Logo";
+import { CellGrid, CheckList, CtaBanner, PageHero } from "@/components/sections";
+import { Button, Label, Section, SectionHead } from "@/components/ui";
 import { getAbout } from "@/lib/sitecontent";
-import { IllustrationCard } from "@/components/ConceptArt";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -17,152 +15,110 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        wave="aurora"
-        eyebrow="Company"
+        crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "About us" }]}
+        label="About us"
         title={about.hero.title}
-        subtitle={about.hero.subtitle}
+        lead={about.hero.subtitle}
         actions={
           <>
-            <PillButton href="/company/careers" variant="teal">
-              Join our team
-            </PillButton>
-            <PillButton href="/company/leadership" variant="outline">
-              Meet our leadership
-            </PillButton>
+            <Button href="/company/leadership">Meet the leadership</Button>
+            <Button href="/company/careers" variant="secondary">
+              Careers
+            </Button>
           </>
         }
       />
 
-      <section className="relative overflow-hidden bg-brand text-white">
-        <MarkBackdrop
-          className="right-[-5%] top-1/2 h-[220%] -translate-y-1/2"
-          opacity={0.08}
-        />
-        <Container className="relative py-20 sm:py-24">
-          <Eyebrow dark>Our mission</Eyebrow>
-          <p className="mt-6 max-w-4xl text-3xl font-semibold leading-snug tracking-tight sm:text-4xl">
-            {about.mission}
-          </p>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-20 sm:py-24">
-          <div className="grid gap-14 lg:grid-cols-2">
-            <div>
-              <SectionTitle>Our story</SectionTitle>
-              <div className="mt-6 space-y-5 leading-relaxed text-ink-soft">
-                {about.story.paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-            <div className="grid content-start gap-5 sm:grid-cols-2">
-              {about.stats.map((s) => (
-                <StatTile key={s.label} value={s.value} label={s.label} />
-              ))}
-            </div>
+      {/* Mission + story */}
+      <Section>
+        <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Label rule={false}>Our mission</Label>
+            <p className="display display-2 mt-6">{about.mission}</p>
           </div>
-        </Container>
-      </section>
+          <div className="space-y-5 text-[17px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
+            {about.story.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+        {about.stats?.length ? (
+          <dl className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {about.stats.map((stat) => (
+              <div key={stat.label} className="border-t border-ink pt-5">
+                <dt className="sr-only">{stat.label}</dt>
+                <dd>
+                  <span className="display figures block text-[52px] leading-none">{stat.value}</span>
+                  <span className="mt-4 block text-[15px] leading-relaxed text-ink-soft">
+                    {stat.label}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+      </Section>
 
-      <section className="bg-ink text-white">
-        <Container className="py-20 sm:py-24">
-          <Eyebrow dark>{about.timeline.eyebrow}</Eyebrow>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-            {about.timeline.title}
-          </h2>
-          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
+      {/* Values */}
+      <Section tone="ink">
+        <SectionHead dark label="Values" title="What we hold ourselves to" />
+        <div className="mt-14">
+          <CellGrid items={about.values} columns={4} dark numbered />
+        </div>
+      </Section>
+
+      {/* Timeline */}
+      {about.timeline?.milestones?.length ? (
+        <Section tone="white">
+          <SectionHead label={about.timeline.eyebrow} title={about.timeline.title} />
+          <ol className="mt-12 border-t border-ink">
             {about.timeline.milestones.map((m) => (
-              <div key={m.year} className="border-t-2 border-teal pt-5">
-                <p className="font-display text-2xl font-bold text-teal">
+              <li key={m.year} className="grid gap-x-12 gap-y-2 border-b border-rule py-7 md:grid-cols-12">
+                <p className="display figures text-[30px] leading-none text-brand md:col-span-3">
                   {m.year}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-white/75">
-                  {m.event}
-                </p>
+                <p className="text-[17px] leading-relaxed text-ink md:col-span-8">{m.event}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      ) : null}
+
+      {/* Commitments */}
+      <Section>
+        <div className="grid gap-x-16 gap-y-16 lg:grid-cols-2">
+          {[about.responsibleAi, about.dataHandling].map((block) => (
+            <div key={block.title}>
+              <Label rule={false}>Commitments</Label>
+              <h2 className="display display-2 mt-6">{block.title}</h2>
+              <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">{block.intro}</p>
+              <div className="mt-8">
+                <CheckList items={block.commitments} />
               </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>Where we are</SectionTitle>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {about.locations.map((o) => (
-              <div key={o.city} className="rounded-2xl border border-line p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-                  {o.role}
-                </p>
-                <h3 className="mt-2 text-2xl font-bold tracking-tight text-ink">
-                  {o.city}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  {o.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-mist">
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>What we believe</SectionTitle>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {about.values.map((value) => (
-              <IllustrationCard
-                key={value.title}
-                title={value.title}
-                body={value.body}
-                label={value.title}
-              />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-20 sm:py-24">
-          <div className="grid gap-14 lg:grid-cols-2">
-            <div>
-              <SectionTitle>{about.responsibleAi.title}</SectionTitle>
-              <p className="mt-5 leading-relaxed text-ink-soft">
-                {about.responsibleAi.intro}
-              </p>
-              <ul className="mt-6 space-y-4">
-                {about.responsibleAi.commitments.map((item) => (
-                  <li key={item} className="flex gap-3 leading-relaxed text-ink-soft">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div>
-              <SectionTitle>{about.dataHandling.title}</SectionTitle>
-              <p className="mt-5 leading-relaxed text-ink-soft">
-                {about.dataHandling.intro}
-              </p>
-              <ul className="mt-6 space-y-4">
-                {about.dataHandling.commitments.map((item) => (
-                  <li key={item} className="flex gap-3 leading-relaxed text-ink-soft">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
+          ))}
+        </div>
+      </Section>
 
-      <CtaBanner
-        title="Work with us — or come work here"
-        body="Whether you have a problem to solve or a career to build, we'd like to hear from you."
-      />
+      {/* Locations */}
+      {about.locations?.length ? (
+        <Section tone="sand">
+          <Label>Where we are</Label>
+          <ul className="grid lg:grid-cols-3 lg:gap-x-12">
+            {about.locations.map((loc) => (
+              <li key={loc.city} className="border-b border-rule py-8">
+                <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+                  {loc.role}
+                </p>
+                <h3 className="display display-3 mt-4">{loc.city}</h3>
+                <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{loc.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      <CtaBanner secondary={{ label: "Open roles", href: "/company/careers" }} />
     </>
   );
 }
