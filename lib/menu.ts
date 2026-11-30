@@ -55,7 +55,7 @@ function productFocus(product: Product | undefined): MenuFocus | undefined {
     title: product.headline,
     href: `/products/${product.slug}`,
     cta: `Explore ${product.name}`,
-    plate: { big: product.name, small: product.status || undefined },
+    plate: { big: product.name, small: "Product" },
     mark: product.slug,
   };
 }

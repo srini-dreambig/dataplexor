@@ -293,18 +293,6 @@ export function CheckList({ items, dark = false }: { items: string[]; dark?: boo
 /* Products                                                           */
 /* ------------------------------------------------------------------ */
 
-export function StatusTag({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-  return (
-    <span
-      className={`inline-flex h-6 items-center border px-2 text-[12px] font-medium uppercase tracking-[0.07em] ${
-        dark ? "border-white/40 text-white" : "border-ink/25 text-ink-soft"
-      }`}
-    >
-      {children}
-    </span>
-  );
-}
-
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
     <ul className="grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
@@ -314,12 +302,9 @@ export function ProductGrid({ products }: { products: Product[] }) {
             href={`/products/${product.slug}`}
             className="group flex h-full flex-col p-7 transition-colors hover:bg-tint lg:p-9"
           >
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+            <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
                 {product.tag}
               </p>
-              {product.status ? <StatusTag>{product.status}</StatusTag> : null}
-            </div>
             <div className="mt-9 flex items-center gap-4">
               <ProductMark slug={product.slug} name={product.name} />
               <h3 className="display text-[32px] leading-none">{product.name}</h3>

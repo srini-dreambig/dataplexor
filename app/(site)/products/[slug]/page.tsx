@@ -9,7 +9,6 @@ import {
   CtaBanner,
   FaqSection,
   PageHero,
-  StatusTag,
 } from "@/components/sections";
 import { ProductRichPage } from "@/components/ProductRichPage";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
@@ -95,11 +94,6 @@ export default async function ProductPage({
             <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <Label rule={false}>Overview</Label>
-                {product.status ? (
-                  <p className="mt-6">
-                    <StatusTag>{product.status}</StatusTag>
-                  </p>
-                ) : null}
               </div>
               <p className="display display-3 lg:col-span-8">{product.description}</p>
             </div>

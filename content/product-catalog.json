@@ -3,7 +3,6 @@
     "slug": "plexusqual",
     "name": "PlexusQual",
     "tag": "Data quality gate",
-    "status": "Version 1.0",
     "headline": "Clear the data before anything reads it.",
     "summary": "A quality gate that answers before the read. A job or an agent asks whether a table can be relied on, gets a status it can branch on, and keeps a signed receipt beside whatever it produced.",
     "description": "Most quality tools tell a pipeline, afterwards, that the data it already consumed was wrong. PlexusQual sits in front of the read. A table nobody watches comes back as unknown rather than trusted, so admitting one is a decision somebody makes out loud. Profiling, checks, contracts, lineage, incidents and evidence are the machinery that earns that verdict.",
@@ -47,10 +46,6 @@
         "label": "Systems it connects to, each opened read-only"
       },
       {
-        "value": "1.0.0",
-        "label": "Current version, with the feature surface frozen"
-      },
-      {
         "value": "90 days",
         "label": "Evaluation licence that needs no signature"
       }
@@ -79,7 +74,6 @@
     "slug": "plexuspact",
     "name": "PlexusPact",
     "tag": "Data contracts at the boundary",
-    "status": "",
     "headline": "Check every partner file against the agreement that governs it.",
     "summary": "PlexusPact stands at the boundary of your platform. It validates every incoming file and feed against its contract and hands downstream a signed verdict before a single bad row lands.",
     "description": "Every week pipelines load partner files that nobody checked against the agreement governing them. PlexusPact puts that check at the point of entry: the contract is the reference, each delivery is validated against it, and the result travels downstream with the data.",
@@ -341,7 +335,6 @@
         }
       }
     },
-    "status": "",
     "scope": []
   },
   {
@@ -384,14 +377,12 @@
         "a": "A metrics discovery sprint with your analysts, then the semantic layer built over your existing platform — most clients see their first governed metrics live inside four weeks."
       }
     ],
-    "status": "",
     "scope": []
   },
   {
     "slug": "semora",
     "name": "Semora",
     "tag": "Conversational BI",
-    "status": "",
     "headline": "Ask your data in plain language, inside Databricks.",
     "summary": "Semora is conversational BI that works within Databricks. A semantic layer and your business context sit behind every question, so answers use the definitions your organisation has agreed.",
     "description": "Asking a question of data is easy. Getting an answer that means the same thing to finance as it does to sales is the hard part. Semora puts a semantic layer and business context between the question and the data, and it runs where the data already lives: inside Databricks.",
@@ -421,7 +412,6 @@
     "slug": "nimblis",
     "name": "Nimblis",
     "tag": "Streaming data reliability",
-    "status": "Early access",
     "headline": "Reliability for the data that never stops moving.",
     "summary": "Managed real-time data reliability for streaming platforms such as Kafka, Flink and Spark Structured Streaming. A hosted control plane, with a lightweight read-only agent that runs in your environment.",
     "description": "Nimblis watches streaming platforms without asking for a way in. The agent that runs in your environment only makes outbound connections, cannot run commands and cannot raise its own permissions. Assets, lineage, SLOs and incidents come from your own integrations, and incidents reach the channels your teams already use.",
@@ -452,10 +442,7 @@
       }
     ],
     "stats": [],
-    "scope": [
-      "The foundation is built: tenancy, identity, roles, audit, agent registration and heartbeat, connector configuration and notifications.",
-      "Deploys to Kubernetes with a Helm chart. The agent runs as a non-root user on a read-only filesystem."
-    ],
+    "scope": [],
     "faqs": [
       {
         "q": "What access does the agent need?",
@@ -475,7 +462,6 @@
     "slug": "caro",
     "name": "Caro",
     "tag": "Clinical protocol consistency",
-    "status": "Pilot",
     "headline": "Find where a trial protocol contradicts itself.",
     "summary": "Caro reads a clinical trial protocol and finds the places where the document disagrees with itself, before those contradictions surface as amendments, query storms and enrolment delays.",
     "description": "The operational parameters say five planned visits but the schedule of activities defines four. Arm enrolment targets sum to 600 while the total says 620. A randomisation factor is used but no arm declares it. These contradictions survive manual review. Caro finds them with deterministic rules, shows the exact lines each finding came from, and leaves every decision to a named person.",

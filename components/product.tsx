@@ -8,11 +8,10 @@ export function ProductFacts({ product }: { product: Product }) {
   const rows = [
     { k: "Product", v: product.name },
     { k: "Area", v: product.tag },
-    ...(product.status ? [{ k: "Stage", v: product.status }] : []),
     { k: "From", v: "Dataplexor" },
   ];
   return (
-    <dl className="grid grid-cols-2 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 lg:grid-cols-3">
       {rows.map((row, i) => (
         <div
           key={row.k}

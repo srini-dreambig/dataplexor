@@ -169,8 +169,6 @@ export type Product = {
   slug: string;
   name: string;
   tag: string;
-  /** Release stage shown beside the name, e.g. "Version 1.0" or "Pilot". */
-  status?: string;
   headline: string;
   summary: string;
   description: string;
