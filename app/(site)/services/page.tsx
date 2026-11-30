@@ -109,7 +109,7 @@ export default function ServicesPage() {
           </>
         }
         aside={
-          <nav aria-label="Services" className="bg-paper">
+          <nav aria-label="Services" className="border-t border-ink">
             <p className="border-b border-rule px-6 py-4 text-[13px] font-medium uppercase tracking-[0.09em] text-ink">
               On this page
             </p>

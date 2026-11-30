@@ -42,7 +42,7 @@ export default async function CareersPage() {
               <li key={`${job.title}-${job.location}`} className="border-b border-rule">
                 <Link
                   href={job.applyHref || "/company/contact"}
-                  className="group grid items-center gap-x-8 gap-y-2 py-6 transition-colors hover:bg-sand/70 md:grid-cols-12"
+                  className="group grid items-center gap-x-8 gap-y-2 py-6 transition-colors hover:bg-tint md:grid-cols-12"
                 >
                   <span className="display display-3 md:col-span-5 md:pl-2 group-hover:text-brand">
                     {job.title}

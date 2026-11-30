@@ -56,7 +56,7 @@ const BUTTON_STYLES: Record<ButtonVariant, { base: string; box: string }> = {
     box: "bg-ink text-white",
   },
   inverse: {
-    base: "bg-white text-ink hover:bg-sand",
+    base: "bg-white text-ink hover:bg-tint",
     box: "bg-brand text-white",
   },
   "outline-inverse": {
@@ -172,9 +172,9 @@ export function Section({
   id?: string;
 }) {
   const tones = {
-    paper: "bg-paper",
-    white: "bg-white",
-    sand: "bg-sand",
+    paper: "border-t border-rule bg-white",
+    white: "border-t border-rule bg-white",
+    sand: "border-t border-rule bg-white",
     ink: "on-dark bg-ink text-white",
   };
   return (

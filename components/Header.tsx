@@ -33,7 +33,7 @@ function CalendarIcon() {
 /** Typographic plate that stands in for a picture in the "In focus" column. */
 function FocusPlate({ focus }: { focus: MenuFocus }) {
   return (
-    <div className="ruled relative flex aspect-[16/9] flex-col justify-between overflow-hidden bg-sand">
+    <div className="ruled relative flex aspect-[16/9] flex-col justify-between overflow-hidden bg-tint">
       <div className="px-5 pt-4">
         {focus.plate.small ? (
           <p className="text-[12px] uppercase tracking-[0.09em] text-ink-soft">
@@ -255,7 +255,7 @@ export function Header({ menus }: { menus: Menu[] }) {
       ) : null}
 
       <header
-        className="sticky top-0 z-50 bg-sand"
+        className="sticky top-0 z-50 border-b border-rule bg-white"
         onMouseLeave={scheduleLeave}
         onMouseEnter={cancelLeave}
       >

@@ -25,7 +25,7 @@ export async function StoryNext({ path }: { path: string }) {
   const button = buttonClasses("primary");
 
   return (
-    <section className="border-t border-rule bg-sand">
+    <section className="border-t border-rule bg-white">
       <Link href={next.href} className="group block">
         <Container className="grid gap-x-12 gap-y-8 py-14 lg:grid-cols-12 lg:items-center lg:py-16">
           <div className="relative aspect-[16/9] overflow-hidden bg-sand-deep lg:col-span-5">

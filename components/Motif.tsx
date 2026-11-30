@@ -8,7 +8,7 @@ export type MotifName = "trust" | "build" | "act" | "proof" | "handover";
 type Tone = "paper" | "ink" | "brand";
 
 const TONES: Record<Tone, { ground: string; a: string; b: string; line: string }> = {
-  paper: { ground: "#efece5", a: "#2338ec", b: "#0c0e14", line: "#0c0e14" },
+  paper: { ground: "#ffffff", a: "#2338ec", b: "#0c0e14", line: "#0c0e14" },
   ink: { ground: "#161922", a: "#5b6bff", b: "#f8f7f3", line: "#f8f7f3" },
   brand: { ground: "#2338ec", a: "#ffffff", b: "#14209c", line: "#ffffff" },
 };

@@ -77,7 +77,7 @@ export function PageHero({
   const part = path ? partFor(path) : undefined;
   const hasRight = Boolean(photo || aside);
   return (
-    <section className="border-b border-rule bg-sand">
+    <section className="bg-white">
       <Container className={compact ? "pb-14 pt-10 lg:pb-16" : "pb-16 pt-10 lg:pb-20"}>
         {crumbs || part ? (
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
@@ -113,22 +113,17 @@ export function PageHero({
           {hasRight ? (
             <div className="lg:col-span-5">
               {photo ? (
-                <div
-                  className={`relative overflow-hidden bg-sand-deep ${
-                    compact ? "aspect-[16/9]" : aside ? "aspect-[3/2]" : "aspect-[4/3]"
-                  }`}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 42vw, 100vw"
-                    className={`object-cover ${photo.render ? "" : "photo"}`}
-                  />
-                </div>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  priority
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className={`h-auto w-full ${photo.render ? "" : "photo"}`}
+                />
               ) : null}
-              {aside ? <div className={photo ? "border-t border-rule" : ""}>{aside}</div> : null}
+              {aside ? <div className={photo ? "mt-8" : ""}>{aside}</div> : null}
             </div>
           ) : null}
         </div>
@@ -207,7 +202,7 @@ export function LinkRows({
         <li key={item.href} className="border-b border-rule">
           <Link
             href={item.href}
-            className="group grid items-center gap-x-8 gap-y-2 py-7 transition-colors hover:bg-sand/70 md:grid-cols-12 lg:py-8"
+            className="group grid items-center gap-x-8 gap-y-2 py-7 transition-colors hover:bg-tint md:grid-cols-12 lg:py-8"
           >
             <span className="figures text-[14px] text-muted md:col-span-1 md:pl-2">
               {String(i + 1).padStart(2, "0")}
@@ -278,7 +273,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
         <li key={product.slug} className="border-b border-r border-rule">
           <Link
             href={`/products/${product.slug}`}
-            className="group flex h-full flex-col p-7 transition-colors hover:bg-white lg:p-9"
+            className="group flex h-full flex-col p-7 transition-colors hover:bg-tint lg:p-9"
           >
             <div className="flex items-start justify-between gap-4">
               <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">

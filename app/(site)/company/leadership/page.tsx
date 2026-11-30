@@ -43,7 +43,7 @@ export default async function LeadershipPage() {
                   className="aspect-[4/5] w-full object-cover grayscale"
                 />
               ) : (
-                <div className="ruled flex aspect-[4/3] w-full items-end bg-sand p-5" aria-hidden>
+                <div className="ruled flex aspect-[4/3] w-full items-end bg-tint p-5" aria-hidden>
                   <span className="display text-[64px] leading-none text-ink/80">
                     {initials(leader.name)}
                   </span>

@@ -74,7 +74,7 @@ export default async function InsightPage({
           { name: post.title, path: `/insights/${post.slug}` },
         ])}
       />
-      <section className="border-b border-rule bg-sand">
+      <section className="bg-white">
         <Container className="pb-14 pt-10 lg:pb-20">
           <Breadcrumbs
             items={[

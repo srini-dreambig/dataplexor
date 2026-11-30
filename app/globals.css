@@ -13,8 +13,9 @@
   --color-muted: #7c7e87;
 
   /* Paper — the warm neutrals the public site is set on */
-  --color-paper: #f8f7f3;
-  --color-sand: #efece5;
+  --color-paper: #ffffff;
+  --color-sand: #ffffff;
+  --color-tint: #f4f2ed;
   --color-sand-deep: #e4e0d6;
   --color-rule: #d5d1c6;
 

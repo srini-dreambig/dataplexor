@@ -2,7 +2,7 @@ import { Button, Container, Label } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center bg-sand">
+    <div className="flex min-h-screen items-center bg-white">
       <Container className="py-24">
         <Label rule={false}>Error 404</Label>
         <h1 className="display display-1 mt-7 max-w-3xl">We could not find that page.</h1>

@@ -47,45 +47,46 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: copy on the left, the image alone on the right */}
-      <section className="relative bg-ink text-white">
-        <div className="relative aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[48%]">
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 48vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <Container className="relative">
-          <div className="py-14 lg:w-[48%] lg:py-28 lg:pr-12">
-            <p className="figures text-[13px] uppercase tracking-[0.09em] text-white/60">
+      {/* Hero: copy on the left, the whole image on the right */}
+      <section className="bg-white">
+        <Container className="grid items-center gap-x-14 gap-y-12 py-14 lg:grid-cols-12 lg:py-24">
+          <div className="lg:col-span-6">
+            <p className="figures text-[13px] uppercase tracking-[0.09em] text-muted">
               Part 01 of {String(PART_COUNT).padStart(2, "0")}
               <span className="mx-2.5" aria-hidden>·</span>
-              <span className="text-white">The gap</span>
+              <span className="text-ink">The gap</span>
             </p>
             <h1 className="display display-1 mt-7 lg:!text-[clamp(2.75rem,1rem+3.6vw,4.5rem)]">
               {home.hero.title}
             </h1>
-            <p className="mt-8 max-w-[38rem] text-[19px] leading-[1.6] text-white/80 lg:text-[20px]">
+            <p className="mt-8 max-w-[38rem] text-[19px] leading-[1.6] text-ink-soft lg:text-[20px]">
               {home.hero.subtitle}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button href={home.hero.primaryCta.href}>{home.hero.primaryCta.label}</Button>
               {home.hero.secondaryCta?.label ? (
-                <Button href={home.hero.secondaryCta.href} variant="inverse">
+                <Button href={home.hero.secondaryCta.href} variant="secondary">
                   {home.hero.secondaryCta.label}
                 </Button>
               ) : null}
             </div>
           </div>
+          <div className="lg:col-span-6">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              priority
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
         </Container>
       </section>
 
       {/* At a glance */}
-      <section className="border-b border-rule bg-paper">
+      <section className="border-y border-rule bg-white">
         <Container>
           <ul className="grid grid-cols-2 lg:grid-cols-4">
             {glance.map((row, i) => (
@@ -115,7 +116,7 @@ export default async function HomePage() {
 
       {/* In focus strip */}
       {settings.announcement ? (
-        <section className="border-b border-rule bg-sand">
+        <section className="bg-white">
           <Container>
             <Link
               href={settings.announcementHref || "/insights"}
@@ -195,7 +196,7 @@ export default async function HomePage() {
           lead="Where the same problem kept turning up in client work, we built a product for it. Each is sold on its own and works with the stack you already run."
           action={<TextLink href="/products">All products</TextLink>}
         />
-        <div className="mt-14 bg-paper">
+        <div className="mt-14">
           <ProductGrid products={products} />
         </div>
       </Section>

@@ -12,7 +12,7 @@ export function ProductFacts({ product }: { product: Product }) {
     { k: "From", v: "Dataplexor" },
   ];
   return (
-    <dl className="bg-paper">
+    <dl className="border-t border-ink">
       {rows.map((row) => (
         <div
           key={row.k}
