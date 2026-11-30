@@ -2,319 +2,423 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
-import { NAV } from "@/lib/site";
-import { Container, ArrowIcon } from "@/components/ui";
-import { ProductMark, hasProductMark } from "@/components/ProductLogo";
-import { ConceptArt, conceptForHref } from "@/components/ConceptArt";
-
-/** Product slug for a menu href, when it points at a product with a mark. */
-function productMarkSlug(href: string): string | null {
-  if (!href.startsWith("/products/")) return null;
-  const slug = href.split("/")[2];
-  return slug && hasProductMark(slug) ? slug : null;
-}
+import { Arrow, ArrowBox, Container, Label, buttonClasses } from "@/components/ui";
+import type { Menu, MenuFocus } from "@/lib/menu";
+import { ProductMark } from "@/components/ProductLogo";
 
 function Chevron({ open = false }: { open?: boolean }) {
   return (
     <svg
       viewBox="0 0 12 12"
-      className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`}
+      className={`h-3 w-3 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
       fill="none"
       aria-hidden
     >
-      <path
-        d="M2 4.5 6 8l4-3.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M2 4.25 6 8l4-3.75" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" />
     </svg>
   );
 }
 
-export function Header({ announcement, announcementHref }: {
-  announcement?: string;
-  announcementHref?: string;
-}) {
+function CalendarIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-5 w-5 flex-none" fill="none" aria-hidden>
+      <path d="M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3M13 3v3" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M11 11.5h3v3h-3z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Typographic plate that stands in for a picture in the "In focus" column. */
+function FocusPlate({ focus }: { focus: MenuFocus }) {
+  return (
+    <div className="ruled relative flex aspect-[16/9] flex-col justify-between overflow-hidden bg-tint">
+      <div className="px-5 pt-4">
+        {focus.plate.small ? (
+          <p className="text-[12px] uppercase tracking-[0.09em] text-ink-soft">
+            {focus.plate.small}
+          </p>
+        ) : null}
+        <div className="mt-3 flex items-center gap-4">
+          {focus.mark ? (
+            <ProductMark slug={focus.mark} name={focus.plate.big} size="md" />
+          ) : null}
+          <p
+            className={`display figures leading-none text-ink ${
+              focus.mark
+                ? "text-[clamp(1.75rem,2.6vw,2.5rem)]"
+                : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
+            }`}
+          >
+            {focus.plate.big}
+          </p>
+        </div>
+      </div>
+      <div className="bg-ink px-5 py-2.5 text-[14px] font-medium text-white">
+        {focus.kicker}
+      </div>
+    </div>
+  );
+}
+
+function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void }) {
+  const items = menu.items ?? [];
+  const wide = items.length > 7;
+  const primary = buttonClasses("primary");
+
+  return (
+    <div
+      id={`menu-${menu.label}`}
+      className="menu-in absolute inset-x-0 top-full max-h-[calc(100vh-88px)] overflow-y-auto border-t border-rule bg-paper shadow-[0_28px_56px_-28px_rgba(12,14,20,0.35)]"
+    >
+      <Container>
+        <div
+          className={`grid ${
+            wide
+              ? "grid-cols-[minmax(0,2fr)_minmax(0,0.9fr)]"
+              : "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]"
+          }`}
+        >
+          {/* Discover */}
+          <div className="py-11 pr-10">
+            <Label>Discover</Label>
+            <ul className={`mt-7 ${wide ? "grid grid-cols-2 gap-x-12" : ""}`}>
+              {items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    className="group flex items-center justify-between gap-6 py-[13px]"
+                  >
+                    <span className="flex min-w-0 items-center gap-4">
+                      {item.mark ? (
+                        <ProductMark slug={item.mark} name={item.label} size="sm" />
+                      ) : null}
+                      <span className="min-w-0">
+                        <span className="block text-[19px] leading-snug tracking-[-0.01em] text-ink group-hover:text-brand">
+                          {item.label}
+                        </span>
+                        {item.description ? (
+                          <span className="mt-1 block text-[15px] leading-snug text-muted">
+                            {item.description}
+                          </span>
+                        ) : null}
+                      </span>
+                    </span>
+                    <ArrowBox />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {wide && menu.connect ? (
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-rule pt-7">
+                <p className="max-w-xl text-[17px] leading-relaxed text-ink">
+                  {menu.connect.text}
+                </p>
+                <Link href={menu.connect.cta.href} onClick={onNavigate} className={primary.base}>
+                  <span>{menu.connect.cta.label}</span>
+                  <span className={primary.box} aria-hidden>
+                    <Arrow />
+                  </span>
+                </Link>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Connect */}
+          {!wide ? (
+            <div className="py-11 pr-10">
+              <Label>Connect</Label>
+              {menu.connect ? (
+                <>
+                  <p className="mt-16 text-[19px] leading-[1.55] tracking-[-0.01em] text-ink">
+                    {menu.connect.text}
+                  </p>
+                  <Link
+                    href={menu.connect.cta.href}
+                    onClick={onNavigate}
+                    className={`mt-7 ${primary.base}`}
+                  >
+                    <span>{menu.connect.cta.label}</span>
+                    <span className={primary.box} aria-hidden>
+                      <Arrow />
+                    </span>
+                  </Link>
+                </>
+              ) : null}
+            </div>
+          ) : null}
+
+          {/* In focus */}
+          <div className="border-l border-rule py-11 pl-10">
+            <Label>In focus</Label>
+            {menu.focus ? (
+              <div className="mt-8">
+                <FocusPlate focus={menu.focus} />
+                <p className="display mt-6 text-[25px] leading-[1.2] text-ink">
+                  {menu.focus.title}
+                </p>
+                {menu.focus.meta ? (
+                  <p className="mt-5 flex items-center gap-2.5 text-[17px] text-ink">
+                    <CalendarIcon />
+                    {menu.focus.meta}
+                  </p>
+                ) : null}
+                <Link
+                  href={menu.focus.href}
+                  onClick={onNavigate}
+                  className={`mt-8 ${primary.base}`}
+                >
+                  <span>{menu.focus.cta}</span>
+                  <span className={primary.box} aria-hidden>
+                    <Arrow />
+                  </span>
+                </Link>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
+}
+
+export function Header({ menus }: { menus: Menu[] }) {
   const pathname = usePathname();
+  const [open, setOpen] = useState<string | null>(null);
+  const [pinned, setPinned] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openSection, setOpenSection] = useState<string | null>(null);
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeAll = () => {
-    setOpenMenu(null);
-    setHoveredHref(null);
+    setOpen(null);
+    setPinned(false);
     setMobileOpen(false);
-    setOpenSection(null);
+    setMobileSection(null);
   };
 
   // close on navigation
   useEffect(() => {
-    setOpenMenu(null);
-    setHoveredHref(null);
+    setOpen(null);
+    setPinned(false);
     setMobileOpen(false);
-    setOpenSection(null);
+    setMobileSection(null);
   }, [pathname]);
 
   // close on Escape
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeAll();
+      if (e.key === "Escape") {
+        setOpen(null);
+        setPinned(false);
+        setMobileOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // the mobile sheet covers the page, so the page behind it must not scroll
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const cancelLeave = () => {
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    leaveTimer.current = null;
+  };
+  const scheduleLeave = () => {
+    cancelLeave();
+    if (pinned) return;
+    leaveTimer.current = setTimeout(() => setOpen(null), 180);
+  };
+
+  const active = menus.find((m) => m.label === open && m.items);
+  const isCurrent = (m: Menu) =>
+    m.match ? m.match.some((p) => pathname === p || pathname.startsWith(p + "/")) : false;
+
   return (
-    <header className="sticky top-0 z-50 bg-white/95 shadow-[0_1px_0_0_var(--color-line)] backdrop-blur">
-      {/* top bar */}
-      <div className="bg-ink text-white">
-        <Container className="flex h-9 items-center justify-between text-xs">
-          <p className="hidden truncate pr-6 text-white/80 sm:block">
-            {announcement ? (
-              <Link
-                href={announcementHref || "/insights"}
-                className="hover:text-white"
-              >
-                {announcement}
-              </Link>
-            ) : null}
-          </p>
-          <nav className="flex items-center gap-4 whitespace-nowrap text-white/90">
-            <Link href="/company/contact" className="hover:text-white">
-              Support
-            </Link>
-            <span className="text-white/30">|</span>
-            <Link href="/company/contact" className="hover:text-white">
-              Client Log In
-            </Link>
-          </nav>
-        </Container>
-      </div>
+    <>
+      {active ? (
+        <button
+          type="button"
+          aria-label="Close menu"
+          tabIndex={-1}
+          onClick={closeAll}
+          className="fixed inset-0 z-40 hidden cursor-default bg-ink/45 lg:block"
+        />
+      ) : null}
 
-      {/* main nav */}
-      <Container className="flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="text-ink" aria-label="Dataplexor home">
-          <Logo textClassName="text-[22px]" markClassName="h-9 w-9 text-brand" />
-        </Link>
-
-        {/* desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-          {NAV.map((item) =>
-            item.items ? (
-              <div
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => {
-                  setOpenMenu(item.label);
-                  setHoveredHref(item.items![0].href);
-                }}
-                onMouseLeave={() => {
-                  setOpenMenu((m) => (m === item.label ? null : m));
-                }}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openMenu === item.label}
-                  onClick={() =>
-                    setOpenMenu((m) => (m === item.label ? null : item.label))
-                  }
-                  className={`flex items-center gap-1.5 rounded-md px-3.5 py-2 text-[15px] font-medium transition-colors ${
-                    openMenu === item.label ? "text-brand" : "text-ink hover:text-brand"
-                  }`}
-                >
-                  {item.label}
-                  <Chevron open={openMenu === item.label} />
-                </button>
-
-                {openMenu === item.label ? (
-                  <div className="absolute left-1/2 top-full z-50 w-[640px] -translate-x-1/2 pt-2">
-                    <div className="grid grid-cols-[1fr_250px] gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-xl">
-                      {/* links */}
-                      <div>
-                        {item.items.map((sub) => {
-                          const markSlug = productMarkSlug(sub.href);
-                          return (
-                            <Link
-                              key={sub.href}
-                              href={sub.href}
-                              onClick={closeAll}
-                              onMouseEnter={() => setHoveredHref(sub.href)}
-                              onFocus={() => setHoveredHref(sub.href)}
-                              className={`flex items-start gap-3 rounded-xl px-4 py-3 transition-colors ${
-                                hoveredHref === sub.href ? "bg-brand-soft" : ""
-                              }`}
-                            >
-                              {markSlug ? (
-                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand ring-1 ring-brand/10">
-                                  <ProductMark slug={markSlug} className="h-6 w-6" />
-                                </span>
-                              ) : null}
-                              <span className="min-w-0">
-                                <span className="block text-[15px] font-semibold text-ink">
-                                  {sub.label}
-                                </span>
-                                {sub.description ? (
-                                  <span className="mt-0.5 block text-[13px] text-ink-soft">
-                                    {sub.description}
-                                  </span>
-                                ) : null}
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                      {/* artwork preview panel */}
-                      {(() => {
-                        const active =
-                          item.items.find((s) => s.href === hoveredHref) ??
-                          item.items[0];
-                        return (
-                          <Link
-                            href={active.href}
-                            onClick={closeAll}
-                            className="group flex flex-col overflow-hidden rounded-xl bg-mist ring-1 ring-line"
-                          >
-                            <div className="relative aspect-[16/10] overflow-hidden">
-                              <ConceptArt
-                                concept={conceptForHref(active.href)}
-                                className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:scale-[1.04]"
-                              />
-                            </div>
-                            <div className="flex flex-1 flex-col p-4">
-                              <p className="flex items-center gap-2 text-sm font-bold text-ink group-hover:text-brand">
-                                {productMarkSlug(active.href) ? (
-                                  <ProductMark
-                                    slug={productMarkSlug(active.href)!}
-                                    className="h-5 w-5 shrink-0 text-brand"
-                                  />
-                                ) : null}
-                                {active.label}
-                              </p>
-                              <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-semibold text-brand">
-                                Explore <ArrowIcon className="h-3 w-3" />
-                              </span>
-                            </div>
-                          </Link>
-                        );
-                      })()}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            ) : (
-              <Link
-                key={item.label}
-                href={item.href!}
-                onClick={closeAll}
-                className="rounded-md px-3.5 py-2 text-[15px] font-medium text-ink hover:text-brand"
-              >
-                {item.label}
-              </Link>
-            )
-          )}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/company/contact"
-            className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:inline-flex"
-          >
-            Get in touch
+      <header
+        className="sticky top-0 z-50 border-b border-rule bg-white"
+        onMouseLeave={scheduleLeave}
+        onMouseEnter={cancelLeave}
+      >
+        <Container className="flex h-[68px] items-center gap-6 lg:h-[88px] lg:gap-10">
+          <Link href="/" className="flex-none text-brand" aria-label="Dataplexor home" onClick={closeAll}>
+            <Logo textClassName="text-[24px] text-brand" markClassName="h-9 w-9 text-brand" />
           </Link>
-          {/* mobile toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink lg:hidden"
-            aria-expanded={mobileOpen}
-            aria-label="Toggle menu"
-          >
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none">
-              {mobileOpen ? (
-                <path
-                  d="M6 6l12 12M18 6 6 18"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              ) : (
-                <path
-                  d="M4 7h16M4 12h16M4 17h16"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              )}
-            </svg>
-          </button>
-        </div>
-      </Container>
 
-      {/* mobile nav */}
-      {mobileOpen ? (
-        <div className="border-t border-line bg-white lg:hidden">
-          <Container className="max-h-[70vh] overflow-y-auto py-3">
-            {NAV.map((item) =>
-              item.items ? (
-                <div key={item.label} className="border-b border-line/70">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenSection((s) => (s === item.label ? null : item.label))
+          {/* desktop nav */}
+          <nav className="hidden flex-1 items-center gap-0.5 lg:flex" aria-label="Main">
+            {menus.map((menu) => {
+              const isOpen = open === menu.label;
+              const cls = `flex h-[58px] items-center gap-2.5 rounded-[5px] px-4 text-[18px] tracking-[-0.012em] text-ink transition-colors ${
+                isOpen
+                  ? "bg-sand-deep shadow-[inset_0_0_0_2px_var(--color-brand)]"
+                  : "hover:bg-sand-deep/70"
+              }`;
+              return menu.items ? (
+                <button
+                  key={menu.label}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`menu-${menu.label}`}
+                  onMouseEnter={() => {
+                    cancelLeave();
+                    if (window.matchMedia("(hover: hover)").matches) setOpen(menu.label);
+                  }}
+                  onClick={() => {
+                    if (isOpen && pinned) {
+                      setOpen(null);
+                      setPinned(false);
+                    } else {
+                      setOpen(menu.label);
+                      setPinned(true);
                     }
-                    className="flex w-full items-center justify-between py-3.5 text-left text-[15px] font-semibold text-ink"
-                    aria-expanded={openSection === item.label}
-                  >
-                    {item.label}
-                    <Chevron open={openSection === item.label} />
-                  </button>
-                  {openSection === item.label ? (
-                    <div className="pb-3">
-                      {item.items.map((sub) => {
-                        const markSlug = productMarkSlug(sub.href);
-                        return (
-                          <Link
-                            key={sub.href}
-                            href={sub.href}
-                            onClick={closeAll}
-                            className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-[15px] text-ink-soft hover:bg-brand-soft hover:text-ink"
-                          >
-                            {markSlug ? (
-                              <ProductMark slug={markSlug} className="h-5 w-5 shrink-0 text-brand" />
-                            ) : null}
-                            {sub.label}
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </div>
+                  }}
+                  className={cls}
+                >
+                  <span className={isCurrent(menu) && !isOpen ? "underline decoration-brand decoration-2 underline-offset-[10px]" : ""}>
+                    {menu.label}
+                  </span>
+                  <Chevron open={isOpen} />
+                </button>
               ) : (
                 <Link
-                  key={item.label}
-                  href={item.href!}
+                  key={menu.label}
+                  href={menu.href!}
                   onClick={closeAll}
-                  className="block border-b border-line/70 py-3.5 text-[15px] font-semibold text-ink"
+                  onMouseEnter={() => {
+                    if (!pinned) setOpen(null);
+                  }}
+                  className={cls}
                 >
-                  {item.label}
+                  <span className={isCurrent(menu) ? "underline decoration-brand decoration-2 underline-offset-[10px]" : ""}>
+                    {menu.label}
+                  </span>
                 </Link>
-              )
-            )}
+              );
+            })}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-5">
+            <span className="hidden h-[52px] w-px bg-ink lg:block" aria-hidden />
             <Link
               href="/company/contact"
               onClick={closeAll}
-              className="mt-4 mb-2 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white"
+              className="hidden h-[46px] items-center bg-brand px-4 text-[16px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-brand-dark sm:inline-flex"
             >
-              Get in touch
+              Contact us
             </Link>
-          </Container>
-        </div>
-      ) : null}
-    </header>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="inline-flex h-11 w-11 items-center justify-center border border-ink text-ink lg:hidden"
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden>
+                {mobileOpen ? (
+                  <path d="M5 5l14 14M19 5 5 19" stroke="currentColor" strokeWidth="1.8" />
+                ) : (
+                  <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" strokeWidth="1.8" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </Container>
+
+        {/* desktop mega menu */}
+        {active ? (
+          <div className="hidden lg:block">
+            <MenuPanel key={active.label} menu={active} onNavigate={closeAll} />
+          </div>
+        ) : null}
+
+        {/* mobile sheet */}
+        {mobileOpen ? (
+          <div className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-rule bg-paper lg:hidden">
+            <Container className="pb-10 pt-2">
+              {menus.map((menu) =>
+                menu.items ? (
+                  <div key={menu.label} className="border-b border-rule">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileSection((s) => (s === menu.label ? null : menu.label))
+                      }
+                      className="flex w-full items-center justify-between py-5 text-left text-[20px] tracking-[-0.012em] text-ink"
+                      aria-expanded={mobileSection === menu.label}
+                    >
+                      {menu.label}
+                      <Chevron open={mobileSection === menu.label} />
+                    </button>
+                    {mobileSection === menu.label ? (
+                      <ul className="pb-4">
+                        {menu.items.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={closeAll}
+                              className="group flex items-center justify-between gap-5 py-3"
+                            >
+                              <span className="min-w-0">
+                                <span className="block text-[17px] text-ink">{item.label}</span>
+                                {item.description ? (
+                                  <span className="mt-0.5 block text-[14px] leading-snug text-muted">
+                                    {item.description}
+                                  </span>
+                                ) : null}
+                              </span>
+                              <ArrowBox size="sm" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                ) : (
+                  <Link
+                    key={menu.label}
+                    href={menu.href!}
+                    onClick={closeAll}
+                    className="flex items-center justify-between border-b border-rule py-5 text-[20px] tracking-[-0.012em] text-ink"
+                  >
+                    {menu.label}
+                    <Arrow className="h-4 w-4" />
+                  </Link>
+                )
+              )}
+              <Link
+                href="/company/contact"
+                onClick={closeAll}
+                className={`mt-8 w-full ${buttonClasses("primary").base}`}
+              >
+                <span>Contact us</span>
+                <span className={buttonClasses("primary").box} aria-hidden>
+                  <Arrow />
+                </span>
+              </Link>
+            </Container>
+          </div>
+        ) : null}
+      </header>
+    </>
   );
 }

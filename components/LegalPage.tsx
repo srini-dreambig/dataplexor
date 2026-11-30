@@ -12,10 +12,15 @@ export function LegalPage({
 }) {
   return (
     <>
-      <PageHero compact eyebrow="Legal" title={title} subtitle={`Last updated: ${updated}`} />
-      <section>
-        <Container className="py-16 sm:py-20">
-          <div className="prose-dpx mx-auto max-w-3xl">{children}</div>
+      <PageHero
+        compact
+        crumbs={[{ name: "Home", href: "/" }, { name: "Legal" }, { name: title }]}
+        title={title}
+        lead={`Last updated ${updated}`}
+      />
+      <section className="bg-white">
+        <Container className="py-16 lg:py-20">
+          <div className="prose-dpx max-w-[46rem]">{children}</div>
         </Container>
       </section>
     </>

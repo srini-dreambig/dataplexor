@@ -122,7 +122,7 @@
       {
         "metric": "8x",
         "title": "Faster KYC periodic reviews with governed agents",
-        "body": "Agentic workflows on AgentMesh assemble evidence and draft assessments for human approval; review cycle time dropped from days to hours with a complete decision log."
+        "body": "Agentic workflows assemble evidence and draft assessments for human approval; review cycle time dropped from days to hours with a complete decision log."
       }
     ],
     "useCases": [

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageHero, CtaBanner, FeatureCard, Testimonials, EngageOptions } from "@/components/sections";
-import { Container, Eyebrow, PillButton, SectionTitle, StatTile } from "@/components/ui";
-import { IllustrationCard } from "@/components/ConceptArt";
+import { CellGrid, CtaBanner, DeliveryTimeline, EngageOptions, PageHero } from "@/components/sections";
+import { Arrow, Button, Label, Section } from "@/components/ui";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Services & Consulting",
@@ -59,7 +59,7 @@ const SERVICES = [
       },
       {
         title: "Agentic systems",
-        body: "Autonomous agents with policy guardrails and observability on our AgentMesh runtime.",
+        body: "Autonomous agents with policy guardrails, complete decision logs and observability.",
       },
     ],
   },
@@ -91,111 +91,72 @@ const SERVICES = [
   },
 ];
 
-const STATS = [
-  { value: "100%", label: "Senior practitioners — nobody learns the basics on your budget" },
-  { value: "20+ yrs", label: "Average field experience of every engagement lead" },
-  { value: "18", label: "Industries served across our team's careers" },
-  { value: "0", label: "Handoffs from the people who sold to the people who build" },
-];
-
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        wave="rise"
-        eyebrow="Services & Consulting"
-        title="One partner from strategy to run"
-        subtitle="Most data and AI ambitions die in the handoffs — between the deck that sold the vision and the team that has to build it, between the pilot that impressed and the platform that has to run at 3am. Dataplexor collapses those seams: strategy, engineering and managed operations, delivered by one senior team that stays accountable from the first workshop to the system live in production."
+        path={"/services"}
+        crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
+        title="One team from strategy to run"
+        lead="Most data and AI programmes fail in the handoffs: between the plan and the build, and between the pilot and the system that has to run every night. We advise, build and operate with one senior team that stays accountable throughout."
         actions={
           <>
-            <PillButton href="/company/contact" variant="teal">
-              Start a conversation
-            </PillButton>
-            <PillButton href="/products" variant="outline">
-              View products
-            </PillButton>
+            <Button href="/company/contact">Start a conversation</Button>
+            <Button href="#engage" variant="secondary">
+              Ways to start
+            </Button>
           </>
+        }
+        aside={
+          <nav aria-label="Services">
+            <ul className="grid lg:grid-cols-3">
+              {SERVICES.map((s, i) => (
+                <li key={s.id} className={`border-rule ${i ? "border-t lg:border-l lg:border-t-0" : ""}`}>
+                  <a href={`#${s.id}`} className="group flex items-center justify-between gap-4 px-5 py-6 lg:px-8">
+                    <span>
+                      <span className="block text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+                        {String(i + 1).padStart(2, "0")} · {s.tag}
+                      </span>
+                      <span className="mt-2 block text-[19px] tracking-[-0.01em] text-ink group-hover:text-brand">
+                        {s.name}
+                      </span>
+                    </span>
+                    <Arrow className="h-4 w-4 rotate-90 text-ink" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         }
       />
 
-      <section className="bg-brand-soft">
-        <Container className="py-16 sm:py-20">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STATS.map((stat) => (
-              <StatTile key={stat.label} value={stat.value} label={stat.label} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {SERVICES.map((service, i) => (
-        <section
-          key={service.id}
-          id={service.id}
-          className={i % 2 === 1 ? "bg-mist" : ""}
-        >
-          <Container className="scroll-mt-24 py-20 sm:py-24">
-            <Eyebrow>{service.tag}</Eyebrow>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              {service.name}
-            </h2>
-            <p className="mt-4 max-w-3xl text-2xl font-semibold tracking-tight text-brand">
-              {service.statement}
-            </p>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
+        <Section key={service.id} id={service.id} tone={i % 2 === 1 ? "white" : "paper"}>
+          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <Label rule={false}>
+                {String(i + 1).padStart(2, "0")} · {service.tag}
+              </Label>
+              <h2 className="display display-2 mt-6">{service.name}</h2>
+              <p className="display display-3 mt-5 text-brand">{service.statement}</p>
+            </div>
+            <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
               {service.intro}
             </p>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {service.offerings.map((o) => (
-                <FeatureCard key={o.title} title={o.title} body={o.body} />
-              ))}
-            </div>
-          </Container>
-        </section>
+          </div>
+          <div className="mt-14">
+            <CellGrid items={service.offerings} columns={4} />
+          </div>
+        </Section>
       ))}
 
-      <Testimonials />
-
-      <section className="bg-ink text-white">
-        <Container className="py-20 sm:py-24">
-          <SectionTitle className="text-white">How we engage</SectionTitle>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                title: "Discover",
-                body: "A focused assessment of your data, systems and ambitions — typically two to four weeks, ending in a costed, sequenced roadmap.",
-              },
-              {
-                step: "02",
-                title: "Deliver",
-                body: "Cross-functional pods ship working software in weekly increments, with your engineers embedded from the first sprint.",
-              },
-              {
-                step: "03",
-                title: "Scale & run",
-                body: "We industrialize what works, transfer skills to your teams, and — where you want it — operate the platform under SLAs.",
-              },
-            ].map((phase) => (
-              <IllustrationCard
-                key={phase.step}
-                eyebrow={`Step ${phase.step}`}
-                title={phase.title}
-                body={phase.body}
-                label={phase.title}
-                dark
-              />
-            ))}
-          </div>
-        </Container>
-      </section>
+      <DeliveryTimeline />
 
       <EngageOptions />
 
-      <CtaBanner
-        title="Tell us what you're trying to build"
-        body="We'll respond within one business day with the right people in the room."
-      />
+      <StoryNext path={"/services"} />
+
+      <CtaBanner />
     </>
   );
 }

@@ -1,18 +1,18 @@
 {
   "hero": {
-    "eyebrow": "Data & Analytics · AI · Agentic AI",
-    "title": "We bring clarity to enterprise data and intelligence",
-    "subtitle": "Most enterprises are data-rich and decision-poor — buried in dashboards, pilots and platforms that never quite pay off. Dataplexor changes that equation: we engineer the modern data foundations, production-grade AI and governed agentic systems that turn scattered information into decisions your business can act on and trust. One senior team, across products, services and consulting — from the strategy to the systems that run in production.",
+    "eyebrow": "Data & analytics · AI · Agentic AI",
+    "title": "We bring structure to data and intelligence to decisions.",
+    "subtitle": "Dataplexor is a data, analytics and AI company. We build the data platforms, AI systems and software products that enterprises run in production, and we advise on how to get there.",
     "primaryCta": {
-      "label": "Get in touch",
+      "label": "Talk to our team",
       "href": "/company/contact"
     },
     "secondaryCta": {
-      "label": "Explore our solutions",
-      "href": "/solutions/data-analytics"
+      "label": "See our products",
+      "href": "/products"
     },
     "tertiaryCta": {
-      "label": "View latest research",
+      "label": "Read our research",
       "href": "/insights"
     }
   },
@@ -35,7 +35,7 @@
     }
   ],
   "advantage": {
-    "title": "The Dataplexor advantage",
+    "title": "Senior people, working software, evidence",
     "intro": "Dataplexor is built by people who have spent their careers designing data platforms, shipping production AI and leading transformations inside global consultancies and technology companies — and we do that work the way we always believed it should be done.",
     "items": [
       {

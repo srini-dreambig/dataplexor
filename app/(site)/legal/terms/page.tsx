@@ -29,8 +29,7 @@ export default function TermsPage() {
       <p>
         All content on this site — including text, graphics, logos, product
         names and software — is owned by or licensed to Dataplexor and protected
-        by intellectual property laws. Dataplexor, PlexusCore, PlexusIQ and
-        AgentMesh are trademarks of Dataplexor, Inc. You may view and download
+        by intellectual property laws. Dataplexor and the names of its products are trademarks of Dataplexor, Inc. You may view and download
         content for your internal, non-commercial use, provided you retain all
         proprietary notices.
       </p>

@@ -2,13 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProducts, getProduct } from "@/lib/sitecontent";
-import { PageHero, CtaBanner, FeatureCard, FaqSection } from "@/components/sections";
-import { Container, PillButton, SectionTitle, StatTile, ArrowIcon } from "@/components/ui";
-import { ProductMark, hasProductMark } from "@/components/ProductLogo";
+import { Button, Label, Section } from "@/components/ui";
+import {
+  CellGrid,
+  CheckList,
+  CtaBanner,
+  FaqSection,
+  PageHero,
+  StatusTag,
+} from "@/components/sections";
 import { ProductRichPage } from "@/components/ProductRichPage";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
-import { heroArtForProduct } from "@/lib/art";
+import { OtherProducts, ProductFacts } from "@/components/product";
+import { ProductLockup } from "@/components/ProductLogo";
+import { StoryNext } from "@/components/story";
 
 type Params = { slug: string };
 
@@ -36,7 +44,7 @@ export default async function ProductPage({
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) notFound();
-  const PRODUCTS = await getProducts();
+  const [products, settings] = await Promise.all([getProducts(), getSettings()]);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -44,19 +52,17 @@ export default async function ProductPage({
     name: product.name,
     applicationCategory: "BusinessApplication",
     description: product.summary,
-    operatingSystem: "Cloud",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Contact for enterprise pricing" },
     provider: { "@type": "Organization", name: "Dataplexor" },
   };
-
-  const settings = await getSettings();
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Products", href: "/products" },
+    { name: product.name },
+  ];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <JsonLd
         data={breadcrumbList(settings.siteUrl, [
           { name: "Home", path: "/" },
@@ -65,93 +71,99 @@ export default async function ProductPage({
         ])}
       />
       {product.page ? (
-        <ProductRichPage product={product} />
+        <ProductRichPage product={product} crumbs={crumbs} />
       ) : (
         <>
-      <PageHero
-        wave="orbit"
-        eyebrow={`Products · ${product.tag}`}
-        title={product.name}
-        subtitle={product.headline}
-        bgImage={heroArtForProduct(product.slug)}
-        actions={
-          <>
-            <PillButton href="/company/contact" variant="teal">
-              Request a demo
-            </PillButton>
-            <PillButton href="/products" variant="outline">
-              All products
-            </PillButton>
-          </>
-        }
-      />
+          <PageHero
+            path={`/products/${product.slug}`}
+            crumbs={crumbs}
+            label={<ProductLockup slug={product.slug} name={product.name} size="md" />}
+            title={product.headline}
+            lead={product.summary}
+            actions={
+              <>
+                <Button href="/company/contact">Request a demo</Button>
+                <Button href="/products" variant="secondary">
+                  All products
+                </Button>
+              </>
+            }
+            aside={<ProductFacts product={product} />}
+          />
 
-      <section className="bg-brand-soft">
-        <Container className="py-20 sm:py-24">
-          {hasProductMark(product.slug) ? (
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full bg-white px-5 py-2.5 ring-1 ring-line">
-              <ProductMark slug={product.slug} className="h-7 w-7 shrink-0 text-brand" />
-              <span className="font-display text-lg font-bold tracking-tight text-ink">
-                {product.name}
-              </span>
+          <Section>
+            <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <Label rule={false}>Overview</Label>
+                {product.status ? (
+                  <p className="mt-6">
+                    <StatusTag>{product.status}</StatusTag>
+                  </p>
+                ) : null}
+              </div>
+              <p className="display display-3 lg:col-span-8">{product.description}</p>
             </div>
+          </Section>
+
+          {product.capabilities.length ? (
+            <Section tone="white">
+              <Label>What it does</Label>
+              <div className="mt-10">
+                <CellGrid
+                  items={product.capabilities}
+                  columns={product.capabilities.length % 3 === 0 ? 3 : 4}
+                  numbered
+                />
+              </div>
+            </Section>
           ) : null}
-          <p className="max-w-4xl text-2xl font-semibold leading-snug tracking-tight text-brand sm:text-3xl">
-            {product.summary}
-          </p>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
-            {product.description}
-          </p>
-        </Container>
-      </section>
 
-      <section>
-        <Container className="py-20 sm:py-24">
-          <SectionTitle>Capabilities</SectionTitle>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {product.capabilities.map((cap) => (
-              <FeatureCard key={cap.title} title={cap.title} body={cap.body} />
-            ))}
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-3">
-            {product.stats.map((stat) => (
-              <StatTile key={stat.label} value={stat.value} label={stat.label} />
-            ))}
-          </div>
-        </Container>
-      </section>
+          {product.stats?.length ? (
+            <Section tone="ink">
+              <Label dark>In figures</Label>
+              <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-3">
+                {product.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd>
+                      <span className="display figures block text-[60px] leading-none">
+                        {stat.value}
+                      </span>
+                      <span className="mt-4 block max-w-xs text-[16px] leading-relaxed text-white/70">
+                        {stat.label}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Section>
+          ) : null}
 
-      <section className="bg-mist">
-        <Container className="py-16 sm:py-20">
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <h2 className="text-2xl font-bold tracking-tight text-ink">
-              More from the product family
-            </h2>
-            <div className="flex flex-wrap gap-4">
-              {PRODUCTS.filter((p) => p.slug !== product.slug).map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/products/${p.slug}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:border-brand hover:text-brand"
-                >
-                  {p.name} <ArrowIcon />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
+          {product.scope?.length ? (
+            <Section>
+              <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+                <div className="lg:col-span-4">
+                  <Label rule={false}>Scope</Label>
+                  <h2 className="display display-2 mt-6">What to expect today</h2>
+                </div>
+                <div className="lg:col-span-7 lg:col-start-6">
+                  <CheckList items={product.scope} />
+                </div>
+              </div>
+            </Section>
+          ) : null}
 
-      <FaqSection
-        faqs={product.faqs}
-        title={`${product.name}: your questions, answered`}
-      />
+          <FaqSection faqs={product.faqs} title={`Questions about ${product.name}`} tone="white" />
 
-      <CtaBanner
-        title={`Put ${product.name} to work`}
-        body="Request a demo on scenarios that look like yours — and a deployment plan for your cloud."
-        ctaLabel="Request a demo"
-      />
+          <OtherProducts products={products} current={product.slug} />
+
+          <StoryNext path={`/products/${product.slug}`} />
+
+          <CtaBanner
+            title={`See ${product.name} working`}
+            body="Ask for a walkthrough on scenarios that look like yours, with someone who works on the product."
+            ctaLabel="Request a demo"
+          />
         </>
       )}
     </>

@@ -44,7 +44,7 @@ Notes:
 | Home | `/` |
 | Solutions | `/solutions/data-analytics`, `/solutions/ai`, `/solutions/agentic-ai`, `/solutions/app-building`, `/solutions/product-building` |
 | Industries | `/industries` + retail, banking, insurance, healthcare, manufacturing, telecom-media |
-| Products | `/products`, `/products/plexuscore`, `/products/plexusiq`, `/products/agentmesh` |
+| Products | `/products` + plexusqual, plexuspact, plexuscore, plexusiq, nimblis, caro |
 | Services & Consulting | `/services` (Consulting, Engineering, Managed) |
 | Insights (blog) | `/insights`, `/insights/[slug]` |
 | Company | `/company/about`, `/company/leadership`, `/company/careers`, `/company/contact` |
@@ -87,11 +87,22 @@ Documents:
 - `posts` — insights articles (`content/posts.json`)
 - `messages` — contact form submissions
 
-Static structured content (navigation, products, solutions, services) lives in `lib/site.ts`.
+Static navigation and the coded defaults for solutions, industries and company pages live in `lib/site.ts`.
 
 ## Design system
 
-- **Font**: Google Sans (variable, via `next/font`) across all text, headlines and the logo wordmark
-- **Colors**: brand blue `#2338ec`, ink `#0a0a14`, teal accent `#10dfc2`, mist `#f4f5fb`
-- **Logo**: brand mark SVG (`components/Logo.tsx`, `public/logo.svg`, favicon at `app/icon.svg`) — transparent background, renders in any color via `currentColor`; `MarkBackdrop` reuses the logo shapes as decorative section backgrounds
-- Shared components in `components/` (header with dropdown menus, footer, hero, stat tiles, cards, CTA banners)
+- **Type**: Source Serif 4 for display headings (`.display`), Google Sans for everything else, both via `next/font`
+- **Colors**: brand blue `#2338ec` on warm paper neutrals (`paper`, `sand`, `sand-deep`, `rule`), ink `#0c0e14`. Tokens live in `app/globals.css`
+- **Shapes**: square corners, hairline rules and shared-border grids instead of rounded cards and shadows
+- **Primitives** (`components/ui.tsx`): `Button` (rectangular, trailing arrow tile), `Label` (blue square + tracked caps on a rule), `Section`, `SectionHead`, `ArrowBox`
+- **Sections** (`components/sections.tsx`): `PageHero`, `CellGrid`, `LinkRows`, `ProductGrid`, `FaqSection`, `EngageOptions`, `DeliveryTimeline`, `CtaBanner`
+- **Header** (`components/Header.tsx`): full-width mega menu with Discover / Connect / In focus columns; menus are assembled in `lib/menu.ts` from the nav, the product catalogue and recent insights
+- **Photography** (`lib/photos.ts`, `public/photos/`): one Pexels photograph per page, keyed by path and shown by `PageHero` when given a `path`; sources are in `public/photos/CREDITS.md`
+- **Abstract plates** (`components/Motif.tsx`): five flat geometric compositions, one per step of the story
+- **Story** (`lib/story.ts`, `components/story.tsx`): the site reads in seven parts; every hero names its part and every page ends with a hand-off to the next page in reading order
+- **Product marks** (`components/ProductLogo.tsx`, `public/brand/<slug>/mark.svg`): shown in the menu, catalogue and product heroes; a product without artwork gets a serif monogram
+- **Logo**: brand mark SVG (`components/Logo.tsx`, `public/logo.svg`, favicon at `app/icon.svg`), rendered in any color via `currentColor`
+
+## Products
+
+The catalogue is `content/product-catalog.json` (document name `product-catalog`, editable under **Admin → Products**). Adding an entry there adds the product page, the Products menu row, the footer link and the sitemap entry.
