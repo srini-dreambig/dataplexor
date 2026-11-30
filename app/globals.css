@@ -124,6 +124,11 @@ body {
   color: var(--color-ink);
 }
 
+/* One grade for every photograph so the set reads as a single commission */
+.photo {
+  filter: saturate(0.82) contrast(1.03);
+}
+
 /* Faint ruled ground used behind plates and figures */
 .ruled {
   background-image:

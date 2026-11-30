@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Arrow, ArrowBox, Container, Label, buttonClasses } from "@/components/ui";
 import type { Menu, MenuFocus } from "@/lib/menu";
+import { ProductMark } from "@/components/ProductLogo";
 
 function Chevron({ open = false }: { open?: boolean }) {
   return (
@@ -39,15 +40,20 @@ function FocusPlate({ focus }: { focus: MenuFocus }) {
             {focus.plate.small}
           </p>
         ) : null}
-        <p
-          className={`display figures mt-2 leading-none text-ink ${
-            focus.plate.big.length > 6
-              ? "text-[clamp(2rem,3.1vw,3rem)]"
-              : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
-          }`}
-        >
-          {focus.plate.big}
-        </p>
+        <div className="mt-3 flex items-center gap-4">
+          {focus.mark ? (
+            <ProductMark slug={focus.mark} name={focus.plate.big} size="md" />
+          ) : null}
+          <p
+            className={`display figures leading-none text-ink ${
+              focus.mark
+                ? "text-[clamp(1.75rem,2.6vw,2.5rem)]"
+                : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
+            }`}
+          >
+            {focus.plate.big}
+          </p>
+        </div>
       </div>
       <div className="bg-ink px-5 py-2.5 text-[14px] font-medium text-white">
         {focus.kicker}
@@ -85,15 +91,20 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
                     onClick={onNavigate}
                     className="group flex items-center justify-between gap-6 py-[13px]"
                   >
-                    <span className="min-w-0">
-                      <span className="block text-[19px] leading-snug tracking-[-0.01em] text-ink group-hover:text-brand">
-                        {item.label}
-                      </span>
-                      {item.description ? (
-                        <span className="mt-1 block text-[15px] leading-snug text-muted">
-                          {item.description}
-                        </span>
+                    <span className="flex min-w-0 items-center gap-4">
+                      {item.mark ? (
+                        <ProductMark slug={item.mark} name={item.label} size="sm" />
                       ) : null}
+                      <span className="min-w-0">
+                        <span className="block text-[19px] leading-snug tracking-[-0.01em] text-ink group-hover:text-brand">
+                          {item.label}
+                        </span>
+                        {item.description ? (
+                          <span className="mt-1 block text-[15px] leading-snug text-muted">
+                            {item.description}
+                          </span>
+                        ) : null}
+                      </span>
                     </span>
                     <ArrowBox />
                   </Link>

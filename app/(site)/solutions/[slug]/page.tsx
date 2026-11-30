@@ -15,6 +15,8 @@ import {
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import { ArrowBox, Button, Label, Section, SectionHead } from "@/components/ui";
+import { StoryNext } from "@/components/story";
+import { ProductLockup } from "@/components/ProductLogo";
 
 type Params = { slug: string };
 
@@ -59,6 +61,7 @@ export default async function SolutionPage({
         ])}
       />
       <PageHero
+        path={`/solutions/${solution.slug}`}
         crumbs={[{ name: "Home", href: "/" }, { name: "Solutions" }, { name: solution.name }]}
         label={solution.name}
         title={solution.headline}
@@ -114,7 +117,7 @@ export default async function SolutionPage({
         ) : null}
       </Section>
 
-      <DeliveryTimeline title={`How a ${solution.name} engagement runs`} />
+      <DeliveryTimeline title={`${solution.name}: how an engagement runs`} />
 
       {/* Related product */}
       {product ? (
@@ -123,7 +126,9 @@ export default async function SolutionPage({
             <div className="lg:col-span-7">
               <Label rule={false}>Related product</Label>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <h2 className="display display-2">{product.name}</h2>
+                <h2>
+                  <ProductLockup slug={product.slug} name={product.name} size="lg" />
+                </h2>
                 {product.status ? <StatusTag>{product.status}</StatusTag> : null}
               </div>
               <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-soft">
@@ -157,6 +162,8 @@ export default async function SolutionPage({
           ))}
         </ul>
       </Section>
+
+      <StoryNext path={`/solutions/${solution.slug}`} />
 
       <CtaBanner
         title={`Talk to us about ${solution.name}`}

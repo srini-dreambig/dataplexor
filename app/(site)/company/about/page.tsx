@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CellGrid, CheckList, CtaBanner, PageHero } from "@/components/sections";
 import { Button, Label, Section, SectionHead } from "@/components/ui";
 import { getAbout } from "@/lib/sitecontent";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -15,6 +16,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
+        path={"/company/about"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "About us" }]}
         label="About us"
         title={about.hero.title}
@@ -117,6 +119,8 @@ export default async function AboutPage() {
           </ul>
         </Section>
       ) : null}
+
+      <StoryNext path={"/company/about"} />
 
       <CtaBanner secondary={{ label: "Open roles", href: "/company/careers" }} />
     </>

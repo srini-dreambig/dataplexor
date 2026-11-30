@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import {
@@ -14,6 +15,10 @@ import type { Post } from "@/lib/content";
 import { readingTime } from "@/lib/content";
 import type { Product } from "@/lib/site";
 import { getSections } from "@/lib/sitecontent";
+import { photoFor } from "@/lib/photos";
+import { PART_COUNT, partFor } from "@/lib/story";
+import { ProductMark } from "@/components/ProductLogo";
+import { Motif } from "@/components/Motif";
 
 /* ------------------------------------------------------------------ */
 /* Page hero                                                          */
@@ -45,10 +50,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 }
 
 /**
- * Inner-page hero. Sand ground, breadcrumb, serif title; an optional
- * `aside` takes the right-hand columns on wide screens.
+ * Inner-page hero. Sand ground, breadcrumb, serif title. Given the page's
+ * `path` it shows that page's photograph on the right and names the part of
+ * the story the page belongs to; `aside` sits beneath the photograph.
  */
 export function PageHero({
+  path,
   crumbs,
   label,
   title,
@@ -57,32 +64,73 @@ export function PageHero({
   aside,
   compact = false,
 }: {
+  path?: string;
   crumbs?: Crumb[];
-  label?: string;
+  label?: React.ReactNode;
   title: React.ReactNode;
   lead?: React.ReactNode;
   actions?: React.ReactNode;
   aside?: React.ReactNode;
   compact?: boolean;
 }) {
+  const photo = path ? photoFor(path) : undefined;
+  const part = path ? partFor(path) : undefined;
+  const hasRight = Boolean(photo || aside);
   return (
     <section className="border-b border-rule bg-sand">
-      <Container className={compact ? "pb-14 pt-10 lg:pb-16" : "pb-16 pt-10 lg:pb-24"}>
-        {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-        <div className={`grid gap-x-12 gap-y-12 lg:grid-cols-12 ${crumbs ? "mt-12 lg:mt-16" : ""}`}>
-          <div className={aside ? "lg:col-span-7" : "lg:col-span-9"}>
-            {label ? <Label rule={false}>{label}</Label> : null}
-            <h1 className={`display ${compact ? "display-2" : "display-1"} ${label ? "mt-6" : ""}`}>
+      <Container className={compact ? "pb-14 pt-10 lg:pb-16" : "pb-16 pt-10 lg:pb-20"}>
+        {crumbs || part ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+            {crumbs ? <Breadcrumbs items={crumbs} /> : <span />}
+            {part ? (
+              <p className="figures text-[13px] uppercase tracking-[0.09em] text-muted">
+                Part {String(part.n).padStart(2, "0")} of {String(PART_COUNT).padStart(2, "0")}
+                <span className="mx-2.5" aria-hidden>·</span>
+                <span className="text-ink">{part.name}</span>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+        <div className={`grid gap-x-12 gap-y-12 lg:grid-cols-12 ${crumbs ? "mt-12 lg:mt-14" : ""}`}>
+          <div className={hasRight ? "lg:col-span-7 lg:pt-4" : "lg:col-span-9"}>
+            {label ? (
+              typeof label === "string" ? (
+                <Label rule={false}>{label}</Label>
+              ) : (
+                label
+              )
+            ) : null}
+            <h1 className={`display ${compact ? "display-2" : "display-1"} ${label ? "mt-7" : ""}`}>
               {title}
             </h1>
             {lead ? (
-              <p className="mt-7 max-w-[46rem] text-[19px] leading-[1.6] text-ink-soft">
+              <p className="mt-7 max-w-[44rem] text-[19px] leading-[1.6] text-ink-soft">
                 {lead}
               </p>
             ) : null}
             {actions ? <div className="mt-10 flex flex-wrap gap-3">{actions}</div> : null}
           </div>
-          {aside ? <div className="lg:col-span-4 lg:col-start-9">{aside}</div> : null}
+          {hasRight ? (
+            <div className="lg:col-span-5">
+              {photo ? (
+                <div
+                  className={`relative overflow-hidden bg-sand-deep ${
+                    compact ? "aspect-[16/9]" : aside ? "aspect-[3/2]" : "aspect-[4/3]"
+                  }`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 42vw, 100vw"
+                    className="photo object-cover"
+                  />
+                </div>
+              ) : null}
+              {aside ? <div className={photo ? "border-t border-rule" : ""}>{aside}</div> : null}
+            </div>
+          ) : null}
         </div>
       </Container>
     </section>
@@ -238,7 +286,10 @@ export function ProductGrid({ products }: { products: Product[] }) {
               </p>
               {product.status ? <StatusTag>{product.status}</StatusTag> : null}
             </div>
-            <h3 className="display mt-10 text-[34px] leading-none">{product.name}</h3>
+            <div className="mt-9 flex items-center gap-4">
+              <ProductMark slug={product.slug} name={product.name} />
+              <h3 className="display text-[32px] leading-none">{product.name}</h3>
+            </div>
             <p className="mt-5 text-[16px] leading-relaxed text-ink-soft">{product.summary}</p>
             <div className="mt-auto flex items-center justify-between pt-9">
               <span className="text-[15px] font-medium text-ink group-hover:text-brand">
@@ -468,15 +519,20 @@ export function CtaBanner({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section className="bg-brand text-white">
-      <Container className="grid gap-x-12 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
-        <div className="lg:col-span-7">
+    <section className="relative overflow-hidden bg-brand text-white">
+      <Motif
+        name="handover"
+        tone="brand"
+        className="pointer-events-none absolute right-0 top-0 hidden h-full w-auto opacity-70 xl:block"
+      />
+      <Container className="relative grid gap-x-12 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
+        <div className="lg:col-span-6">
           <Label dark rule={false}>
             Get in touch
           </Label>
           <h2 className="display display-2 mt-6">{title}</h2>
         </div>
-        <div className="lg:col-span-4 lg:col-start-9 lg:pt-10">
+        <div className="lg:col-span-4 lg:col-start-7 lg:pt-10 xl:col-span-3">
           <p className="text-[18px] leading-relaxed text-white/85">{body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href={ctaHref} variant="inverse">

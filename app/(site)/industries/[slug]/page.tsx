@@ -6,6 +6,7 @@ import { CellGrid, CtaBanner, FaqSection, PageHero } from "@/components/sections
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import { ArrowBox, Button, Label, Section, SectionHead } from "@/components/ui";
+import { StoryNext } from "@/components/story";
 
 type Params = { slug: string };
 
@@ -51,6 +52,7 @@ export default async function IndustryPage({
         ])}
       />
       <PageHero
+        path={`/industries/${industry.slug}`}
         crumbs={[
           { name: "Home", href: "/" },
           { name: "Industries", href: "/industries" },
@@ -162,6 +164,8 @@ export default async function IndustryPage({
           ))}
         </ul>
       </Section>
+
+      <StoryNext path={`/industries/${industry.slug}`} />
 
       <CtaBanner
         title={`Talk to us about ${industry.name}`}

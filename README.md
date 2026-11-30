@@ -97,6 +97,10 @@ Static navigation and the coded defaults for solutions, industries and company p
 - **Primitives** (`components/ui.tsx`): `Button` (rectangular, trailing arrow tile), `Label` (blue square + tracked caps on a rule), `Section`, `SectionHead`, `ArrowBox`
 - **Sections** (`components/sections.tsx`): `PageHero`, `CellGrid`, `LinkRows`, `ProductGrid`, `FaqSection`, `EngageOptions`, `DeliveryTimeline`, `CtaBanner`
 - **Header** (`components/Header.tsx`): full-width mega menu with Discover / Connect / In focus columns; menus are assembled in `lib/menu.ts` from the nav, the product catalogue and recent insights
+- **Photography** (`lib/photos.ts`, `public/photos/`): one Pexels photograph per page, keyed by path and shown by `PageHero` when given a `path`; sources are in `public/photos/CREDITS.md`
+- **Abstract plates** (`components/Motif.tsx`): five flat geometric compositions, one per step of the story
+- **Story** (`lib/story.ts`, `components/story.tsx`): the site reads in seven parts; every hero names its part and every page ends with a hand-off to the next page in reading order
+- **Product marks** (`components/ProductLogo.tsx`, `public/brand/<slug>/mark.svg`): shown in the menu, catalogue and product heroes; a product without artwork gets a serif monogram
 - **Logo**: brand mark SVG (`components/Logo.tsx`, `public/logo.svg`, favicon at `app/icon.svg`), rendered in any color via `currentColor`
 
 ## Products

@@ -31,6 +31,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero
+        path="/company/contact"
         compact
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "Contact" }]}
         label="Contact"

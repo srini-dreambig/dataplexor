@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CtaBanner, PageHero } from "@/components/sections";
 import { Label, Section, TextLink } from "@/components/ui";
 import { getLeadership } from "@/lib/sitecontent";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Leadership",
@@ -23,6 +24,7 @@ export default async function LeadershipPage() {
   return (
     <>
       <PageHero
+        path={"/company/leadership"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "Leadership" }]}
         label="Leadership"
         title={hero.title}
@@ -61,6 +63,8 @@ export default async function LeadershipPage() {
           ))}
         </ul>
       </Section>
+      <StoryNext path={"/company/leadership"} />
+
       <CtaBanner
         title="Work with the people on this page"
         body="The people who scope an engagement are the people who deliver it."

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowBox, Label, Section } from "@/components/ui";
 import type { Product } from "@/lib/site";
+import { ProductMark } from "@/components/ProductLogo";
 
 /** Fact sheet shown beside the hero of every product page. */
 export function ProductFacts({ product }: { product: Product }) {
@@ -40,11 +41,14 @@ export function OtherProducts({ products, current }: { products: Product[]; curr
               href={`/products/${p.slug}`}
               className="group flex items-center justify-between gap-5 py-5"
             >
-              <span>
-                <span className="block text-[19px] tracking-[-0.012em] text-ink group-hover:text-brand">
-                  {p.name}
+              <span className="flex items-center gap-4">
+                <ProductMark slug={p.slug} name={p.name} size="sm" />
+                <span>
+                  <span className="block text-[19px] tracking-[-0.012em] text-ink group-hover:text-brand">
+                    {p.name}
+                  </span>
+                  <span className="mt-0.5 block text-[15px] text-muted">{p.tag}</span>
                 </span>
-                <span className="mt-0.5 block text-[15px] text-muted">{p.tag}</span>
               </span>
               <ArrowBox size="sm" />
             </Link>

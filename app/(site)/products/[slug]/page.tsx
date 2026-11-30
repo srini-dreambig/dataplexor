@@ -15,6 +15,8 @@ import { ProductRichPage } from "@/components/ProductRichPage";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import { OtherProducts, ProductFacts } from "@/components/product";
+import { ProductLockup } from "@/components/ProductLogo";
+import { StoryNext } from "@/components/story";
 
 type Params = { slug: string };
 
@@ -73,8 +75,9 @@ export default async function ProductPage({
       ) : (
         <>
           <PageHero
+            path={`/products/${product.slug}`}
             crumbs={crumbs}
-            label={product.name}
+            label={<ProductLockup slug={product.slug} name={product.name} size="md" />}
             title={product.headline}
             lead={product.summary}
             actions={
@@ -153,6 +156,8 @@ export default async function ProductPage({
           <FaqSection faqs={product.faqs} title={`Questions about ${product.name}`} tone="white" />
 
           <OtherProducts products={products} current={product.slug} />
+
+          <StoryNext path={`/products/${product.slug}`} />
 
           <CtaBanner
             title={`See ${product.name} working`}

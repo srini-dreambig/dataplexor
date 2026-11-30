@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost, getPosts, getSettings } from "@/lib/content";
 import { Markdown } from "@/lib/markdown";
+import { StoryNext } from "@/components/story";
 import { Container, Label, Section } from "@/components/ui";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { Breadcrumbs, CtaBanner, InsightCard, PostMeta } from "@/components/sections";
@@ -148,6 +149,8 @@ export default async function InsightPage({
           </div>
         </Section>
       ) : null}
+
+      <StoryNext path="/insights" />
 
       <CtaBanner
         title="Want to talk through this article?"

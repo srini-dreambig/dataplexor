@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getIndustries } from "@/lib/sitecontent";
 import { Button, Label, Section } from "@/components/ui";
 import { CtaBanner, EngageOptions, LinkRows, PageHero } from "@/components/sections";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -15,6 +16,7 @@ export default async function IndustriesPage() {
   return (
     <>
       <PageHero
+        path={"/industries"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Industries" }]}
         label="Industries"
         title="Sectors we know from the inside"
@@ -34,6 +36,8 @@ export default async function IndustriesPage() {
         </div>
       </Section>
       <EngageOptions />
+      <StoryNext path={"/industries"} />
+
       <CtaBanner
         title="Working in a sector you do not see here?"
         body="Much of what we build carries across industries. Tell us about the problem and we will say plainly whether we are the right team."

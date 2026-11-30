@@ -3,6 +3,8 @@ import { getProducts } from "@/lib/sitecontent";
 import { Button, Label, Section, SectionHead } from "@/components/ui";
 import { CellGrid, CtaBanner, PageHero, ProductGrid, StatusTag } from "@/components/sections";
 import Link from "next/link";
+import { ProductMark } from "@/components/ProductLogo";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -36,6 +38,7 @@ export default async function ProductsPage() {
   return (
     <>
       <PageHero
+        path={"/products"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Products" }]}
         label="Products"
         title="Software we build and stand behind"
@@ -79,8 +82,9 @@ export default async function ProductsPage() {
                   <th scope="row" className="py-5 pr-6 font-normal">
                     <Link
                       href={`/products/${p.slug}`}
-                      className="display text-[24px] leading-tight underline-offset-4 hover:text-brand hover:underline"
+                      className="display inline-flex items-center gap-3.5 text-[24px] leading-tight underline-offset-4 hover:text-brand hover:underline"
                     >
+                      <ProductMark slug={p.slug} name={p.name} size="sm" />
                       {p.name}
                     </Link>
                   </th>
@@ -108,6 +112,8 @@ export default async function ProductsPage() {
           <CellGrid items={PRINCIPLES} columns={4} dark numbered />
         </div>
       </Section>
+
+      <StoryNext path={"/products"} />
 
       <CtaBanner
         title="See a product on data like yours"

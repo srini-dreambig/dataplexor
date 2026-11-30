@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CellGrid, CtaBanner, DeliveryTimeline, EngageOptions, PageHero } from "@/components/sections";
 import { Arrow, Button, Label, Section } from "@/components/ui";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Services & Consulting",
@@ -94,6 +95,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        path={"/services"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
         label="Services & consulting"
         title="One team from strategy to run"
@@ -153,6 +155,8 @@ export default function ServicesPage() {
       <DeliveryTimeline />
 
       <EngageOptions />
+
+      <StoryNext path={"/services"} />
 
       <CtaBanner />
     </>

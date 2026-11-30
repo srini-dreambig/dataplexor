@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CellGrid, CtaBanner, PageHero } from "@/components/sections";
 import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
 import { getCareers } from "@/lib/sitecontent";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -16,6 +17,7 @@ export default async function CareersPage() {
   return (
     <>
       <PageHero
+        path={"/company/careers"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "Careers" }]}
         label="Careers"
         title={hero.title}
@@ -83,6 +85,8 @@ export default async function CareersPage() {
           />
         </div>
       </Section>
+
+      <StoryNext path={"/company/careers"} />
 
       <CtaBanner
         title="Introduce yourself"

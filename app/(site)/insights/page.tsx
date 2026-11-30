@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/content";
 import { Arrow, Label, Section } from "@/components/ui";
 import { CtaBanner, InsightCard, PageHero, PostMeta } from "@/components/sections";
+import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -18,6 +19,7 @@ export default async function InsightsPage() {
   return (
     <>
       <PageHero
+        path={"/insights"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Insights" }]}
         label="Insights"
         title="Research and field notes"
@@ -60,6 +62,8 @@ export default async function InsightsPage() {
           </div>
         </Section>
       ) : null}
+
+      <StoryNext path={"/insights"} />
 
       <CtaBanner
         title="Want to talk through any of this?"

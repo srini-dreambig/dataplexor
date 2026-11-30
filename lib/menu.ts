@@ -2,7 +2,13 @@ import { NAV } from "@/lib/site";
 import type { Post } from "@/lib/content";
 import type { Product } from "@/lib/site";
 
-export type MenuLink = { label: string; href: string; description?: string };
+export type MenuLink = {
+  label: string;
+  href: string;
+  description?: string;
+  /** Product slug, when the row should carry that product's mark. */
+  mark?: string;
+};
 
 /** The featured item in the right-hand column of a mega menu. */
 export type MenuFocus = {
@@ -12,6 +18,8 @@ export type MenuFocus = {
   href: string;
   cta: string;
   plate: { big: string; small?: string };
+  /** Product slug, to show its mark on the plate. */
+  mark?: string;
 };
 
 export type Menu = {
@@ -48,6 +56,7 @@ function productFocus(product: Product | undefined): MenuFocus | undefined {
     href: `/products/${product.slug}`,
     cta: `Explore ${product.name}`,
     plate: { big: product.name, small: product.status || undefined },
+    mark: product.slug,
   };
 }
 
@@ -96,6 +105,7 @@ export function buildMenus(products: Product[], posts: Post[]): Menu[] {
         label: p.name,
         href: `/products/${p.slug}`,
         description: p.tag,
+        mark: p.slug,
       })),
       {
         label: "All products",

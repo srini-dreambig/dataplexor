@@ -9,6 +9,8 @@ import {
   type Crumb,
 } from "@/components/sections";
 import { OtherProducts, ProductFacts } from "@/components/product";
+import { ProductLockup } from "@/components/ProductLogo";
+import { StoryNext } from "@/components/story";
 
 /** Long-form product page, rendered when a product carries a `page`. */
 export async function ProductRichPage({
@@ -24,8 +26,9 @@ export async function ProductRichPage({
   return (
     <>
       <PageHero
+        path={`/products/${product.slug}`}
         crumbs={crumbs}
-        label={product.name}
+        label={<ProductLockup slug={product.slug} name={product.name} size="md" />}
         title={page.hero.title}
         lead={page.hero.subtitle}
         actions={
@@ -189,6 +192,8 @@ export async function ProductRichPage({
       <FaqSection faqs={product.faqs} title={`Questions about ${product.name}`} tone="white" />
 
       <OtherProducts products={products} current={product.slug} />
+
+      <StoryNext path={`/products/${product.slug}`} />
 
       <CtaBanner
         title={page.finalCta.heading}
