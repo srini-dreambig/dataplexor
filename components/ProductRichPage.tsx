@@ -43,7 +43,7 @@ export async function ProductRichPage({
           <>
             <ProductFacts product={product} />
             {page.hero.microcopy ? (
-              <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">
+              <p className="border-t border-rule py-4 text-[15px] leading-relaxed text-ink-soft">
                 {page.hero.microcopy}
               </p>
             ) : null}

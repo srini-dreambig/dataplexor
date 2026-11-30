@@ -15,7 +15,7 @@ import type { Post } from "@/lib/content";
 import { readingTime } from "@/lib/content";
 import type { Product } from "@/lib/site";
 import { getSections } from "@/lib/sitecontent";
-import { photoFor } from "@/lib/photos";
+import { photoFor, type Photo } from "@/lib/photos";
 import { PART_COUNT, partFor } from "@/lib/story";
 import { ProductMark } from "@/components/ProductLogo";
 import { Motif } from "@/components/Motif";
@@ -26,19 +26,28 @@ import { Motif } from "@/components/Motif";
 
 export type Crumb = { name: string; href?: string };
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+export function Breadcrumbs({ items, dark = false }: { items: Crumb[]; dark?: boolean }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-muted">
+      <ol
+        className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] ${
+          dark ? "text-white/65" : "text-muted"
+        }`}
+      >
         {items.map((item, i) => (
           <li key={item.name} className="flex items-center gap-2.5">
             {i > 0 ? <span aria-hidden>/</span> : null}
             {item.href ? (
-              <Link href={item.href} className="underline-offset-4 hover:text-ink hover:underline">
+              <Link
+                href={item.href}
+                className={`underline-offset-4 hover:underline ${
+                  dark ? "hover:text-white" : "hover:text-ink"
+                }`}
+              >
                 {item.name}
               </Link>
             ) : (
-              <span className="text-ink" aria-current="page">
+              <span className={dark ? "text-white" : "text-ink"} aria-current="page">
                 {item.name}
               </span>
             )}
@@ -49,10 +58,32 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
+/** Full-bleed hero background: the page's image under a legibility scrim. */
+export function HeroBackdrop({ photo }: { photo: Photo }) {
+  return (
+    <>
+      <Image
+        src={photo.src}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className={`-z-20 object-cover ${photo.render ? "" : "photo"}`}
+      />
+      <div
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,14,20,0.9)_0%,rgba(12,14,20,0.74)_45%,rgba(12,14,20,0.5)_100%)]"
+        aria-hidden
+      />
+    </>
+  );
+}
+
 /**
- * Inner-page hero. Sand ground, breadcrumb, serif title. Given the page's
- * `path` it shows that page's photograph on the right and names the part of
- * the story the page belongs to; `aside` sits beneath the photograph.
+ * Inner-page hero. Given the page's `path`, that page's image fills the
+ * whole hero as its background, with the copy set in white over a scrim, and
+ * the hero names the part of the story the page belongs to. `aside` is laid
+ * out in a white strip directly beneath, so nothing sits on the image.
+ * Without a `path` (legal pages) the hero is plain white.
  */
 export function PageHero({
   path,
@@ -75,27 +106,42 @@ export function PageHero({
 }) {
   const photo = path ? photoFor(path) : undefined;
   const part = path ? partFor(path) : undefined;
-  const hasRight = Boolean(photo || aside);
+  const dark = Boolean(photo);
   return (
-    <section className="bg-white">
-      <Container className={compact ? "pb-14 pt-10 lg:pb-16" : "pb-16 pt-10 lg:pb-20"}>
-        {crumbs || part ? (
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-            {crumbs ? <Breadcrumbs items={crumbs} /> : <span />}
-            {part ? (
-              <p className="figures text-[13px] uppercase tracking-[0.09em] text-muted">
-                Part {String(part.n).padStart(2, "0")} of {String(PART_COUNT).padStart(2, "0")}
-                <span className="mx-2.5" aria-hidden>·</span>
-                <span className="text-ink">{part.name}</span>
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-        <div className={`grid gap-x-12 gap-y-12 lg:grid-cols-12 ${crumbs ? "mt-12 lg:mt-14" : ""}`}>
-          <div className={hasRight ? "lg:col-span-7 lg:pt-4" : "lg:col-span-9"}>
+    <>
+      <section className={dark ? "relative isolate bg-ink text-white" : "bg-white"}>
+        {photo ? <HeroBackdrop photo={photo} /> : null}
+        <Container
+          className={
+            compact
+              ? "pb-16 pt-10 lg:pb-20"
+              : dark
+                ? "pb-20 pt-10 lg:min-h-[600px] lg:pb-28"
+                : "pb-16 pt-10 lg:pb-20"
+          }
+        >
+          {crumbs || part ? (
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+              {crumbs ? <Breadcrumbs items={crumbs} dark={dark} /> : <span />}
+              {part ? (
+                <p
+                  className={`figures text-[13px] uppercase tracking-[0.09em] ${
+                    dark ? "text-white/65" : "text-muted"
+                  }`}
+                >
+                  Part {String(part.n).padStart(2, "0")} of {String(PART_COUNT).padStart(2, "0")}
+                  <span className="mx-2.5" aria-hidden>·</span>
+                  <span className={dark ? "text-white" : "text-ink"}>{part.name}</span>
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          <div className={`max-w-[52rem] ${crumbs ? "mt-14 lg:mt-20" : ""}`}>
             {label ? (
               typeof label === "string" ? (
-                <Label rule={false}>{label}</Label>
+                <Label rule={false} dark={dark}>
+                  {label}
+                </Label>
               ) : (
                 label
               )
@@ -104,31 +150,24 @@ export function PageHero({
               {title}
             </h1>
             {lead ? (
-              <p className="mt-7 max-w-[44rem] text-[19px] leading-[1.6] text-ink-soft">
+              <p
+                className={`mt-7 max-w-[44rem] text-[19px] leading-[1.6] ${
+                  dark ? "text-white/85" : "text-ink-soft"
+                }`}
+              >
                 {lead}
               </p>
             ) : null}
             {actions ? <div className="mt-10 flex flex-wrap gap-3">{actions}</div> : null}
           </div>
-          {hasRight ? (
-            <div className="lg:col-span-5">
-              {photo ? (
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  priority
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  className={`h-auto w-full ${photo.render ? "" : "photo"}`}
-                />
-              ) : null}
-              {aside ? <div className={photo ? "mt-8" : ""}>{aside}</div> : null}
-            </div>
-          ) : null}
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+      {aside ? (
+        <section className="border-b border-rule bg-white">
+          <Container>{aside}</Container>
+        </section>
+      ) : null}
+    </>
   );
 }
 

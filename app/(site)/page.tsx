@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getHomeContent, getPosts, getSettings } from "@/lib/content";
@@ -17,7 +16,7 @@ import { StoryNext } from "@/components/story";
 import { Motif, MOTIF_ORDER } from "@/components/Motif";
 import { photoFor } from "@/lib/photos";
 import { PART_COUNT, STORY_STEPS } from "@/lib/story";
-import { CellGrid, CtaBanner, InsightCard, LinkRows, ProductGrid } from "@/components/sections";
+import { HeroBackdrop, CellGrid, CtaBanner, InsightCard, LinkRows, ProductGrid } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: { absolute: "Dataplexor — Data & Analytics, AI and Agentic AI" },
@@ -47,46 +46,34 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: copy on the left, the whole image on the right */}
-      <section className="bg-white">
-        <Container className="grid items-center gap-x-14 gap-y-12 py-14 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-6">
-            <p className="figures text-[13px] uppercase tracking-[0.09em] text-muted">
+      {/* Hero: the image is the whole background */}
+      <section className="relative isolate bg-ink text-white">
+        <HeroBackdrop photo={photo} />
+        <Container className="flex flex-col justify-center py-20 lg:min-h-[680px] lg:py-28">
+          <div className="max-w-[52rem]">
+            <p className="figures text-[13px] uppercase tracking-[0.09em] text-white/65">
               Part 01 of {String(PART_COUNT).padStart(2, "0")}
               <span className="mx-2.5" aria-hidden>·</span>
-              <span className="text-ink">The gap</span>
+              <span className="text-white">The gap</span>
             </p>
-            <h1 className="display display-1 mt-7 lg:!text-[clamp(2.75rem,1rem+3.6vw,4.5rem)]">
-              {home.hero.title}
-            </h1>
-            <p className="mt-8 max-w-[38rem] text-[19px] leading-[1.6] text-ink-soft lg:text-[20px]">
+            <h1 className="display display-1 mt-7">{home.hero.title}</h1>
+            <p className="mt-8 max-w-[42rem] text-[19px] leading-[1.6] text-white/85 lg:text-[21px]">
               {home.hero.subtitle}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button href={home.hero.primaryCta.href}>{home.hero.primaryCta.label}</Button>
               {home.hero.secondaryCta?.label ? (
-                <Button href={home.hero.secondaryCta.href} variant="secondary">
+                <Button href={home.hero.secondaryCta.href} variant="inverse">
                   {home.hero.secondaryCta.label}
                 </Button>
               ) : null}
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              priority
-              sizes="(min-width: 1024px) 48vw, 100vw"
-              className="h-auto w-full"
-            />
-          </div>
         </Container>
       </section>
 
       {/* At a glance */}
-      <section className="border-y border-rule bg-white">
+      <section className="border-b border-rule bg-white">
         <Container>
           <ul className="grid grid-cols-2 lg:grid-cols-4">
             {glance.map((row, i) => (

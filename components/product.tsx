@@ -12,16 +12,18 @@ export function ProductFacts({ product }: { product: Product }) {
     { k: "From", v: "Dataplexor" },
   ];
   return (
-    <dl className="border-t border-ink">
-      {rows.map((row) => (
+    <dl className="grid grid-cols-2 lg:grid-cols-4">
+      {rows.map((row, i) => (
         <div
           key={row.k}
-          className="flex items-baseline justify-between gap-6 border-b border-rule px-6 py-4 last:border-b-0"
+          className={`border-rule px-5 py-6 lg:px-8 ${i % 2 ? "border-l" : ""} ${
+            i > 1 ? "border-t lg:border-t-0" : ""
+          } ${i ? "lg:border-l" : ""}`}
         >
           <dt className="text-[13px] font-medium uppercase tracking-[0.09em] text-muted">
             {row.k}
           </dt>
-          <dd className="text-right text-[17px] text-ink">{row.v}</dd>
+          <dd className="mt-2 text-[19px] tracking-[-0.01em] text-ink">{row.v}</dd>
         </div>
       ))}
     </dl>

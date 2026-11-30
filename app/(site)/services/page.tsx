@@ -109,21 +109,20 @@ export default function ServicesPage() {
           </>
         }
         aside={
-          <nav aria-label="Services" className="border-t border-ink">
-            <p className="border-b border-rule px-6 py-4 text-[13px] font-medium uppercase tracking-[0.09em] text-ink">
-              On this page
-            </p>
-            <ul>
-              {SERVICES.map((s) => (
-                <li key={s.id} className="border-b border-rule last:border-b-0">
-                  <a href={`#${s.id}`} className="group flex items-center justify-between gap-4 px-6 py-4">
-                    <span className="flex items-baseline gap-4">
-                      <span className="w-14 text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
-                        {s.tag}
+          <nav aria-label="Services">
+            <ul className="grid lg:grid-cols-3">
+              {SERVICES.map((s, i) => (
+                <li key={s.id} className={`border-rule ${i ? "border-t lg:border-l lg:border-t-0" : ""}`}>
+                  <a href={`#${s.id}`} className="group flex items-center justify-between gap-4 px-5 py-6 lg:px-8">
+                    <span>
+                      <span className="block text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+                        {String(i + 1).padStart(2, "0")} · {s.tag}
                       </span>
-                      <span className="text-[17px] text-ink group-hover:text-brand">{s.name}</span>
+                      <span className="mt-2 block text-[19px] tracking-[-0.01em] text-ink group-hover:text-brand">
+                        {s.name}
+                      </span>
                     </span>
-                    <Arrow className="h-3.5 w-3.5 rotate-90 text-ink" />
+                    <Arrow className="h-4 w-4 rotate-90 text-ink" />
                   </a>
                 </li>
               ))}
