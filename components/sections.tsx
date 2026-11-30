@@ -124,7 +124,7 @@ export function PageHero({
                     fill
                     priority
                     sizes="(min-width: 1024px) 42vw, 100vw"
-                    className="photo object-cover"
+                    className={`object-cover ${photo.render ? "" : "photo"}`}
                   />
                 </div>
               ) : null}

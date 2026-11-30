@@ -1,12 +1,20 @@
 /** Hero photography. Files live in public/photos; sources are listed in CREDITS.md there. */
-export type Photo = { src: string; alt: string; width: number; height: number };
+export type Photo = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** A 3D render rather than a photograph: shown at full colour, ungraded. */
+  render?: boolean;
+};
 
 export const PHOTOS: Record<string, Photo> = {
   "home": {
-    "src": "/photos/home.jpg",
-    "alt": "A project team in discussion around a table",
-    "width": 1800,
-    "height": 1200
+    "src": "/photos/render-navy-fan.jpg",
+    "alt": "Abstract render of a ribbed silver form fanning out against deep navy",
+    "width": 2200,
+    "height": 1238,
+    "render": true
   },
   "solutions-data-analytics": {
     "src": "/photos/solutions-data-analytics.jpg",
@@ -21,10 +29,11 @@ export const PHOTOS: Record<string, Photo> = {
     "height": 1201
   },
   "solutions-agentic-ai": {
-    "src": "/photos/solutions-agentic-ai.jpg",
-    "alt": "A man considering his move in a chess game against a robot arm",
-    "width": 1800,
-    "height": 1202
+    "src": "/photos/render-green-disc.jpg",
+    "alt": "Abstract render of a finely ribbed disc on dark green",
+    "width": 2200,
+    "height": 1238,
+    "render": true
   },
   "solutions-app-building": {
     "src": "/photos/solutions-app-building.jpg",
@@ -81,22 +90,25 @@ export const PHOTOS: Record<string, Photo> = {
     "height": 1200
   },
   "products": {
-    "src": "/photos/products.jpg",
-    "alt": "An engineer working at a desk with several monitors",
-    "width": 1800,
-    "height": 1201
+    "src": "/photos/render-orange-form.jpg",
+    "alt": "Abstract render of a ribbed orange form floating on deep blue",
+    "width": 2200,
+    "height": 1238,
+    "render": true
   },
   "products-plexusqual": {
-    "src": "/photos/products-plexusqual.jpg",
-    "alt": "A magnifying glass resting on printed charts",
-    "width": 1800,
-    "height": 1200
+    "src": "/photos/render-blue-spheres.jpg",
+    "alt": "Abstract render of rows of blue glass spheres",
+    "width": 2200,
+    "height": 1238,
+    "render": true
   },
   "products-plexuspact": {
-    "src": "/photos/products-plexuspact.jpg",
-    "alt": "A long aisle between warehouse racks of boxed goods",
-    "width": 1800,
-    "height": 1200
+    "src": "/photos/render-black-ribs.jpg",
+    "alt": "Abstract render of polished black ribs curving into darkness",
+    "width": 2200,
+    "height": 1237,
+    "render": true
   },
   "products-plexuscore": {
     "src": "/photos/products-plexuscore.jpg",

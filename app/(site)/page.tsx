@@ -47,71 +47,69 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate bg-ink text-white">
-        <Image
-          src={photo.src}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="photo -z-20 object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,14,20,0.92)_0%,rgba(12,14,20,0.78)_45%,rgba(12,14,20,0.45)_100%)]"
-          aria-hidden
-        />
-        <Container className="pb-14 pt-16 lg:pb-20 lg:pt-28">
-          <div className="grid gap-x-12 gap-y-14 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <p className="figures text-[13px] uppercase tracking-[0.09em] text-white/65">
-                Part 01 of {String(PART_COUNT).padStart(2, "0")}
-                <span className="mx-2.5" aria-hidden>·</span>
-                <span className="text-white">The gap</span>
-              </p>
-              <h1 className="display display-1 mt-7">{home.hero.title}</h1>
-              <p className="mt-8 max-w-[44rem] text-[19px] leading-[1.6] text-white/80 lg:text-[21px]">
-                {home.hero.subtitle}
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Button href={home.hero.primaryCta.href}>{home.hero.primaryCta.label}</Button>
-                {home.hero.secondaryCta?.label ? (
-                  <Button href={home.hero.secondaryCta.href} variant="inverse">
-                    {home.hero.secondaryCta.label}
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-
-            {/* At a glance */}
-            <div className="text-ink lg:col-span-4 lg:self-end">
-              <div className="bg-paper">
-                <p className="border-b border-rule px-6 py-4 text-[13px] font-medium uppercase tracking-[0.09em] text-ink">
-                  At a glance
-                </p>
-                <ul>
-                  {glance.map((row) => (
-                    <li key={row.label} className="border-b border-rule last:border-b-0">
-                      <Link
-                        href={row.href}
-                        className="group flex items-center justify-between gap-4 px-6 py-4"
-                      >
-                        <span className="flex items-baseline gap-5">
-                          <span className="display figures w-12 text-[34px] leading-none text-brand">
-                            {String(row.count).padStart(2, "0")}
-                          </span>
-                          <span className="text-[18px] tracking-[-0.01em] text-ink">
-                            {row.label}
-                          </span>
-                        </span>
-                        <ArrowBox size="sm" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      {/* Hero: copy on the left, the image alone on the right */}
+      <section className="relative bg-ink text-white">
+        <div className="relative aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[48%]">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 48vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <Container className="relative">
+          <div className="py-14 lg:w-[48%] lg:py-28 lg:pr-12">
+            <p className="figures text-[13px] uppercase tracking-[0.09em] text-white/60">
+              Part 01 of {String(PART_COUNT).padStart(2, "0")}
+              <span className="mx-2.5" aria-hidden>·</span>
+              <span className="text-white">The gap</span>
+            </p>
+            <h1 className="display display-1 mt-7 lg:!text-[clamp(2.75rem,1rem+3.6vw,4.5rem)]">
+              {home.hero.title}
+            </h1>
+            <p className="mt-8 max-w-[38rem] text-[19px] leading-[1.6] text-white/80 lg:text-[20px]">
+              {home.hero.subtitle}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button href={home.hero.primaryCta.href}>{home.hero.primaryCta.label}</Button>
+              {home.hero.secondaryCta?.label ? (
+                <Button href={home.hero.secondaryCta.href} variant="inverse">
+                  {home.hero.secondaryCta.label}
+                </Button>
+              ) : null}
             </div>
           </div>
+        </Container>
+      </section>
+
+      {/* At a glance */}
+      <section className="border-b border-rule bg-paper">
+        <Container>
+          <ul className="grid grid-cols-2 lg:grid-cols-4">
+            {glance.map((row, i) => (
+              <li
+                key={row.label}
+                className={`border-rule ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i ? "lg:border-l" : ""}`}
+              >
+                <Link
+                  href={row.href}
+                  className="group flex items-center justify-between gap-4 px-5 py-6 lg:px-8"
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="display figures text-[40px] leading-none text-brand">
+                      {String(row.count).padStart(2, "0")}
+                    </span>
+                    <span className="text-[18px] tracking-[-0.01em] text-ink group-hover:text-brand">
+                      {row.label}
+                    </span>
+                  </span>
+                  <Arrow className="h-4 w-4 text-ink transition-transform duration-150 group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

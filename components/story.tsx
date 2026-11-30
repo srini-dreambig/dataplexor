@@ -34,7 +34,7 @@ export async function StoryNext({ path }: { path: string }) {
               alt=""
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="photo object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${photo.render ? "" : "photo"}`}
             />
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
