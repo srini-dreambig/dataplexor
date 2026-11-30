@@ -13,7 +13,7 @@ import {
 } from "@/components/sections";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
-import { ArrowBox, Button, Label, Section, SectionHead } from "@/components/ui";
+import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
 import { StoryNext } from "@/components/story";
 import { ProductLockup } from "@/components/ProductLogo";
 
@@ -78,14 +78,13 @@ export default async function SolutionPage({
       <Section>
         <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Label rule={false}>Our view</Label>
-            <h2 className="display display-2 mt-6">{solution.statement}</h2>
+            <h2 className="display display-2">{solution.statement}</h2>
           </div>
           <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
             {solution.heroTagline}
           </p>
         </div>
-        <div className="mt-16">
+        <div className="mt-12">
           <CellGrid items={solution.pillars} columns={3} numbered />
         </div>
       </Section>
@@ -93,18 +92,17 @@ export default async function SolutionPage({
       {/* Capabilities */}
       <Section tone="white" id="capabilities">
         <SectionHead
-          label="Capabilities"
           title={solution.capabilitiesTitle}
           lead={solution.capabilitiesIntro}
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <CellGrid
             items={solution.capabilities}
             columns={solution.capabilities.length % 3 === 0 ? 3 : 4}
           />
         </div>
         {solution.technologies?.length ? (
-          <div className="mt-14 grid gap-x-12 gap-y-5 lg:grid-cols-12">
+          <div className="mt-10 grid gap-x-12 gap-y-5 lg:grid-cols-12">
             <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-muted lg:col-span-3 lg:pt-2.5">
               Technologies we work with
             </p>
@@ -122,7 +120,6 @@ export default async function SolutionPage({
         <Section tone="sand">
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <Label rule={false}>Related product</Label>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <h2>
                   <ProductLockup slug={product.slug} name={product.name} size="lg" />
@@ -145,7 +142,7 @@ export default async function SolutionPage({
 
       {/* Other solutions */}
       <Section tone="sand">
-        <Label>Other solutions</Label>
+        <h2 className="display display-3 border-b border-rule pb-5">Other solutions</h2>
         <ul className="grid sm:grid-cols-2 sm:gap-x-12">
           {others.map((s) => (
             <li key={s.slug} className="border-b border-rule">

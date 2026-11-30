@@ -6,7 +6,6 @@ import {
   ArrowBox,
   Button,
   Container,
-  Label,
   Section,
   SectionHead,
   formatDate,
@@ -16,7 +15,6 @@ import { readingTime } from "@/lib/content";
 import type { Product } from "@/lib/site";
 import { getSections } from "@/lib/sitecontent";
 import { photoFor, type Photo } from "@/lib/photos";
-import { PART_COUNT, partFor } from "@/lib/story";
 import { ProductMark } from "@/components/ProductLogo";
 import { Motif } from "@/components/Motif";
 
@@ -97,6 +95,7 @@ export function PageHero({
 }: {
   path?: string;
   crumbs?: Crumb[];
+  /** Shown above the headline, for example a product's mark and name. */
   label?: React.ReactNode;
   title: React.ReactNode;
   lead?: React.ReactNode;
@@ -105,7 +104,6 @@ export function PageHero({
   compact?: boolean;
 }) {
   const photo = path ? photoFor(path) : undefined;
-  const part = path ? partFor(path) : undefined;
   const dark = Boolean(photo);
   return (
     <>
@@ -120,32 +118,9 @@ export function PageHero({
                 : "pb-16 pt-10 lg:pb-20"
           }
         >
-          {crumbs || part ? (
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-              {crumbs ? <Breadcrumbs items={crumbs} dark={dark} /> : <span />}
-              {part ? (
-                <p
-                  className={`figures text-[13px] uppercase tracking-[0.09em] ${
-                    dark ? "text-white/65" : "text-muted"
-                  }`}
-                >
-                  Part {String(part.n).padStart(2, "0")} of {String(PART_COUNT).padStart(2, "0")}
-                  <span className="mx-2.5" aria-hidden>·</span>
-                  <span className={dark ? "text-white" : "text-ink"}>{part.name}</span>
-                </p>
-              ) : null}
-            </div>
-          ) : null}
+          {crumbs ? <Breadcrumbs items={crumbs} dark={dark} /> : null}
           <div className={`max-w-[52rem] ${crumbs ? "mt-14 lg:mt-20" : ""}`}>
-            {label ? (
-              typeof label === "string" ? (
-                <Label rule={false} dark={dark}>
-                  {label}
-                </Label>
-              ) : (
-                label
-              )
-            ) : null}
+            {label}
             <h1 className={`display ${compact ? "display-2" : "display-1"} ${label ? "mt-7" : ""}`}>
               {title}
             </h1>
@@ -396,8 +371,7 @@ export function FaqSection({
       />
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Label rule={false}>FAQ</Label>
-          <h2 className="display display-2 mt-6">{title}</h2>
+          <h2 className="display display-2">{title}</h2>
         </div>
         <div className="border-t border-ink lg:col-span-7 lg:col-start-6">
           {faqs.map((faq) => (
@@ -434,11 +408,10 @@ export async function EngageOptions({ tone = "white" }: { tone?: "white" | "pape
   return (
     <Section tone={tone} id="engage">
       <SectionHead
-        label="Ways to start"
         title="Three fixed-scope ways to begin"
         lead="Each is small enough to approve without a procurement marathon, and each ends with something you keep whether or not we work together again."
       />
-      <ul className="mt-14 grid border-l border-t border-rule lg:grid-cols-3">
+      <ul className="mt-10 grid border-l border-t border-rule lg:grid-cols-3">
         {entryOffers.map((offer) => (
           <li key={offer.name} className="flex flex-col border-b border-r border-rule p-7 lg:p-9">
             <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
@@ -484,11 +457,10 @@ export async function DeliveryTimeline({
     <Section tone="ink">
       <SectionHead
         dark
-        label="Delivery"
         title={title}
         lead="Working software in your environment from the first sprint, measured against a baseline agreed at the start."
       />
-      <ol className="mt-14 grid border-l border-t border-white/18 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-10 grid border-l border-t border-white/18 sm:grid-cols-2 lg:grid-cols-4">
         {deliveryPhases.map((phase) => (
           <li key={phase.title} className="border-b border-r border-white/18 p-7 lg:p-8">
             <p className="figures text-[13px] font-medium uppercase tracking-[0.09em] text-white/55">
@@ -544,12 +516,9 @@ export function CtaBanner({
         tone="brand"
         className="pointer-events-none absolute right-0 top-0 hidden h-full w-auto opacity-70 xl:block"
       />
-      <Container className="relative grid gap-x-12 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
+      <Container className="relative grid gap-x-12 gap-y-10 py-14 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-6">
-          <Label dark rule={false}>
-            Get in touch
-          </Label>
-          <h2 className="display display-2 mt-6">{title}</h2>
+          <h2 className="display display-2">{title}</h2>
         </div>
         <div className="lg:col-span-4 lg:col-start-7 lg:pt-10 xl:col-span-3">
           <p className="text-[18px] leading-relaxed text-white/85">{body}</p>

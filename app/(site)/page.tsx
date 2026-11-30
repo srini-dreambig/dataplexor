@@ -7,7 +7,6 @@ import {
   ArrowBox,
   Button,
   Container,
-  Label,
   Section,
   SectionHead,
   TextLink,
@@ -15,7 +14,7 @@ import {
 import { StoryNext } from "@/components/story";
 import { Motif, MOTIF_ORDER } from "@/components/Motif";
 import { photoFor } from "@/lib/photos";
-import { PART_COUNT, STORY_STEPS } from "@/lib/story";
+import { STORY_STEPS } from "@/lib/story";
 import { HeroBackdrop, CellGrid, CtaBanner, InsightCard, LinkRows, ProductGrid } from "@/components/sections";
 
 export const metadata: Metadata = {
@@ -51,12 +50,7 @@ export default async function HomePage() {
         <HeroBackdrop photo={photo} />
         <Container className="flex flex-col justify-center py-20 lg:min-h-[680px] lg:py-28">
           <div className="max-w-[52rem]">
-            <p className="figures text-[13px] uppercase tracking-[0.09em] text-white/65">
-              Part 01 of {String(PART_COUNT).padStart(2, "0")}
-              <span className="mx-2.5" aria-hidden>·</span>
-              <span className="text-white">The gap</span>
-            </p>
-            <h1 className="display display-1 mt-7">{home.hero.title}</h1>
+            <h1 className="display display-1">{home.hero.title}</h1>
             <p className="mt-8 max-w-[42rem] text-[19px] leading-[1.6] text-white/85 lg:text-[21px]">
               {home.hero.subtitle}
             </p>
@@ -125,11 +119,10 @@ export default async function HomePage() {
       {/* The story */}
       <Section tone="white">
         <SectionHead
-          label="The story"
           title="From data you can trust to decisions you can defend"
           lead="Most enterprises have plenty of data and few decisions they would defend in front of an auditor. Closing that gap takes five steps, in this order. The rest of this site follows them."
         />
-        <ol className="mt-14 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-10 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-5">
           {STORY_STEPS.map((step, i) => (
             <li key={step.title} className="flex flex-col border-b border-r border-rule">
               <Motif name={MOTIF_ORDER[i]} className="aspect-[5/3] w-full sm:aspect-square" />
@@ -160,11 +153,10 @@ export default async function HomePage() {
       {/* Solutions */}
       <Section>
         <SectionHead
-          label="Part 02 · The work"
           title="Five practices, one accountable team"
           lead="The five steps are carried out by five practices, from the data foundation to the applications and agents built on top of it. Each is led by someone who still does the work."
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <LinkRows
             items={solutions.map((s) => ({
               href: `/solutions/${s.slug}`,
@@ -178,12 +170,11 @@ export default async function HomePage() {
       {/* Products */}
       <Section tone="sand">
         <SectionHead
-          label="Part 03 · The tools"
           title="Software we build and stand behind"
           lead="Where the same problem kept turning up in client work, we built a product for it. Each is sold on its own and works with the stack you already run."
           action={<TextLink href="/products">All products</TextLink>}
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <ProductGrid products={products} />
         </div>
       </Section>
@@ -192,15 +183,14 @@ export default async function HomePage() {
       <Section tone="ink">
         <SectionHead
           dark
-          label="Part 07 · The people"
           title={home.advantage.title}
           lead={home.advantage.intro}
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <CellGrid items={home.advantage.items} columns={4} dark numbered />
         </div>
         {home.stats.length ? (
-          <dl className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {home.stats.map((stat) => (
               <div key={stat.label} className="border-t border-white/30 pt-5">
                 <dt className="sr-only">{stat.label}</dt>
@@ -222,8 +212,7 @@ export default async function HomePage() {
       <Section>
         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Label rule={false}>Part 04 · The setting</Label>
-            <h2 className="display display-2 mt-6">Sectors we know from the inside</h2>
+            <h2 className="display display-2">Sectors we know from the inside</h2>
             <p className="mt-6 text-[17px] leading-relaxed text-ink-soft">
               The regulators, the data and the constraints differ in each. We work
               where our people have spent their careers.
@@ -254,11 +243,10 @@ export default async function HomePage() {
       {posts.length ? (
         <Section tone="white">
           <SectionHead
-            label="Part 06 · The thinking"
             title="Research and field notes"
             action={<TextLink href="/insights">All insights</TextLink>}
           />
-          <div className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-3">
+          <div className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-3">
             {posts.map((post) => (
               <InsightCard key={post.slug} post={post} />
             ))}

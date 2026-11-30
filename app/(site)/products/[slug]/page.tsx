@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProducts, getProduct } from "@/lib/sitecontent";
-import { Button, Label, Section, SectionHead } from "@/components/ui";
+import { Button, Section, SectionHead } from "@/components/ui";
 import {
   CellGrid,
   CheckList,
@@ -106,7 +106,6 @@ export default async function ProductPage({
         <Section>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Label rule={false}>Overview</Label>
             </div>
             <p className="display display-3 lg:col-span-8">{product.description}</p>
           </div>
@@ -115,8 +114,8 @@ export default async function ProductPage({
 
       {product.capabilities.length ? (
         <Section tone="white">
-          <SectionHead label="Capabilities" title={`What ${product.name} does`} />
-          <div className="mt-14">
+          <SectionHead title={`What ${product.name} does`} />
+          <div className="mt-10">
             <CellGrid
               items={product.capabilities}
               columns={product.capabilities.length % 3 === 0 ? 3 : 4}
@@ -129,7 +128,7 @@ export default async function ProductPage({
 
       {product.stats?.length ? (
         <Section tone="ink">
-          <Label dark>In figures</Label>
+          <h2 className="display display-3 border-b border-white/20 pb-5">In figures</h2>
           <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-3">
             {product.stats.map((stat) => (
               <div key={stat.label}>
@@ -152,8 +151,7 @@ export default async function ProductPage({
         <Section>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Label rule={false}>Scope</Label>
-              <h2 className="display display-2 mt-6">What to expect today</h2>
+              <h2 className="display display-2">What to expect today</h2>
             </div>
             <div className="lg:col-span-7 lg:col-start-6">
               <CheckList items={product.scope} />

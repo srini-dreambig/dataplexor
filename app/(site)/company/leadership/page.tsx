@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBanner, PageHero } from "@/components/sections";
-import { Label, Section, TextLink } from "@/components/ui";
+import { Section, TextLink } from "@/components/ui";
 import { getLeadership } from "@/lib/sitecontent";
 import { StoryNext } from "@/components/story";
 
@@ -30,8 +30,7 @@ export default async function LeadershipPage() {
         lead={hero.subtitle}
       />
       <Section>
-        <Label>{leaders.length} people</Label>
-        <ul className="grid sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+        <ul className="grid border-t border-rule sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
           {leaders.map((leader) => (
             <li key={leader.name} className="flex flex-col border-b border-rule py-10">
               {leader.photo ? (

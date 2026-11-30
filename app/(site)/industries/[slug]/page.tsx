@@ -5,7 +5,7 @@ import { getIndustries, getIndustry, getSolutions } from "@/lib/sitecontent";
 import { CellGrid, CtaBanner, FaqSection, PageHero } from "@/components/sections";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
-import { ArrowBox, Button, Label, Section, SectionHead } from "@/components/ui";
+import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
 import { StoryNext } from "@/components/story";
 
 type Params = { slug: string };
@@ -74,14 +74,13 @@ export default async function IndustryPage({
       <Section>
         <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Label rule={false}>Our view</Label>
-            <h2 className="display display-2 mt-6">{industry.statement}</h2>
+            <h2 className="display display-2">{industry.statement}</h2>
           </div>
           <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
             {industry.heroTagline}
           </p>
         </div>
-        <div className="mt-16">
+        <div className="mt-12">
           <CellGrid
             items={industry.challenges}
             columns={industry.challenges.length % 3 === 0 ? 3 : 4}
@@ -93,7 +92,6 @@ export default async function IndustryPage({
       {/* Use cases */}
       <Section tone="white" id="use-cases">
         <SectionHead
-          label="Use cases"
           title="Where we are asked to help"
           lead="The work clients in this sector bring to us most often, and why it has become pressing."
         />
@@ -126,7 +124,7 @@ export default async function IndustryPage({
       {/* Related solutions */}
       {related.length ? (
         <Section tone="sand">
-          <Label>Solutions we bring to {industry.name}</Label>
+          <h2 className="display display-3 border-b border-rule pb-5">Solutions we bring to {industry.name}</h2>
           <ul className="grid lg:grid-cols-3 lg:gap-x-12">
             {related.map((s) => (
               <li key={s.slug} className="border-b border-rule">
@@ -149,7 +147,7 @@ export default async function IndustryPage({
 
       {/* Other industries */}
       <Section tone="sand">
-        <Label>Other industries</Label>
+        <h2 className="display display-3 border-b border-rule pb-5">Other industries</h2>
         <ul className="grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
           {others.map((i) => (
             <li key={i.slug} className="border-b border-rule">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getProducts } from "@/lib/sitecontent";
-import { Button, Label, Section, SectionHead } from "@/components/ui";
+import { Button, Section, SectionHead } from "@/components/ui";
 import { CellGrid, CtaBanner, PageHero, ProductGrid } from "@/components/sections";
 import Link from "next/link";
 import { ProductMark } from "@/components/ProductLogo";
@@ -53,7 +53,7 @@ export default async function ProductsPage() {
       />
 
       <Section id="catalogue">
-        <Label>Catalogue</Label>
+        <h2 className="display display-3 border-b border-rule pb-5">Catalogue</h2>
         <div className="mt-10">
           <ProductGrid products={products} />
         </div>
@@ -62,7 +62,6 @@ export default async function ProductsPage() {
       {/* Comparison table */}
       <Section tone="white">
         <SectionHead
-          label="At a glance"
           title="Which product answers which question"
         />
         <div className="mt-12 overflow-x-auto">
@@ -100,10 +99,9 @@ export default async function ProductsPage() {
       <Section tone="ink">
         <SectionHead
           dark
-          label="How we build"
           title="Four things every product has in common"
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <CellGrid items={PRINCIPLES} columns={4} dark numbered />
         </div>
       </Section>

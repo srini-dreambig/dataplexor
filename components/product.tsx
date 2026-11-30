@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowBox, Label, Section, SectionHead } from "@/components/ui";
+import { ArrowBox, Section, SectionHead } from "@/components/ui";
 import { CellGrid } from "@/components/sections";
 import type { Product } from "@/lib/site";
 import { ProductMark, PRODUCT_MARKS } from "@/components/ProductLogo";
@@ -35,7 +35,7 @@ export function OtherProducts({ products, current }: { products: Product[]; curr
   if (!others.length) return null;
   return (
     <Section tone="sand">
-      <Label>More products</Label>
+      <h2 className="display display-3 border-b border-rule pb-5">More products</h2>
       <ul className="grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
         {others.map((p) => (
           <li key={p.slug} className="border-b border-rule">
@@ -74,8 +74,7 @@ export function ProductStakes({ product }: { product: Product }) {
     <Section>
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <Label rule={false}>What is at stake</Label>
-          <h2 className="display display-2 mt-6">{stakes.heading}</h2>
+          <h2 className="display display-2">{stakes.heading}</h2>
         </div>
         <div className="lg:col-span-5 lg:col-start-8 lg:pt-12">
           <div className="space-y-5 text-[18px] leading-relaxed text-ink-soft">
@@ -103,9 +102,9 @@ export function ProductScenario({ product }: { product: Product }) {
   if (!scenario) return null;
   return (
     <section className="border-t border-rule bg-tint">
-      <div className="mx-auto w-full max-w-[1360px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <Label rule={false}>{scenario.label}</Label>
-        <h2 className="display display-2 mt-6 max-w-4xl">{scenario.heading}</h2>
+      <div className="mx-auto w-full max-w-[1360px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <h2 className="display display-2 max-w-4xl">{scenario.heading}</h2>
+        <p className="mt-4 text-[15px] text-muted">{scenario.label}</p>
         <ol className="mt-12 border-t border-ink">
           {scenario.moments.map((m) => (
             <li
@@ -136,12 +135,9 @@ export function ProductIdea({ product }: { product: Product }) {
   const art = PRODUCT_MARKS[product.slug];
   return (
     <section className="on-dark bg-ink text-white">
-      <div className="mx-auto grid w-full max-w-[1360px] items-center gap-x-12 gap-y-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-28">
+      <div className="mx-auto grid w-full max-w-[1360px] items-center gap-x-12 gap-y-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-20">
         <div className="lg:col-span-7">
-          <Label rule={false} dark>
-            The idea
-          </Label>
-          <h2 className="display display-1 mt-6">{idea.heading}</h2>
+          <h2 className="display display-1">{idea.heading}</h2>
           <p className="mt-8 max-w-[40rem] text-[19px] leading-[1.6] text-white/80">{idea.body}</p>
         </div>
         {art ? (
@@ -167,8 +163,8 @@ export function ProductHow({ product }: { product: Product }) {
   if (!steps?.items.length && !specimen) return null;
   return (
     <Section>
-      <Label>How it works</Label>
-      <div className="mt-10 grid gap-x-12 gap-y-14 lg:grid-cols-12">
+      {steps?.items.length ? null : <h2 className="display display-2">How it works</h2>}
+      <div className={`grid gap-x-12 gap-y-12 lg:grid-cols-12 ${steps?.items.length ? "" : "mt-10"}`}>
         {steps?.items.length ? (
           <div className={specimen ? "lg:col-span-6" : "lg:col-span-12"}>
             <h2 className="display display-2">{steps.heading}</h2>
@@ -242,7 +238,7 @@ export function ProductChanges({ product }: { product: Product }) {
   if (!changes?.items.length) return null;
   return (
     <Section>
-      <SectionHead label="The difference" title={changes.heading} />
+      <SectionHead title={changes.heading} />
       <div className="mt-12 border-t border-ink">
         <div className="hidden grid-cols-2 gap-x-12 border-b border-rule py-4 text-[13px] font-medium uppercase tracking-[0.09em] text-muted md:grid">
           <p>Before</p>
@@ -278,8 +274,8 @@ export function ProductRoles({ product }: { product: Product }) {
   if (!roles?.length) return null;
   return (
     <Section>
-      <SectionHead label="Who it is for" title="What each person in the room gets" />
-      <div className="mt-14">
+      <SectionHead title="What each person in the room gets" />
+      <div className="mt-10">
         <CellGrid
           columns={roles.length % 3 === 0 ? 3 : 4}
           items={roles.map((r) => ({ title: r.role, body: r.body }))}
@@ -295,9 +291,8 @@ export function ProductTrust({ product }: { product: Product }) {
   if (!trust?.items.length) return null;
   return (
     <section className="border-t border-rule bg-tint">
-      <div className="mx-auto w-full max-w-[1360px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <Label rule={false}>The practicalities</Label>
-        <h2 className="display display-2 mt-6">{trust.heading}</h2>
+      <div className="mx-auto w-full max-w-[1360px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <h2 className="display display-2">{trust.heading}</h2>
         <dl className="mt-12 border-t border-ink">
           {trust.items.map((item) => (
             <div

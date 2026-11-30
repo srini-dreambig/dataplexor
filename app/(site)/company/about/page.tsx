@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CellGrid, CheckList, CtaBanner, PageHero } from "@/components/sections";
-import { Button, Label, Section, SectionHead } from "@/components/ui";
+import { Button, Section, SectionHead } from "@/components/ui";
 import { getAbout } from "@/lib/sitecontent";
 import { StoryNext } from "@/components/story";
 
@@ -34,8 +34,7 @@ export default async function AboutPage() {
       <Section>
         <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Label rule={false}>Our mission</Label>
-            <p className="display display-2 mt-6">{about.mission}</p>
+            <p className="display display-2">{about.mission}</p>
           </div>
           <div className="space-y-5 text-[17px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
             {about.story.paragraphs.map((p) => (
@@ -44,7 +43,7 @@ export default async function AboutPage() {
           </div>
         </div>
         {about.stats?.length ? (
-          <dl className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {about.stats.map((stat) => (
               <div key={stat.label} className="border-t border-ink pt-5">
                 <dt className="sr-only">{stat.label}</dt>
@@ -62,8 +61,8 @@ export default async function AboutPage() {
 
       {/* Values */}
       <Section tone="ink">
-        <SectionHead dark label="Values" title="What we hold ourselves to" />
-        <div className="mt-14">
+        <SectionHead dark title="What we hold ourselves to" />
+        <div className="mt-10">
           <CellGrid items={about.values} columns={4} dark numbered />
         </div>
       </Section>
@@ -71,7 +70,7 @@ export default async function AboutPage() {
       {/* Timeline */}
       {about.timeline?.milestones?.length ? (
         <Section tone="white">
-          <SectionHead label={about.timeline.eyebrow} title={about.timeline.title} />
+          <SectionHead title={about.timeline.title} />
           <ol className="mt-12 border-t border-ink">
             {about.timeline.milestones.map((m) => (
               <li key={m.year} className="grid gap-x-12 gap-y-2 border-b border-rule py-7 md:grid-cols-12">
@@ -90,8 +89,7 @@ export default async function AboutPage() {
         <div className="grid gap-x-16 gap-y-16 lg:grid-cols-2">
           {[about.responsibleAi, about.dataHandling].map((block) => (
             <div key={block.title}>
-              <Label rule={false}>Commitments</Label>
-              <h2 className="display display-2 mt-6">{block.title}</h2>
+              <h2 className="display display-2">{block.title}</h2>
               <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">{block.intro}</p>
               <div className="mt-8">
                 <CheckList items={block.commitments} />
@@ -104,7 +102,7 @@ export default async function AboutPage() {
       {/* Locations */}
       {about.locations?.length ? (
         <Section tone="sand">
-          <Label>Where we are</Label>
+          <h2 className="display display-3 border-b border-rule pb-5">Where we are</h2>
           <ul className="grid lg:grid-cols-3 lg:gap-x-12">
             {about.locations.map((loc) => (
               <li key={loc.city} className="border-b border-rule py-8">

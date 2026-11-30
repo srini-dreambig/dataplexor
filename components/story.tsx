@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, Container, Label, buttonClasses } from "@/components/ui";
+import { Arrow, Container, buttonClasses } from "@/components/ui";
 import { getIndustries, getProducts, getSolutions } from "@/lib/sitecontent";
 import { photoFor } from "@/lib/photos";
 import { PART_COUNT, partFor, storySequence } from "@/lib/story";
@@ -27,7 +27,7 @@ export async function StoryNext({ path }: { path: string }) {
   return (
     <section className="border-t border-rule bg-white">
       <Link href={next.href} className="group block">
-        <Container className="grid gap-x-12 gap-y-8 py-14 lg:grid-cols-12 lg:items-center lg:py-16">
+        <Container className="grid gap-x-12 gap-y-8 py-12 lg:grid-cols-12 lg:items-center lg:py-14">
           <div className="relative aspect-[16/9] overflow-hidden bg-sand-deep lg:col-span-5">
             <Image
               src={photo.src}
@@ -38,10 +38,8 @@ export async function StoryNext({ path }: { path: string }) {
             />
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <Label rule={false}>
-              Next · Part {String(part.n).padStart(2, "0")} of {String(PART_COUNT).padStart(2, "0")} · {part.name}
-            </Label>
-            <p className="display display-2 mt-6 group-hover:text-brand">{next.title}</p>
+            <p className="text-[15px] text-muted">Next</p>
+            <p className="display display-2 mt-3 group-hover:text-brand">{next.title}</p>
             <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-ink-soft">{next.blurb}</p>
             <span className={`mt-8 ${button.base}`}>
               <span>Continue</span>

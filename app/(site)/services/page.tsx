@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CellGrid, CtaBanner, DeliveryTimeline, EngageOptions, PageHero } from "@/components/sections";
-import { Arrow, Button, Label, Section } from "@/components/ui";
+import { Arrow, Button, Section } from "@/components/ui";
 import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
@@ -134,17 +134,14 @@ export default function ServicesPage() {
         <Section key={service.id} id={service.id} tone={i % 2 === 1 ? "white" : "paper"}>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Label rule={false}>
-                {String(i + 1).padStart(2, "0")} · {service.tag}
-              </Label>
-              <h2 className="display display-2 mt-6">{service.name}</h2>
+              <h2 className="display display-2">{service.name}</h2>
               <p className="display display-3 mt-5 text-brand">{service.statement}</p>
             </div>
             <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
               {service.intro}
             </p>
           </div>
-          <div className="mt-14">
+          <div className="mt-10">
             <CellGrid items={service.offerings} columns={4} />
           </div>
         </Section>

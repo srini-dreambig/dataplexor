@@ -179,23 +179,21 @@ export function Section({
   };
   return (
     <section id={id} className={tones[tone]}>
-      <Container className={`py-20 lg:py-28 ${className}`}>{children}</Container>
+      <Container className={`py-14 lg:py-20 ${className}`}>{children}</Container>
     </section>
   );
 }
 
 /**
- * Section opening: label on its rule, then a serif heading on the left and
- * an optional lead paragraph or action on the right.
+ * Section opening: a serif heading on the left and an optional lead
+ * paragraph or action on the right.
  */
 export function SectionHead({
-  label,
   title,
   lead,
   action,
   dark = false,
 }: {
-  label: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   action?: React.ReactNode;
@@ -203,8 +201,7 @@ export function SectionHead({
 }) {
   return (
     <div>
-      <Label dark={dark}>{label}</Label>
-      <div className="mt-10 grid gap-x-12 gap-y-6 lg:grid-cols-12">
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
         <h2 className="display display-2 lg:col-span-7">{title}</h2>
         {lead || action ? (
           <div className="lg:col-span-4 lg:col-start-9">
