@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Arrow, Container, buttonClasses } from "@/components/ui";
 import { getIndustries, getProducts, getSolutions } from "@/lib/sitecontent";
 import { photoFor } from "@/lib/photos";
-import { PART_COUNT, partFor, storySequence } from "@/lib/story";
+import { storySequence } from "@/lib/story";
 
 /**
  * Closing band on every page: a photograph and a short hand-off to the
@@ -21,7 +21,6 @@ export async function StoryNext({ path }: { path: string }) {
   if (!next) return null;
 
   const photo = photoFor(next.href);
-  const part = partFor(next.href);
   const button = buttonClasses("primary");
 
   return (
