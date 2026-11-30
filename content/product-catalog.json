@@ -70,35 +70,81 @@
       }
     ],
     "story": {
-      "problem": {
-        "heading": "A pipeline finds out the data was wrong after it has used it.",
+      "stakes": {
+        "heading": "The warning arrives after the damage.",
         "body": [
-          "Most quality tools report afterwards. The dashboard turns red once the bad table has already fed a report, a model or a customer email.",
-          "That was tolerable when people read the data. Now jobs, copilots and agents read it at machine speed, and few organisations can say what stops one of them acting on something wrong."
-        ]
+          "Every quality tool tells a job afterwards, in a channel, that the numbers it already shipped were wrong. By then the report has gone out, the model has retrained and the customer has been emailed.",
+          "That was survivable when people read the data. A company now has hundreds of jobs, copilots and agents reading it, and one question it cannot answer: what stops one of them acting on something wrong, and how would we prove afterwards what each was allowed to act on?"
+        ],
+        "whyNow": "Regulators now ask for evidence rather than a dashboard. The EU AI Act's data governance duties, DORA and BCBS 239 all expect a record of the data a decision relied on. Basic monitoring, meanwhile, has become a free feature of the warehouse. What is still missing is something that stands in front of the read."
+      },
+      "scenario": {
+        "label": "From our detection benchmark",
+        "heading": "Three nights when a third of web sales went missing",
+        "moments": [
+          {
+            "when": "Night 12",
+            "what": "A load removes 30% of the rows in web_sales. The table falls from 71,632 rows to about 50,000. Nothing errors, and the pipeline finishes on time."
+          },
+          {
+            "when": "The check",
+            "what": "A volume rule that PlexusQual wrote for itself fires: the row count is outside the range it has learned to expect."
+          },
+          {
+            "when": "Before the next read",
+            "what": "A job that asks the gate about web_sales no longer hears trusted, so it can stop before it publishes a revenue figure that is a third too low."
+          },
+          {
+            "when": "Afterwards",
+            "what": "The answer the job was given is in the ledger with its evidence. Who knew what, and when, is no longer a matter of opinion."
+          }
+        ],
+        "close": "In that benchmark, a synthetic warehouse with seven kinds of defect injected over 26 nights, all 16 defect-nights were caught by rules the engine wrote itself."
       },
       "idea": {
         "heading": "Ask before the read.",
-        "body": "PlexusQual puts one question in front of every read: can this table be relied on right now? The answer is a status the caller can branch on, with a signed receipt to keep beside whatever it goes on to produce."
+        "body": "PlexusQual puts one question in front of every read: can this table be relied on right now? The answer is a status the caller can branch on, with a signed receipt to keep beside whatever it goes on to produce. A verdict delivered before the read is a decision. Delivered after it, it is an apology."
       },
       "steps": {
-        "heading": "From connection to verdict",
+        "heading": "From connection to signed verdict",
         "items": [
           {
             "title": "Connect",
-            "body": "Open read-only connections to the sixteen systems PlexusQual supports. Credentials are sealed before they are stored."
+            "body": "Open read-only connections to your warehouses, lakes and streams. Credentials are sealed before they are stored."
           },
           {
-            "title": "Watch",
-            "body": "Profile what is there, then put checks, reconciliations and contracts on the tables that matter."
+            "title": "Profile",
+            "body": "PlexusQual profiles each table and proposes checks. Your team adds rules, contracts and existing dbt tests."
+          },
+          {
+            "title": "Scan",
+            "body": "Checks run as SQL inside your own systems. Only aggregates and a handful of offending rows come back."
           },
           {
             "title": "Ask",
-            "body": "Before it reads, a job or an agent asks the gate. It hears trusted, not trusted, or unknown."
+            "body": "Before it reads, a job or an agent asks the gate and hears one of four verdicts: trusted, degraded, untrusted or unknown."
           },
           {
             "title": "Keep the receipt",
-            "body": "Each clearance is signed and written to a ledger, ready to be gathered into an evidence pack for a period."
+            "body": "The gate signs its answer and writes it to a ledger. A receipt can later be withdrawn in public if the evidence changes."
+          }
+        ]
+      },
+      "specimen": {
+        "title": "A job asks the gate",
+        "caption": "The command a pipeline runs, and what PlexusQual says about a table nobody has put a check on.",
+        "lines": [
+          {
+            "t": "cmd",
+            "text": "pq trust sales.orders --require trusted"
+          },
+          {
+            "t": "out",
+            "text": "No rule watches this table"
+          },
+          {
+            "t": "dim",
+            "text": "Nothing here asserts anything about this table, so there is no evidence for or against it. An unwatched table is not a clean one."
           }
         ]
       },
@@ -114,25 +160,58 @@
             "after": "It comes back as unknown, and letting it through is a recorded decision."
           },
           {
-            "before": "After an incident, nobody can show what a job or an agent relied on.",
-            "after": "Every clearance has a signed receipt that can be shown to a third party."
+            "before": "After an incident, a job's own log is the only record of what it relied on.",
+            "after": "Every clearance has a signed receipt that a third party can verify."
           }
         ]
       },
-      "audiences": [
+      "roles": [
         {
           "role": "Data platform teams",
-          "body": "One place that decides whether a table is fit to use, wired into the pipelines you already run."
+          "body": "One place that decides whether a table is fit to use, called from the pipelines you already run and the dbt, Great Expectations and Soda checks you already have."
         },
         {
-          "role": "Teams deploying AI agents",
-          "body": "A check an agent can call itself, before it acts on what it reads."
+          "role": "Teams building AI agents",
+          "body": "A check an agent can call for itself before it acts. The agent-facing server is read-only: it cannot change your data."
         },
         {
-          "role": "Risk and audit",
-          "body": "A record of what was cleared, when, and on what evidence."
+          "role": "Risk, audit and compliance",
+          "body": "Evidence packs for a chosen period, mapped to Article 10 of the EU AI Act, from a log that an independent tool can verify."
+        },
+        {
+          "role": "Security and procurement",
+          "body": "Runs entirely inside your network, with no licence key and no call home. Ninety days to evaluate before anyone signs."
         }
-      ]
+      ],
+      "trust": {
+        "heading": "Buying and running it",
+        "items": [
+          {
+            "label": "Deployment",
+            "body": "Self-hosted: Docker Compose, a single image or a Helm chart. One process and a Postgres database."
+          },
+          {
+            "label": "Access",
+            "body": "Every connector is opened read-only. Credentials are sealed with AES-256-GCM."
+          },
+          {
+            "label": "Identity",
+            "body": "Single sign-on with OIDC or SAML 2.0, and provisioning with SCIM 2.0."
+          },
+          {
+            "label": "Audit",
+            "body": "A hash-chained activity log with a signed head, and an independent verifier to check it."
+          },
+          {
+            "label": "Pricing",
+            "body": "By the number of tables you watch. Never by seats, connectors, data volume or API calls."
+          },
+          {
+            "label": "Evaluation",
+            "body": "Ninety days without a signature, so it can pass your security review first."
+          }
+        ]
+      }
     }
   },
   {
@@ -164,12 +243,35 @@
     "scope": [],
     "faqs": [],
     "story": {
-      "problem": {
-        "heading": "Partner files are loaded before anyone checks them against the agreement.",
+      "stakes": {
+        "heading": "The riskiest data in the business is the data someone else sent.",
         "body": [
-          "Every week pipelines load files and feeds from partners, vendors and other teams. Each one is governed by an agreement about what it should contain.",
-          "Almost nobody checks a delivery against that agreement when it arrives. The mismatch is found later, inside the warehouse, by whoever trips over it."
+          "Price files from suppliers, positions from banks, results from agencies: every week, files and feeds from outside feed pricing, payments and reports. Each is governed by an agreement about what it should contain.",
+          "Almost nobody checks a delivery against that agreement when it arrives. When it is wrong, the cost lands on you, and the conversation with the partner turns on what each side remembers agreeing."
         ]
+      },
+      "scenario": {
+        "label": "An illustration",
+        "heading": "A supplier changes a file without telling anyone",
+        "moments": [
+          {
+            "when": "The delivery",
+            "what": "The weekly price file arrives with one column renamed and the currency missing from a third of its rows."
+          },
+          {
+            "when": "At the boundary",
+            "what": "PlexusPact checks the file against the contract that governs it. Two terms are broken."
+          },
+          {
+            "when": "The verdict",
+            "what": "A signed verdict says so. The load that was waiting for the file does not run."
+          },
+          {
+            "when": "The conversation",
+            "what": "The partner is shown the terms the delivery broke, not an argument about what went wrong downstream."
+          }
+        ],
+        "close": "The problem stayed one file at the door instead of becoming ten thousand rows in the warehouse."
       },
       "idea": {
         "heading": "Put the contract at the door.",
@@ -213,18 +315,18 @@
           }
         ]
       },
-      "audiences": [
+      "roles": [
         {
           "role": "Data engineering",
-          "body": "Fewer clean-up jobs, because bad deliveries never enter the warehouse."
+          "body": "Fewer clean-up jobs, because a bad delivery never enters the warehouse."
         },
         {
           "role": "Partner and vendor managers",
           "body": "A plain record of which deliveries met the agreement and which did not."
         },
         {
-          "role": "Downstream consumers",
-          "body": "A reason to trust incoming data, or a clear signal not to."
+          "role": "Finance and operations",
+          "body": "Confidence that the numbers built on partner data started from a file that was checked."
         }
       ]
     }
@@ -285,187 +387,137 @@
         "a": "Credentials are encrypted in a secrets vault, access is controlled by role and connection, and every action is audit-logged. PlexusCore operates on your data in place."
       }
     ],
-    "page": {
-      "hero": {
-        "eyebrow": "Agentic data engineering · A dataplexor product",
-        "title": "Describe the data you need. PlexusCore builds the pipeline.",
-        "subtitle": "PlexusCore is an agentic data engineering platform. Ask for a model, a metric or a pipeline in plain language — the agent explores your warehouse, writes the SQL or dbt, tests it, and ships it through a human review gate. Every run comes with proof of exactly what it did.",
-        "primaryCta": {
-          "label": "Request a demo",
-          "href": "/company/contact"
-        },
-        "secondaryCta": {
-          "label": "See how it works",
-          "href": "#how-it-works"
-        },
-        "microcopy": "Works with Snowflake, Databricks, dbt and 600+ sources. No rip-and-replace."
-      },
-      "problem": {
-        "heading": "Data work is bottlenecked on people, not ideas.",
+    "scope": [],
+    "story": {
+      "stakes": {
+        "heading": "Data work waits in a queue. Letting an agent skip the queue is the part nobody will sign off.",
         "body": [
-          "Every dashboard, model and metric waits in the same queue: a small team of engineers translating requests into SQL, dbt and pipelines by hand. Analysts wait days for a column. Simple changes turn into tickets. And when something ships, no one can say precisely what ran or whether it was checked.",
-          "PlexusCore removes the translation bottleneck without removing the human judgment. The agent does the building; your team does the deciding."
+          "Every model, metric and pipeline waits on a small team translating requests into SQL by hand. An AI agent could do that translation in minutes.",
+          "What holds it back is trust. An agent that can write to production can also delete from it, and a smarter model does not change that. Someone still has to answer for what ran."
         ]
       },
-      "how": {
-        "heading": "Chat in. Reviewed pipeline out.",
-        "intro": "PlexusCore runs a real engineering loop on every request — and shows its work at each step.",
-        "steps": [
+      "scenario": {
+        "label": "How a change reaches production",
+        "heading": "A delete that touches 400 rows",
+        "moments": [
           {
-            "step": "01",
-            "title": "Ask",
-            "body": "Describe what you want: “Build a customer revenue model,” “Profile the orders table for quality issues,” “Sync Salesforce into the warehouse nightly.”"
+            "when": "Propose",
+            "what": "Someone asks for a clean-up in plain language. The agent plans it and writes the statement. Reads run freely; the write is intercepted."
           },
           {
-            "step": "02",
-            "title": "Plan",
-            "body": "The agent restates the goal and lays out a step-by-step plan before touching anything. Ambiguous request? It asks one sharp question instead of guessing."
+            "when": "Rehearse",
+            "what": "The statement runs first against a sandbox copy of the table. The result: this DELETE removes 400 rows."
           },
           {
-            "step": "03",
-            "title": "Build",
-            "body": "It inspects your live schema, then writes SQL or dbt in your platform's own dialect — never boilerplate it can't run."
+            "when": "Approve",
+            "what": "The approver sees the predicted change, with production untouched until they decide. They choose Approve & run, or Reject."
           },
           {
-            "step": "04",
-            "title": "Test",
-            "body": "It runs the code, checks row counts, nulls and freshness, and fixes its own errors before handing anything over."
+            "when": "Publish",
+            "what": "The change is promoted and measured again against the rehearsal, so any drift between the two is caught."
           },
           {
-            "step": "05",
-            "title": "Review",
-            "body": "Nothing ships silently. Finished work goes to an approvals inbox for a human to approve, edit or reject."
-          },
-          {
-            "step": "06",
-            "title": "Ship",
-            "body": "On approval, deploy to the warehouse or open a pull request in Git. Every change is versioned and reversible."
+            "when": "Prove",
+            "what": "The run is sealed in a hashed manifest: what was read, what was written and what was checked."
           }
         ],
-        "closing": "You stay in the loop at exactly one point — the decision to ship."
+        "close": "The agent proposed. The platform verified. A person decided."
       },
-      "capabilities": {
-        "heading": "One platform for the whole data-engineering lifecycle."
+      "idea": {
+        "heading": "Verified autonomy.",
+        "body": "The model proposes, the platform verifies, and nothing unverified reaches production. Because the safeguards sit around the model rather than inside it, PlexusCore works with the model you choose, including one you host yourself."
       },
-      "differentiators": [
-        {
-          "eyebrow": "Verified autonomy",
-          "heading": "Autonomy you can audit.",
-          "body": "Most AI tools ask you to trust the output. PlexusCore gives you the receipts. Every run produces a proof-of-work record — which tools it called, which tables it read, which writes it made, and whether they passed. A run is only marked Verified when nothing failed and every write went through the approval gate. If the agent couldn't finish, it says so plainly instead of pretending it did.",
-          "callout": "Every run, logged and verifiable."
-        },
-        {
-          "eyebrow": "Review-first governance",
-          "heading": "The agent proposes. Your team disposes.",
-          "body": "PlexusCore is built so nothing reaches production unreviewed. Writes to your warehouse, dbt mutations and pipeline runs are governed by policy: in suggest-only mode the agent proposes and stops; in approval mode changes wait in an inbox for a human decision; only in fully autonomous mode does it act on its own — and even then, every action is logged. You choose how much rope to give it, per workspace."
-        },
-        {
-          "eyebrow": "Self-learning skills",
-          "heading": "It gets better at your data every week.",
-          "body": "When PlexusCore solves a task well, it can save the recipe as a reusable skill. Skills that succeed repeatedly — with no failures — earn certification, and certified skills replay deterministically: the same request returns the same result, without re-invoking the model. Your platform accumulates a library of proven, repeatable operations tuned to your warehouse — not generic prompts."
-        }
-      ],
-      "integrations": {
-        "heading": "Connect what you already run.",
-        "intro": "PlexusCore speaks to your stack directly — no rip-and-replace.",
-        "groups": [
+      "specimen": {
+        "title": "In the approvals inbox",
+        "caption": "What an approver reads before a write, and what they are told once it has run.",
+        "lines": [
           {
-            "label": "Warehouses & lakehouses",
-            "items": "Snowflake, Databricks, DuckDB, Postgres"
+            "t": "out",
+            "text": "This DELETE removes 400 rows."
           },
           {
-            "label": "Transform",
-            "items": "dbt Core and dbt Cloud"
+            "t": "dim",
+            "text": "Production untouched until you approve."
           },
           {
-            "label": "Orchestration",
-            "items": "Airflow, Dagster, Prefect"
+            "t": "cmd",
+            "text": "Approve & run     Reject"
           },
           {
-            "label": "Sources",
-            "items": "600+ connectors, from SaaS apps to databases to object storage"
-          },
-          {
-            "label": "Version control",
-            "items": "GitHub, with bidirectional sync"
+            "t": "out",
+            "text": "No drift — production matched the sandbox rehearsal exactly."
           }
-        ],
-        "footnote": "Don't see yours? Talk to us — the connector catalog is growing."
+        ]
       },
-      "security": {
-        "heading": "Enterprise-ready from day one.",
-        "intro": "PlexusCore is built for teams that answer to security and compliance, not just deadlines.",
+      "changes": {
+        "heading": "What changes",
         "items": [
           {
+            "before": "An analyst waits days for a column.",
+            "after": "They describe it, and review the result."
+          },
+          {
+            "before": "An AI tool asks you to trust its output.",
+            "after": "Every run carries a manifest of what it read, wrote and checked."
+          },
+          {
+            "before": "A risky change is discovered in production.",
+            "after": "It is rehearsed on a copy first, and the approver sees the row impact before deciding."
+          },
+          {
+            "before": "The same task is reasoned out from scratch each time.",
+            "after": "A skill that has proved itself repeatedly is certified, and replays the same way without the model."
+          }
+        ]
+      },
+      "roles": [
+        {
+          "role": "Data teams",
+          "body": "Hand the translation work to the agent and keep the judgement: you review plans and results instead of writing every statement."
+        },
+        {
+          "role": "Approvers and data stewards",
+          "body": "An inbox where each change arrives with its rehearsal in front of you."
+        },
+        {
+          "role": "Security teams",
+          "body": "Writes gated by policy, an immutable audit log, and credentials held in a vault."
+        },
+        {
+          "role": "Heads of data",
+          "body": "A trust page that answers three questions: how many runs, how many verified, and any unreviewed writes."
+        }
+      ],
+      "trust": {
+        "heading": "Built for the security review",
+        "items": [
+          {
+            "label": "Autonomy",
+            "body": "Three modes, set per workspace: suggest only, approve every write, or autonomous."
+          },
+          {
+            "label": "Models",
+            "body": "OpenAI, Anthropic, Azure, Bedrock, Vertex or a model you host. Bring your own keys."
+          },
+          {
+            "label": "Works with",
+            "body": "Snowflake, Databricks, BigQuery, Redshift, Postgres, dbt, Airflow, Dagster and more."
+          },
+          {
             "label": "Access",
-            "body": "SSO via OIDC, role-based access control and SCIM user provisioning."
-          },
-          {
-            "label": "Identity",
-            "body": "Multi-factor authentication and per-connection access controls."
-          },
-          {
-            "label": "Secrets",
-            "body": "Credentials stored in a secrets vault, encrypted at rest — never in plain text."
+            "body": "Single sign-on with OIDC or SAML, multi-factor authentication and SCIM provisioning."
           },
           {
             "label": "Audit",
-            "body": "A complete, exportable audit trail of every action, human or agent."
+            "body": "An immutable audit log and a hashed manifest for every run."
           },
           {
-            "label": "Control",
-            "body": "Policy-gated writes and a human approval inbox on every change."
-          }
-        ],
-        "closing": "Your data stays in your warehouse. PlexusCore operates on it — it doesn't take custody of it."
-      },
-      "audiences": {
-        "heading": "Built for the people who move data.",
-        "items": [
-          {
-            "role": "Data engineers",
-            "body": "Offload the repetitive build work — staging models, tests, backfills — and spend your time on architecture, not tickets."
-          },
-          {
-            "role": "Analytics engineers",
-            "body": "Turn a request into a reviewed dbt model in minutes, with lineage and tests included."
-          },
-          {
-            "role": "Data & analytics leaders",
-            "body": "Cut the backlog and get governance you can prove, without adding headcount."
-          },
-          {
-            "role": "Analysts",
-            "body": "Ask for the table or metric you need in plain language, and get an answer grounded in real data."
+            "label": "Deployment",
+            "body": "Docker Compose or Kubernetes, in your own cloud or on your own hardware."
           }
         ]
-      },
-      "pilot": {
-        "heading": "Start with a guided pilot.",
-        "body": "See PlexusCore build a real pipeline against your own warehouse, in a working session with our team. No rip-and-replace, no long setup.",
-        "primaryCta": {
-          "label": "Request a demo",
-          "href": "/company/contact"
-        },
-        "secondaryCta": {
-          "label": "Talk to sales",
-          "href": "/company/contact"
-        }
-      },
-      "finalCta": {
-        "heading": "Give your data team an agent that ships.",
-        "subhead": "See PlexusCore turn a plain-English request into a reviewed, production-ready pipeline — against your own data.",
-        "primaryCta": {
-          "label": "Request a demo",
-          "href": "/company/contact"
-        },
-        "secondaryCta": {
-          "label": "See how it works",
-          "href": "#how-it-works"
-        }
       }
-    },
-    "scope": []
+    }
   },
   {
     "slug": "plexusiq",
@@ -509,12 +561,35 @@
     ],
     "scope": [],
     "story": {
-      "problem": {
-        "heading": "Every team has its own number for the same thing.",
+      "stakes": {
+        "heading": "Two teams, two numbers, one meeting lost.",
         "body": [
-          "Revenue in the finance report does not match revenue in the sales dashboard. Both are right by their own definition, and the meeting is spent working out why.",
-          "Adding an AI assistant on top makes it worse: it answers confidently from whichever definition it happened to find."
+          "Revenue in the finance report does not match revenue in the sales dashboard. Both are right by their own definition, and the leadership meeting is spent working out why instead of deciding anything.",
+          "Putting an AI assistant on top makes it worse. It answers with confidence from whichever definition it happened to find."
         ]
+      },
+      "scenario": {
+        "label": "An illustration",
+        "heading": "Revenue, twice",
+        "moments": [
+          {
+            "when": "Monday",
+            "what": "Finance reports quarterly revenue. The sales dashboard shows a figure four per cent higher, because it counts bookings rather than invoices."
+          },
+          {
+            "when": "The meeting",
+            "what": "An hour goes on reconciling the two before anyone can discuss the quarter."
+          },
+          {
+            "when": "With one definition",
+            "what": "Revenue is defined once in PlexusIQ. The report, the dashboard and the assistant all read that definition."
+          },
+          {
+            "when": "The question",
+            "what": "When someone asks why revenue moved, the answer shows the definition it used and where the number came from."
+          }
+        ],
+        "close": "The meeting is about the decision again."
       },
       "idea": {
         "heading": "Define each metric once.",
@@ -558,14 +633,14 @@
           }
         ]
       },
-      "audiences": [
+      "roles": [
         {
           "role": "Finance and analytics leaders",
-          "body": "Numbers that agree across every report, with the lineage to prove it."
+          "body": "Numbers that agree across every report, with the lineage to show why."
         },
         {
           "role": "Analysts",
-          "body": "Less time reconciling, and definitions that can be reviewed like code."
+          "body": "Less time reconciling, and definitions that are reviewed like code."
         },
         {
           "role": "Business users",
@@ -603,16 +678,39 @@
     "scope": [],
     "faqs": [],
     "story": {
-      "problem": {
-        "heading": "Chat with your data answers quickly, and differently each time.",
+      "stakes": {
+        "heading": "A fast answer to the wrong question is worse than no answer.",
         "body": [
-          "A language model will turn almost any question into a query. Whether it used the right definition of a customer, a region or a quarter is another matter.",
-          "Without the organisation's own meanings behind it, a conversational tool gives two people two answers to the same question."
+          "A language model will turn almost any question into a query. Whether it used the right meaning of sales, region or quarter is another matter, and the person asking has no way to tell.",
+          "So two people ask the same thing and get two answers, and the tool that was meant to end the wait for an analyst creates a new job: checking what the tool said."
         ]
+      },
+      "scenario": {
+        "label": "An illustration",
+        "heading": "“What were sales in the North last quarter?”",
+        "moments": [
+          {
+            "when": "The question",
+            "what": "A regional manager types it the way they would say it to a colleague."
+          },
+          {
+            "when": "The ambiguity",
+            "what": "Sales could mean booked or invoiced. North could be the territory or the team. The quarter could be fiscal or calendar."
+          },
+          {
+            "when": "What Semora does",
+            "what": "It resolves each word to the definition your organisation has agreed in the semantic layer, using the business context around the question."
+          },
+          {
+            "when": "The answer",
+            "what": "It is computed in Databricks, on the data where it lives, and it is the same answer whoever asks."
+          }
+        ],
+        "close": "The manager gets a number they can repeat in a meeting."
       },
       "idea": {
         "heading": "Meaning first, then the answer.",
-        "body": "Semora places a semantic layer and your business context between the question and the data. It runs within Databricks, so the answer comes from the data where it already lives."
+        "body": "Semora places a semantic layer and your business context between the question and the data. It works within Databricks, so the answer comes from the data where it already lives."
       },
       "steps": {
         "heading": "What happens when you ask",
@@ -643,16 +741,16 @@
             "after": "Terms resolve to definitions agreed once."
           },
           {
-            "before": "Data is copied out to a separate BI tool before anyone can ask.",
-            "after": "Questions are answered within Databricks."
+            "before": "Two people get two answers to the same question.",
+            "after": "The answer is the same whoever asks."
           },
           {
             "before": "People wait for an analyst to write the query.",
-            "after": "They ask directly."
+            "after": "They ask directly, and analysts work on harder questions."
           }
         ]
       },
-      "audiences": [
+      "roles": [
         {
           "role": "Business users",
           "body": "Answers in the language you already use, without learning a tool."
@@ -673,32 +771,32 @@
     "name": "Nimblis",
     "tag": "Streaming data reliability",
     "headline": "Reliability for the data that never stops moving.",
-    "summary": "Managed real-time data reliability for streaming platforms such as Kafka, Flink and Spark Structured Streaming. A hosted control plane, with a lightweight read-only agent that runs in your environment.",
-    "description": "Nimblis watches streaming platforms without asking for a way in. The agent that runs in your environment only makes outbound connections, cannot run commands and cannot raise its own permissions. Assets, lineage, SLOs and incidents come from your own integrations, and incidents reach the channels your teams already use.",
+    "summary": "Managed real-time data reliability for Kafka, Flink and the systems around them. A hosted console, with one small agent in your environment that dials out and accepts no inbound connections.",
+    "description": "Managed real-time data reliability for Kafka, Flink and the systems around them. A hosted console, with one small agent in your environment that dials out and accepts no inbound connections.",
     "capabilities": [
       {
-        "title": "Outbound-only agent",
-        "body": "The agent never accepts inbound connections and never runs shell commands. Its mode is fixed as read-only by the control plane."
+        "title": "An agent that only dials out",
+        "body": "No inbound ports, and no code path that starts a process. It never ships credentials or row data."
       },
       {
-        "title": "Secrets stay with you",
-        "body": "Connector configuration takes secret references (Kubernetes, Vault, AWS Secrets Manager) that are resolved inside your environment."
+        "title": "Objectives and anomalies",
+        "body": "Service-level objectives, anomaly detection and quality rules judge each system continuously."
       },
       {
-        "title": "Workspaces and roles",
-        "body": "Multi-tenant workspaces with role-based access, and a workspace switcher for managed service providers."
+        "title": "Root cause through lineage",
+        "body": "Assets are discovered and linked, so an incident points at where the problem began."
       },
       {
-        "title": "Incident notifications",
+        "title": "Incidents where you work",
         "body": "Slack, Microsoft Teams, email and signed webhooks. Each delivery is retried and recorded on the incident timeline."
       },
       {
-        "title": "An audit trail that cannot be edited",
-        "body": "Every change is audited, including denied and failed ones, in a log the database itself keeps append-only."
+        "title": "Secrets stay with you",
+        "body": "Connector configuration takes references to secrets, which are resolved inside your environment."
       },
       {
-        "title": "OpenTelemetry without an agent",
-        "body": "Point a collector at a push endpoint and metrics and logs arrive over OTLP/HTTP."
+        "title": "An audit trail that cannot be edited",
+        "body": "Every change is recorded, including denied and failed ones, in a log the database keeps append-only."
       }
     ],
     "stats": [],
@@ -706,47 +804,92 @@
     "faqs": [
       {
         "q": "What access does the agent need?",
-        "a": "Outbound HTTPS only. It has no ingress, read-only permissions, and requests are HMAC-signed with optional mutual TLS."
+        "a": "Outbound HTTPS only. It has no ingress, requests are HMAC-signed, and mutual TLS is optional."
+      },
+      {
+        "q": "Can the agent change anything in our environment?",
+        "a": "Not by default: it is read-only. Actions have to be enabled on your own host, are limited to a typed list, and wait for approval."
       },
       {
         "q": "Where do our credentials live?",
         "a": "In your environment. Nimblis stores references to secrets, not the secrets, and rejects configuration that looks like a raw secret."
       },
       {
-        "q": "Which platforms does it cover?",
-        "a": "Streaming platforms including Kafka, Flink and Spark Structured Streaming, with a connector SDK for adding others."
+        "q": "Which systems does it cover?",
+        "a": "Kafka and Redpanda, Flink, Kubernetes, Prometheus, PostgreSQL, MySQL, Databricks and OpenTelemetry, with a connector SDK for others."
       }
     ],
     "story": {
-      "problem": {
+      "stakes": {
         "heading": "A stream that fails quietly keeps delivering.",
         "body": [
-          "Batch jobs fail loudly. A stream that goes stale, slows down or starts carrying malformed events carries on, and everything reading from it carries on too.",
-          "The tools that could watch it usually want a way into your network and a copy of your credentials, which is why many streaming platforms go unwatched."
+          "A batch job fails loudly. A consumer that stops committing does not: the topic keeps filling, the dashboard keeps showing the last good number, and the business keeps acting on it.",
+          "The teams that run Kafka and Flink know this. What stops them buying help is the security review, which asks the same three questions every time: what runs in our network, what leaves it, and what can it change?"
         ]
       },
+      "scenario": {
+        "label": "From the product demo",
+        "heading": "The inventory consumer stops committing",
+        "moments": [
+          {
+            "when": "The stall",
+            "what": "At a retailer, the consumer that updates stock levels stops committing. Orders keep arriving on the topic."
+          },
+          {
+            "when": "The signal",
+            "what": "Consumer-group lag climbs past its objective, and the lag monitor raises an alert."
+          },
+          {
+            "when": "The incident",
+            "what": "Nimblis opens an incident and sends it to the on-call channel, with the Kafka lag runbook attached."
+          },
+          {
+            "when": "The record",
+            "what": "Each notification, retry and step taken is written to the incident timeline."
+          }
+        ],
+        "close": "On-call starts from a diagnosis and a runbook, not from a customer complaint."
+      },
       "idea": {
-        "heading": "Watch from the outside, read-only.",
-        "body": "Nimblis is a hosted control plane with a lightweight agent that runs in your environment. The agent only makes outbound connections, cannot run commands and cannot raise its own permissions."
+        "heading": "Watch from the outside.",
+        "body": "Nimblis is a hosted console with one small agent in your environment. The agent dials out, accepts no inbound connections and is read-only unless you decide otherwise. It turns on-call noise into decisions without asking for a way in."
       },
       "steps": {
         "heading": "From install to incident",
         "items": [
           {
-            "title": "Install the agent",
-            "body": "Deploy it to Kubernetes with a Helm chart. It registers itself and starts reporting within seconds."
+            "title": "Create a token",
+            "body": "Mint a one-time registration token in the console. It is shown once."
           },
           {
-            "title": "Connect platforms",
-            "body": "Point it at Kafka, Flink or Spark using references to secrets that stay in your environment."
+            "title": "Install the agent",
+            "body": "Helm, CloudFormation, ARM, Terraform or Docker. It registers and reports healthy within about thirty seconds."
+          },
+          {
+            "title": "Connect your systems",
+            "body": "Give it references to secrets. It resolves them locally and discovers your assets."
           },
           {
             "title": "Set objectives",
-            "body": "Assets, lineage and service-level objectives are built from your own integrations."
+            "body": "Service-level objectives, anomaly detection and quality rules run in the control plane."
           },
           {
             "title": "Receive incidents",
-            "body": "Slack, Microsoft Teams, email or a signed webhook, with every delivery on the incident timeline."
+            "body": "In Slack, Teams, email or a signed webhook, retried three times and recorded."
+          }
+        ]
+      },
+      "specimen": {
+        "title": "After installing the agent",
+        "caption": "From the notes the agent prints when it is installed.",
+        "lines": [
+          {
+            "t": "out",
+            "text": "It dials out to https://api.nimblis.ai and accepts no inbound connections."
+          },
+          {
+            "t": "dim",
+            "text": "The agent should show as HEALTHY under Agents in the Nimblis.ai console within ~30 seconds."
           }
         ]
       },
@@ -754,33 +897,66 @@
         "heading": "What changes",
         "items": [
           {
-            "before": "Monitoring asks for inbound access and broad credentials.",
-            "after": "An outbound-only, read-only agent, with secrets resolved inside your environment."
+            "before": "Monitoring asks for inbound access and a copy of your credentials.",
+            "after": "One agent that dials out, holds no secrets and cannot be driven to run commands."
           },
           {
             "before": "A streaming incident is noticed by whoever happens to look.",
-            "after": "It is delivered to the channels your teams use, retried, and recorded."
+            "after": "It is delivered to the channel your team uses, with a runbook."
           },
           {
             "before": "Nobody can say who changed a setting, or when.",
-            "after": "Every change is in an audit log the database keeps append-only."
+            "after": "Every change is in a log the database keeps append-only."
           }
         ]
       },
-      "audiences": [
+      "roles": [
         {
-          "role": "Streaming platform teams",
-          "body": "Reliability for Kafka, Flink and Spark without building the tooling yourselves."
+          "role": "Platform engineers",
+          "body": "Stand it up from the console in minutes, with the install method you already use."
+        },
+        {
+          "role": "Operators and data engineers",
+          "body": "Incidents that arrive with lineage and a runbook, so on-call time goes on the fix."
         },
         {
           "role": "Security teams",
-          "body": "No inbound ports, no stored secrets, and a complete audit trail."
+          "body": "No inbound ports, no command channel, and credentials that never leave your environment."
         },
         {
           "role": "Managed service providers",
-          "body": "Separate workspaces per client, with one place to switch between them."
+          "body": "Each customer grants your access to its own workspace, and can limit how long it lasts."
         }
-      ]
+      ],
+      "trust": {
+        "heading": "Built for the security review",
+        "items": [
+          {
+            "label": "Network",
+            "body": "Outbound HTTPS only. The agent has no ingress."
+          },
+          {
+            "label": "Agent",
+            "body": "Runs as a non-root user on a read-only filesystem, with no way to start a process."
+          },
+          {
+            "label": "Actions",
+            "body": "Read-only by default. Any action must be enabled on your host, is limited to a typed list and waits for approval."
+          },
+          {
+            "label": "Requests",
+            "body": "HMAC-signed, with optional mutual TLS."
+          },
+          {
+            "label": "Identity",
+            "body": "Single sign-on with OIDC or SAML, multi-factor authentication and SCIM."
+          },
+          {
+            "label": "Deployment",
+            "body": "A hosted control plane with the agent in your environment. Self-hosting is supported."
+          }
+        ]
+      }
     }
   },
   {
@@ -792,8 +968,8 @@
     "description": "The operational parameters say five planned visits but the schedule of activities defines four. Arm enrolment targets sum to 600 while the total says 620. A randomisation factor is used but no arm declares it. These contradictions survive manual review. Caro finds them with deterministic rules, shows the exact lines each finding came from, and leaves every decision to a named person.",
     "capabilities": [
       {
-        "title": "Plan-versus-plan checks",
-        "body": "Deterministic rules compare the protocol against itself: visit counts, arm totals, endpoints, strata, eligibility measures and data collection."
+        "title": "Ten deterministic checks",
+        "body": "Arm totals, sample size, primary endpoint, objectives against endpoints, stratification, visit sequence, schedule completeness and more."
       },
       {
         "title": "Every finding is grounded",
@@ -838,35 +1014,81 @@
       }
     ],
     "story": {
-      "problem": {
-        "heading": "A protocol can contradict itself and still pass review.",
+      "stakes": {
+        "heading": "The most expensive errors in a trial are written before it starts.",
         "body": [
-          "The operational parameters say five planned visits; the schedule of activities defines four. Arm enrolment targets sum to 600 while the total says 620. A randomisation factor is used that no arm declares.",
-          "Contradictions like these survive manual review of a long document. They surface after the study starts, as amendments, query storms and enrolment delays."
-        ]
+          "A protocol runs to hundreds of pages, written and revised by many hands. It can plan five visits in one section and schedule four in another, or set arm targets that do not add up to the stated sample size.",
+          "These contradictions survive manual review. They surface after sites are open, as protocol amendments, query storms and enrolment delays, when each one is slow and costly to put right."
+        ],
+        "whyNow": "ICH M11 turns the protocol into machine-readable structured data. EMA adopted it in December 2025 and FDA in May 2026. Once a protocol is data, a person no longer has to be the only check on whether it agrees with itself."
+      },
+      "scenario": {
+        "label": "A worked example",
+        "heading": "Two arms, one hundred participants, and a total that says 120",
+        "moments": [
+          {
+            "when": "In the protocol",
+            "what": "Arm A plans to enrol 60 participants and Arm B 40. Elsewhere, the planned sample size is given as 120."
+          },
+          {
+            "when": "Caro reads it",
+            "what": "It extracts each of those statements, tied to the passage it came from, and runs its consistency checks."
+          },
+          {
+            "when": "The finding",
+            "what": "“Arm enrolment sums to 100, protocol declares 120.” It opens with links to both passages."
+          },
+          {
+            "when": "The decision",
+            "what": "A named reviewer decides: acted on, accepted as a risk, a false positive, or deferred. They give a reason and re-enter their password to sign."
+          }
+        ],
+        "close": "Caro changes nothing in the protocol. The record shows who decided what, and why."
       },
       "idea": {
         "heading": "Check the plan against itself.",
-        "body": "Caro reads the protocol as structured data and compares it with itself using deterministic rules. Every finding points to the exact lines it came from, and every decision is left to a named person."
+        "body": "Caro reads the protocol as structured data and compares it with itself using deterministic rules. Every finding points to the passages it came from, and every decision is left to a named person."
       },
       "steps": {
         "heading": "From protocol to signed findings",
         "items": [
           {
-            "title": "Load the protocol",
-            "body": "Caro reads the document and builds a grounded study design from it."
+            "title": "Upload",
+            "body": "A protocol in PDF or Word. Caro takes the title, sponsor and protocol number from the title page."
           },
           {
-            "title": "Run the rules",
-            "body": "Plan-versus-plan checks compare visit counts, arm totals, endpoints, strata and data collection."
+            "title": "Extract",
+            "body": "It detects the sections and extracts the design elements, each tied to its source passage."
           },
           {
-            "title": "Review and sign",
-            "body": "Each finding links to its source lines and stays open until a named signatory records a decision and a rationale."
+            "title": "Review",
+            "body": "Ten deterministic checks run. Findings start open; where Caro cannot tell, it stays silent."
           },
           {
-            "title": "Build the design",
-            "body": "Export the study design in CDISC USDM 4.0, SDTM trial design datasets and EDC build files."
+            "title": "Sign",
+            "body": "A named reviewer records each decision with a written rationale."
+          },
+          {
+            "title": "Build",
+            "body": "The study design is exported in CDISC USDM 4.0, with SDTM trial design datasets and EDC build files."
+          }
+        ]
+      },
+      "specimen": {
+        "title": "A finding",
+        "caption": "The wording of a Caro finding for arms of 60 and 40 against a stated total of 120.",
+        "lines": [
+          {
+            "t": "out",
+            "text": "Arm enrolment sums to 100, protocol declares 120"
+          },
+          {
+            "t": "dim",
+            "text": "Status: open"
+          },
+          {
+            "t": "dim",
+            "text": "Decision: acted · accepted risk · false positive · deferred"
           }
         ]
       },
@@ -879,7 +1101,7 @@
           },
           {
             "before": "A reviewer has to take a tool's finding on trust.",
-            "after": "Every finding cites the lines of the protocol it came from."
+            "after": "Every finding cites the passages of the protocol it came from."
           },
           {
             "before": "The schedule is re-keyed into each EDC system by hand.",
@@ -887,20 +1109,49 @@
           }
         ]
       },
-      "audiences": [
+      "roles": [
         {
-          "role": "Clinical operations",
-          "body": "Fewer avoidable amendments and the delays that follow them."
+          "role": "Clinical operations leaders",
+          "body": "Fewer avoidable amendments, and fewer of the delays that follow them."
         },
         {
-          "role": "Protocol authors",
-          "body": "A second reader that never tires and always shows its reasoning."
+          "role": "Clinical data management",
+          "body": "A study design and an EDC build that start from the same source as the protocol."
         },
         {
-          "role": "Data management",
-          "body": "A study design and EDC build that start from the same source as the protocol."
+          "role": "Medical writing",
+          "body": "A second reader that does not tire and always shows its reasoning."
+        },
+        {
+          "role": "Quality and compliance",
+          "body": "A hash-chained record in which every decision carries a name and a rationale."
         }
-      ]
+      ],
+      "trust": {
+        "heading": "Standards and controls",
+        "items": [
+          {
+            "label": "Study design",
+            "body": "CDISC USDM 4.0, imported and exported."
+          },
+          {
+            "label": "Datasets",
+            "body": "SDTM trial design: TA, TE, TV, TI and TS."
+          },
+          {
+            "label": "EDC",
+            "body": "Import files for Medidata Rave and ClinCapture; build specifications for Oracle Clinical One, Veeva Vault EDC and Medrio; CDISC ODM 1.3.2."
+          },
+          {
+            "label": "Signing",
+            "body": "The password is re-entered for every decision, with lockout after five failed attempts."
+          },
+          {
+            "label": "Audit",
+            "body": "A hash-chained log whose entries cannot be edited or deleted."
+          }
+        ]
+      }
     }
   }
 ]

@@ -117,60 +117,29 @@ export const NAV: NavItem[] = [
 export type Cta = { label: string; href: string };
 
 /**
- * Rich, bespoke product page. When a product carries a `page`, the product
- * detail route renders these sections instead of the generic template.
+ * A product's business story, told in order on its page: what the problem
+ * costs, a worked scenario, the idea, how it works, a sample of what the
+ * product shows, what changes, who it is for, and how it is bought and run.
  */
-export type ProductPage = {
-  hero: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    primaryCta: Cta;
-    secondaryCta: Cta;
-    microcopy: string;
-  };
-  problem: { heading: string; body: string[] };
-  how: {
-    heading: string;
-    intro: string;
-    steps: { step: string; title: string; body: string }[];
-    closing: string;
-  };
-  capabilities: { heading: string };
-  differentiators: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    callout?: string;
-  }[];
-  integrations: {
-    heading: string;
-    intro: string;
-    groups: { label: string; items: string }[];
-    footnote: string;
-  };
-  security: {
-    heading: string;
-    intro: string;
-    items: { label: string; body: string }[];
-    closing: string;
-  };
-  audiences: { heading: string; items: { role: string; body: string }[] };
-  pilot: { heading: string; body: string; primaryCta: Cta; secondaryCta: Cta };
-  finalCta: {
-    heading: string;
-    subhead: string;
-    primaryCta: Cta;
-    secondaryCta: Cta;
-  };
-};
-
 export type ProductStory = {
-  problem: { heading: string; body: string[] };
+  stakes: { heading: string; body: string[]; whyNow?: string };
+  scenario: {
+    label: string;
+    heading: string;
+    moments: { when: string; what: string }[];
+    close?: string;
+  };
   idea: { heading: string; body: string };
-  steps: { heading: string; items: { title: string; body: string }[] };
+  steps?: { heading: string; items: { title: string; body: string }[] };
+  /** Real wording from the product. `cmd` is typed, `out` is shown, `dim` is supporting text. */
+  specimen?: {
+    title: string;
+    caption: string;
+    lines: { t: "cmd" | "out" | "dim"; text: string }[];
+  };
   changes: { heading: string; items: { before: string; after: string }[] };
-  audiences: { role: string; body: string }[];
+  roles: { role: string; body: string }[];
+  trust?: { heading: string; items: { label: string; body: string }[] };
 };
 
 export type Product = {
@@ -187,7 +156,6 @@ export type Product = {
   faqs: { q: string; a: string }[];
   /** The product's argument, told in order: problem, idea, steps, what changes, who it is for. */
   story?: ProductStory;
-  page?: ProductPage;
 };
 
 export const PRODUCTS: Product[] = productsSeed as Product[];
