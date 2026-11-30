@@ -165,6 +165,14 @@ export type ProductPage = {
   };
 };
 
+export type ProductStory = {
+  problem: { heading: string; body: string[] };
+  idea: { heading: string; body: string };
+  steps: { heading: string; items: { title: string; body: string }[] };
+  changes: { heading: string; items: { before: string; after: string }[] };
+  audiences: { role: string; body: string }[];
+};
+
 export type Product = {
   slug: string;
   name: string;
@@ -177,6 +185,8 @@ export type Product = {
   /** Plain statements of what the product is and is not, shown as-is. */
   scope?: string[];
   faqs: { q: string; a: string }[];
+  /** The product's argument, told in order: problem, idea, steps, what changes, who it is for. */
+  story?: ProductStory;
   page?: ProductPage;
 };
 

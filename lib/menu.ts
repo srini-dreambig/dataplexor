@@ -20,6 +20,8 @@ export type MenuFocus = {
   plate: { big: string; small?: string };
   /** Product slug, to show its mark on the plate. */
   mark?: string;
+  /** Abstract render shown behind the plate. */
+  image?: string;
 };
 
 export type Menu = {
@@ -83,6 +85,15 @@ const CONNECT: Record<string, Menu["connect"]> = {
   },
 };
 
+/** One abstract render per menu, behind its "In focus" plate. */
+const PLATE_IMAGE: Record<string, string> = {
+  Solutions: "/photos/render-navy-fan.jpg",
+  Industries: "/photos/render-black-ribs.jpg",
+  Products: "/photos/render-blue-spheres.jpg",
+  Services: "/photos/render-green-disc.jpg",
+  Company: "/photos/render-orange-form.jpg",
+};
+
 const MATCH: Record<string, string[]> = {
   Solutions: ["/solutions"],
   Industries: ["/industries"],
@@ -125,10 +136,11 @@ export function buildMenus(products: Product[], posts: Post[]): Menu[] {
   return sections.map((menu) => {
     const next: Menu = { ...menu, match: MATCH[menu.label], connect: CONNECT[menu.label] };
     if (!menu.items) return next;
-    next.focus =
+    const focus =
       menu.label === "Products"
         ? productFocus(products[0])
         : postFocus(posts[postIndex++ % Math.max(posts.length, 1)]);
+    next.focus = focus ? { ...focus, image: PLATE_IMAGE[menu.label] } : undefined;
     return next;
   });
 }

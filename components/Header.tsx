@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -30,22 +31,31 @@ function CalendarIcon() {
   );
 }
 
-/** Typographic plate that stands in for a picture in the "In focus" column. */
+/** The "In focus" plate: an abstract render with the item's name set over it. */
 function FocusPlate({ focus }: { focus: MenuFocus }) {
   return (
-    <div className="ruled relative flex aspect-[16/9] flex-col justify-between overflow-hidden bg-tint">
+    <div className="relative isolate flex aspect-[16/9] flex-col justify-between overflow-hidden bg-ink text-white">
+      {focus.image ? (
+        <>
+          <Image src={focus.image} alt="" fill sizes="420px" className="-z-20 object-cover" />
+          <div
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(12,14,20,0.55)_0%,rgba(12,14,20,0.2)_55%,rgba(12,14,20,0.75)_100%)]"
+            aria-hidden
+          />
+        </>
+      ) : null}
       <div className="px-5 pt-4">
         {focus.plate.small ? (
-          <p className="text-[12px] uppercase tracking-[0.09em] text-ink-soft">
+          <p className="text-[12px] uppercase tracking-[0.09em] text-white/75">
             {focus.plate.small}
           </p>
         ) : null}
         <div className="mt-3 flex items-center gap-4">
           {focus.mark ? (
-            <ProductMark slug={focus.mark} name={focus.plate.big} size="md" />
+            <ProductMark slug={focus.mark} name={focus.plate.big} size="md" dark />
           ) : null}
           <p
-            className={`display figures leading-none text-ink ${
+            className={`display figures leading-none ${
               focus.mark
                 ? "text-[clamp(1.75rem,2.6vw,2.5rem)]"
                 : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
@@ -55,9 +65,7 @@ function FocusPlate({ focus }: { focus: MenuFocus }) {
           </p>
         </div>
       </div>
-      <div className="bg-ink px-5 py-2.5 text-[14px] font-medium text-white">
-        {focus.kicker}
-      </div>
+      <p className="px-5 pb-4 text-[14px] font-medium">{focus.kicker}</p>
     </div>
   );
 }
