@@ -45,6 +45,7 @@ export const STORY_STEPS: {
       { label: "Artificial Intelligence", href: "/solutions/ai" },
       { label: "PlexusCore", href: "/products/plexuscore" },
       { label: "PlexusIQ", href: "/products/plexusiq" },
+      { label: "Semora", href: "/products/semora" },
     ],
   },
   {

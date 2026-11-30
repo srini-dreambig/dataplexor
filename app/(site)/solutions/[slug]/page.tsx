@@ -9,7 +9,6 @@ import {
   EngageOptions,
   FaqSection,
   PageHero,
-  StatusTag,
   TechList,
 } from "@/components/sections";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
@@ -128,7 +127,6 @@ export default async function SolutionPage({
                 <h2>
                   <ProductLockup slug={product.slug} name={product.name} size="lg" />
                 </h2>
-                {product.status ? <StatusTag>{product.status}</StatusTag> : null}
               </div>
               <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-soft">
                 {product.summary}

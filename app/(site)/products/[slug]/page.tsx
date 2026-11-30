@@ -2,19 +2,25 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProducts, getProduct } from "@/lib/sitecontent";
-import { Button, Label, Section } from "@/components/ui";
+import { Button, Label, Section, SectionHead } from "@/components/ui";
 import {
   CellGrid,
   CheckList,
   CtaBanner,
   FaqSection,
   PageHero,
-  StatusTag,
 } from "@/components/sections";
 import { ProductRichPage } from "@/components/ProductRichPage";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
-import { OtherProducts, ProductFacts } from "@/components/product";
+import {
+  OtherProducts,
+  ProductAudiences,
+  ProductChanges,
+  ProductFacts,
+  ProductProblemAndIdea,
+  ProductSteps,
+} from "@/components/product";
 import { ProductLockup } from "@/components/ProductLogo";
 import { StoryNext } from "@/components/story";
 
@@ -77,7 +83,7 @@ export default async function ProductPage({
           <PageHero
             path={`/products/${product.slug}`}
             crumbs={crumbs}
-            label={<ProductLockup slug={product.slug} name={product.name} size="md" />}
+            label={<ProductLockup slug={product.slug} name={product.name} size="md" dark />}
             title={product.headline}
             lead={product.summary}
             actions={
@@ -91,32 +97,34 @@ export default async function ProductPage({
             aside={<ProductFacts product={product} />}
           />
 
-          <Section>
-            <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <Label rule={false}>Overview</Label>
-                {product.status ? (
-                  <p className="mt-6">
-                    <StatusTag>{product.status}</StatusTag>
-                  </p>
-                ) : null}
+          {product.story ? (
+            <ProductProblemAndIdea product={product} />
+          ) : (
+            <Section>
+              <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+                <div className="lg:col-span-4">
+                  <Label rule={false}>Overview</Label>
+                </div>
+                <p className="display display-3 lg:col-span-8">{product.description}</p>
               </div>
-              <p className="display display-3 lg:col-span-8">{product.description}</p>
-            </div>
-          </Section>
+            </Section>
+          )}
+
+          <ProductSteps product={product} />
 
           {product.capabilities.length ? (
             <Section tone="white">
-              <Label>What it does</Label>
-              <div className="mt-10">
+              <SectionHead label="Capabilities" title={`What ${product.name} does`} />
+              <div className="mt-14">
                 <CellGrid
                   items={product.capabilities}
                   columns={product.capabilities.length % 3 === 0 ? 3 : 4}
-                  numbered
                 />
               </div>
             </Section>
           ) : null}
+
+          <ProductChanges product={product} />
 
           {product.stats?.length ? (
             <Section tone="ink">
@@ -152,6 +160,8 @@ export default async function ProductPage({
               </div>
             </Section>
           ) : null}
+
+          <ProductAudiences product={product} />
 
           <FaqSection faqs={product.faqs} title={`Questions about ${product.name}`} tone="white" />
 

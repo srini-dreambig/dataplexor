@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getProducts } from "@/lib/sitecontent";
 import { Button, Label, Section, SectionHead } from "@/components/ui";
-import { CellGrid, CtaBanner, PageHero, ProductGrid, StatusTag } from "@/components/sections";
+import { CellGrid, CtaBanner, PageHero, ProductGrid } from "@/components/sections";
 import Link from "next/link";
 import { ProductMark } from "@/components/ProductLogo";
 import { StoryNext } from "@/components/story";
@@ -71,8 +71,7 @@ export default async function ProductsPage() {
               <tr className="border-b border-rule text-[13px] uppercase tracking-[0.09em] text-muted">
                 <th scope="col" className="w-[22%] py-4 pr-6 font-medium">Product</th>
                 <th scope="col" className="w-[24%] py-4 pr-6 font-medium">Area</th>
-                <th scope="col" className="py-4 pr-6 font-medium">What it does</th>
-                <th scope="col" className="w-[14%] py-4 font-medium">Stage</th>
+                <th scope="col" className="py-4 font-medium">What it does</th>
               </tr>
             </thead>
             <tbody>
@@ -90,9 +89,6 @@ export default async function ProductsPage() {
                   <td className="py-5 pr-6 text-[16px] text-ink">{p.tag}</td>
                   <td className="py-5 pr-6 text-[16px] leading-relaxed text-ink-soft">
                     {p.headline}
-                  </td>
-                  <td className="py-5">
-                    {p.status ? <StatusTag>{p.status}</StatusTag> : <span className="text-muted">—</span>}
                   </td>
                 </tr>
               ))}
