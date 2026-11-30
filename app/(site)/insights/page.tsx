@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getPosts } from "@/lib/content";
 import { Arrow, Section } from "@/components/ui";
 import { CtaBanner, InsightCard, PageHero, PostMeta } from "@/components/sections";
-import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -62,11 +61,9 @@ export default async function InsightsPage() {
         </Section>
       ) : null}
 
-      <StoryNext path={"/insights"} />
-
       <CtaBanner
         title="Want to talk through any of this?"
-        body="We are glad to walk through the research and what it means for your organisation."
+        body="We are glad to walk through the research and what it means for your organization."
       />
     </>
   );

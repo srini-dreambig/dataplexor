@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getIndustries, getIndustry, getSolutions } from "@/lib/sitecontent";
-import { CellGrid, CtaBanner, FaqSection, PageHero } from "@/components/sections";
+import { CtaBanner, FaqSection, PageHero } from "@/components/sections";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
-import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
-import { StoryNext } from "@/components/story";
+import { ArrowBox, Button, Section, TextLink } from "@/components/ui";
 
 type Params = { slug: string };
 
@@ -62,7 +61,7 @@ export default async function IndustryPage({
         lead={industry.intro}
         actions={
           <>
-            <Button href="/company/contact">Talk to our team</Button>
+            <Button href="/company/contact">Contact us</Button>
             <Button href="#use-cases" variant="secondary">
               See use cases
             </Button>
@@ -70,48 +69,26 @@ export default async function IndustryPage({
         }
       />
 
-      {/* Point of view + focus areas */}
-      <Section>
-        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 className="display display-2">{industry.statement}</h2>
-          </div>
-          <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
+      {/* Use cases: the one list of what we do in this sector */}
+      <Section id="use-cases">
+        <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12">
+          <h2 className="display display-2 lg:col-span-6">{industry.statement}</h2>
+          <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8">
             {industry.heroTagline}
           </p>
         </div>
-        <div className="mt-12">
-          <CellGrid
-            items={industry.challenges}
-            columns={industry.challenges.length % 3 === 0 ? 3 : 4}
-            numbered
-          />
-        </div>
-      </Section>
-
-      {/* Use cases */}
-      <Section tone="white" id="use-cases">
-        <SectionHead
-          title="Where we are asked to help"
-          lead="The work clients in this sector bring to us most often, and why it has become pressing."
-        />
         <div className="mt-12 border-t border-ink">
-          {industry.useCases.map((uc, i) => (
+          {industry.useCases.map((uc) => (
             <article
               key={uc.title}
-              className="grid gap-x-12 gap-y-4 border-b border-rule py-9 lg:grid-cols-12"
+              className="grid gap-x-12 gap-y-3 border-b border-rule py-8 lg:grid-cols-12"
             >
-              <p className="figures text-[14px] text-muted lg:col-span-1 lg:pt-2">
-                {String(i + 1).padStart(2, "0")}
-              </p>
               <h3 className="display display-3 lg:col-span-4">{uc.title}</h3>
-              <div className="lg:col-span-7">
-                <p className="text-[17px] leading-relaxed text-ink">{uc.body}</p>
+              <div className="lg:col-span-8">
+                <p className="text-[18px] leading-relaxed text-ink">{uc.body}</p>
                 {uc.whyNow ? (
-                  <p className="mt-5 text-[15.5px] leading-relaxed text-ink-soft">
-                    <span className="mr-3 text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
-                      Why now
-                    </span>
+                  <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
+                    <span className="font-medium text-ink">Why now: </span>
                     {uc.whyNow}
                   </p>
                 ) : null}
@@ -123,16 +100,21 @@ export default async function IndustryPage({
 
       {/* Related solutions */}
       {related.length ? (
-        <Section tone="sand">
-          <h2 className="display display-3 border-b border-rule pb-5">Solutions we bring to {industry.name}</h2>
+        <Section tone="white">
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-5">
+            <h2 className="display display-3">The practices behind this work</h2>
+            <TextLink href="/services#engage">Three fixed-scope ways to begin</TextLink>
+          </div>
           <ul className="grid lg:grid-cols-3 lg:gap-x-12">
             {related.map((s) => (
               <li key={s.slug} className="border-b border-rule">
-                <Link href={`/solutions/${s.slug}`} className="group flex h-full items-start justify-between gap-5 py-7">
+                <Link href={`/solutions/${s.slug}`} className="group flex h-full items-start justify-between gap-5 py-6">
                   <span>
-                    <span className="display display-3 block group-hover:text-brand">{s.name}</span>
-                    <span className="mt-3 block text-[15.5px] leading-relaxed text-ink-soft">
-                      {s.statement}
+                    <span className="block text-[19px] tracking-[-0.012em] text-ink group-hover:text-brand">
+                      {s.name}
+                    </span>
+                    <span className="mt-1.5 block text-[15.5px] leading-relaxed text-ink-soft">
+                      {s.intro}
                     </span>
                   </span>
                   <ArrowBox size="sm" />
@@ -143,31 +125,26 @@ export default async function IndustryPage({
         </Section>
       ) : null}
 
-      <FaqSection faqs={industry.faqs} title={`Questions from ${industry.name}`} />
+      <FaqSection faqs={industry.faqs} />
 
       {/* Other industries */}
-      <Section tone="sand">
+      <Section>
         <h2 className="display display-3 border-b border-rule pb-5">Other industries</h2>
-        <ul className="grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
+        <ul className="grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-5 lg:gap-x-8">
           {others.map((i) => (
             <li key={i.slug} className="border-b border-rule">
-              <Link href={`/industries/${i.slug}`} className="group flex items-center justify-between gap-5 py-5">
-                <span className="text-[19px] tracking-[-0.012em] text-ink group-hover:text-brand">
-                  {i.name}
-                </span>
-                <ArrowBox size="sm" />
+              <Link
+                href={`/industries/${i.slug}`}
+                className="group flex h-full items-center justify-between gap-4 py-5 text-[17px] tracking-[-0.012em] text-ink hover:text-brand"
+              >
+                {i.name}
               </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      <StoryNext path={`/industries/${industry.slug}`} />
-
-      <CtaBanner
-        title={`Talk to us about ${industry.name}`}
-        body="You will hear from someone who has worked in the sector, not a sales queue."
-      />
+      <CtaBanner title={`Talk to us about ${industry.name.replace(/ & /g, " & ")}`} />
     </>
   );
 }

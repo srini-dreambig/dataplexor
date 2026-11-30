@@ -2,19 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSolutions, getSolution, getProduct } from "@/lib/sitecontent";
-import {
-  CellGrid,
-  CtaBanner,
-  DeliveryTimeline,
-  EngageOptions,
-  FaqSection,
-  PageHero,
-  TechList,
-} from "@/components/sections";
+import { CellGrid, CtaBanner, FaqSection, PageHero, TechList } from "@/components/sections";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
-import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
-import { StoryNext } from "@/components/story";
+import { ArrowBox, Button, Section, SectionHead, TextLink } from "@/components/ui";
 import { ProductLockup } from "@/components/ProductLogo";
 
 type Params = { slug: string };
@@ -66,35 +57,32 @@ export default async function SolutionPage({
         lead={solution.intro}
         actions={
           <>
-            <Button href="/company/contact">Talk to our team</Button>
-            <Button href="#capabilities" variant="secondary">
+            <Button href="/company/contact">Contact us</Button>
+            <Button href="#deliver" variant="secondary">
               What we deliver
             </Button>
           </>
         }
       />
 
-      {/* Point of view */}
+      {/* The problem, and the three things we hold to */}
       <Section>
-        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 className="display display-2">{solution.statement}</h2>
-          </div>
-          <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
-            {solution.heroTagline}
-          </p>
-        </div>
-        <div className="mt-12">
-          <CellGrid items={solution.pillars} columns={3} numbered />
+        <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+          <h2 className="display display-2 lg:col-span-5">{solution.statement}</h2>
+          <dl className="border-t border-ink lg:col-span-6 lg:col-start-7">
+            {solution.pillars.map((pillar) => (
+              <div key={pillar.title} className="border-b border-rule py-6">
+                <dt className="text-[19px] font-medium tracking-[-0.012em]">{pillar.title}</dt>
+                <dd className="mt-2 text-[16px] leading-relaxed text-ink-soft">{pillar.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Section>
 
-      {/* Capabilities */}
-      <Section tone="white" id="capabilities">
-        <SectionHead
-          title={solution.capabilitiesTitle}
-          lead={solution.capabilitiesIntro}
-        />
+      {/* What we deliver */}
+      <Section tone="white" id="deliver">
+        <SectionHead title={solution.capabilitiesTitle} lead={solution.capabilitiesIntro} />
         <div className="mt-10">
           <CellGrid
             items={solution.capabilities}
@@ -102,53 +90,63 @@ export default async function SolutionPage({
           />
         </div>
         {solution.technologies?.length ? (
-          <div className="mt-10 grid gap-x-12 gap-y-5 lg:grid-cols-12">
-            <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-muted lg:col-span-3 lg:pt-2.5">
-              Technologies we work with
-            </p>
-            <div className="lg:col-span-9">
-              <TechList technologies={solution.technologies} />
-            </div>
+          <div className="mt-8 max-w-4xl">
+            <TechList technologies={solution.technologies} />
           </div>
         ) : null}
       </Section>
 
-      <DeliveryTimeline title={`${solution.name}: how an engagement runs`} />
-
-      {/* Related product */}
+      {/* A product we use in this work */}
       {product ? (
-        <Section tone="sand">
-          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <h2>
-                  <ProductLockup slug={product.slug} name={product.name} size="lg" />
-                </h2>
-              </div>
+        <Section>
+          <div className="grid items-end gap-x-12 gap-y-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <p className="text-[15px] text-muted">A product we use in this work</p>
+              <h2 className="mt-4">
+                <ProductLockup slug={product.slug} name={product.name} size="lg" />
+              </h2>
               <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-soft">
                 {product.summary}
               </p>
             </div>
-            <div className="lg:col-span-4 lg:col-start-9 lg:pt-12">
+            <div className="lg:col-span-4 lg:text-right">
               <Button href={`/products/${product.slug}`}>Explore {product.name}</Button>
             </div>
           </div>
         </Section>
       ) : null}
 
-      <EngageOptions tone="paper" />
+      {/* How to start */}
+      <Section>
+        <div className="grid items-end gap-x-12 gap-y-6 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <h2 className="display display-2">How an engagement runs</h2>
+            <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-soft">
+              Most work with us begins with a short, fixed-fee piece of work, and moves to a
+              first production release with your engineers alongside ours. The Services page sets
+              out the timeline and the three ways to begin.
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <TextLink href="/services#engage">See how we work and the ways to start</TextLink>
+          </div>
+        </div>
+      </Section>
 
-      <FaqSection faqs={solution.faqs} title={`Questions about ${solution.name}`} tone="white" />
+      <FaqSection faqs={solution.faqs} tone="white" />
 
       {/* Other solutions */}
-      <Section tone="sand">
+      <Section>
         <h2 className="display display-3 border-b border-rule pb-5">Other solutions</h2>
         <ul className="grid sm:grid-cols-2 sm:gap-x-12">
           {others.map((s) => (
             <li key={s.slug} className="border-b border-rule">
               <Link href={`/solutions/${s.slug}`} className="group flex items-center justify-between gap-5 py-5">
-                <span className="text-[19px] tracking-[-0.012em] text-ink group-hover:text-brand">
-                  {s.name}
+                <span>
+                  <span className="block text-[19px] tracking-[-0.012em] text-ink group-hover:text-brand">
+                    {s.name}
+                  </span>
+                  <span className="mt-1 block text-[15px] text-muted">{s.statement}</span>
                 </span>
                 <ArrowBox size="sm" />
               </Link>
@@ -157,12 +155,7 @@ export default async function SolutionPage({
         </ul>
       </Section>
 
-      <StoryNext path={`/solutions/${solution.slug}`} />
-
-      <CtaBanner
-        title={`Talk to us about ${solution.name}`}
-        body="Tell us where you are today and where you need to be. You will hear from someone who does this work."
-      />
+      <CtaBanner title={`Talk to us about ${solution.name.replace(" & ", " & ")}`} />
     </>
   );
 }

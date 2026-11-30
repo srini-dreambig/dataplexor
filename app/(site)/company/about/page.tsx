@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { CellGrid, CheckList, CtaBanner, PageHero } from "@/components/sections";
 import { Button, Section, SectionHead } from "@/components/ui";
 import { getAbout } from "@/lib/sitecontent";
-import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -34,7 +33,8 @@ export default async function AboutPage() {
       <Section>
         <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="display display-2">{about.mission}</p>
+            <h2 className="display display-2">Why we started Dataplexor</h2>
+            <p className="mt-6 text-[19px] leading-relaxed text-ink">{about.mission}</p>
           </div>
           <div className="space-y-5 text-[17px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
             {about.story.paragraphs.map((p) => (
@@ -63,7 +63,7 @@ export default async function AboutPage() {
       <Section tone="ink">
         <SectionHead dark title="What we hold ourselves to" />
         <div className="mt-10">
-          <CellGrid items={about.values} columns={4} dark numbered />
+          <CellGrid items={about.values} columns={4} dark />
         </div>
       </Section>
 
@@ -116,8 +116,6 @@ export default async function AboutPage() {
           </ul>
         </Section>
       ) : null}
-
-      <StoryNext path={"/company/about"} />
 
       <CtaBanner secondary={{ label: "Open roles", href: "/company/careers" }} />
     </>

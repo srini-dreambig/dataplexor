@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="July 1, 2026">
+    <LegalPage title="Terms of Service" updated="1 July 2026">
       <p>
         These Terms of Service (&quot;Terms&quot;) govern your use of the
         website operated by Dataplexor, Inc. at www.dataplexor.com. By accessing

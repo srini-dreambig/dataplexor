@@ -11,7 +11,6 @@ import {
   SectionHead,
   TextLink,
 } from "@/components/ui";
-import { StoryNext } from "@/components/story";
 import { Motif, MOTIF_ORDER } from "@/components/Motif";
 import { photoFor } from "@/lib/photos";
 import { STORY_STEPS } from "@/lib/story";
@@ -41,7 +40,7 @@ export default async function HomePage() {
     { label: "Products", count: products.length, href: "/products" },
     { label: "Industries", count: industries.length, href: "/industries" },
     { label: "Insights", count: allPosts.length, href: "/insights" },
-  ];
+  ].map(({ label, href }) => ({ label, href }));
 
   return (
     <>
@@ -66,7 +65,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* At a glance */}
+      {/* Quick links */}
       <section className="border-b border-rule bg-white">
         <Container>
           <ul className="grid grid-cols-2 lg:grid-cols-4">
@@ -77,15 +76,10 @@ export default async function HomePage() {
               >
                 <Link
                   href={row.href}
-                  className="group flex items-center justify-between gap-4 px-5 py-6 lg:px-8"
+                  className="group flex min-h-[64px] items-center justify-between gap-4 px-5 py-5 lg:px-8"
                 >
-                  <span className="flex items-baseline gap-4">
-                    <span className="display figures text-[40px] leading-none text-brand">
-                      {String(row.count).padStart(2, "0")}
-                    </span>
-                    <span className="text-[18px] tracking-[-0.01em] text-ink group-hover:text-brand">
-                      {row.label}
-                    </span>
+                  <span className="text-[18px] tracking-[-0.01em] text-ink group-hover:text-brand">
+                    {row.label}
                   </span>
                   <Arrow className="h-4 w-4 text-ink transition-transform duration-150 group-hover:translate-x-1" />
                 </Link>
@@ -125,7 +119,7 @@ export default async function HomePage() {
         <ol className="mt-10 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-5">
           {STORY_STEPS.map((step, i) => (
             <li key={step.title} className="flex flex-col border-b border-r border-rule">
-              <Motif name={MOTIF_ORDER[i]} className="aspect-[5/3] w-full sm:aspect-square" />
+              <Motif name={MOTIF_ORDER[i]} className="hidden aspect-square w-full sm:block" />
               <div className="flex flex-1 flex-col p-6">
                 <p className="figures text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
                   Step {String(i + 1).padStart(2, "0")}
@@ -187,7 +181,7 @@ export default async function HomePage() {
           lead={home.advantage.intro}
         />
         <div className="mt-10">
-          <CellGrid items={home.advantage.items} columns={4} dark numbered />
+          <CellGrid items={home.advantage.items} columns={4} dark />
         </div>
         {home.stats.length ? (
           <dl className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -212,7 +206,7 @@ export default async function HomePage() {
       <Section>
         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="display display-2">Sectors we know from the inside</h2>
+            <h2 className="display display-2">Sectors we work in</h2>
             <p className="mt-6 text-[17px] leading-relaxed text-ink-soft">
               The regulators, the data and the constraints differ in each. We work
               where our people have spent their careers.
@@ -253,8 +247,6 @@ export default async function HomePage() {
           </div>
         </Section>
       ) : null}
-
-      <StoryNext path="/" />
 
       <CtaBanner secondary={{ label: "Ways to start", href: "/services#engage" }} />
     </>

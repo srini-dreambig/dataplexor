@@ -5,7 +5,6 @@ import { getProducts, getProduct } from "@/lib/sitecontent";
 import { Button, Section, SectionHead } from "@/components/ui";
 import {
   CellGrid,
-  CheckList,
   CtaBanner,
   FaqSection,
   PageHero,
@@ -14,6 +13,8 @@ import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import {
   OtherProducts,
+  ProductCompare,
+  ProductScope,
   ProductChanges,
   ProductFacts,
   ProductHow,
@@ -24,7 +25,6 @@ import {
   ProductTrust,
 } from "@/components/product";
 import { ProductLockup } from "@/components/ProductLogo";
-import { StoryNext } from "@/components/story";
 
 type Params = { slug: string };
 
@@ -87,8 +87,8 @@ export default async function ProductPage({
         actions={
           <>
             <Button href="/company/contact">Request a demo</Button>
-            <Button href="/products" variant="secondary">
-              All products
+            <Button href="#how" variant="secondary">
+              See how it works
             </Button>
           </>
         }
@@ -100,7 +100,9 @@ export default async function ProductPage({
           <ProductStakes product={product} />
           <ProductScenario product={product} />
           <ProductIdea product={product} />
-          <ProductHow product={product} />
+          <div id="how" className="scroll-mt-24">
+            <ProductHow product={product} />
+          </div>
         </>
       ) : (
         <Section>
@@ -126,49 +128,17 @@ export default async function ProductPage({
 
       <ProductChanges product={product} />
 
-      {product.stats?.length ? (
-        <Section tone="ink">
-          <h2 className="display display-3 border-b border-white/20 pb-5">In figures</h2>
-          <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-3">
-            {product.stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="display figures block text-[60px] leading-none">
-                    {stat.value}
-                  </span>
-                  <span className="mt-4 block max-w-xs text-[16px] leading-relaxed text-white/70">
-                    {stat.label}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-      ) : null}
-
-      {product.scope?.length ? (
-        <Section>
-          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2 className="display display-2">What to expect today</h2>
-            </div>
-            <div className="lg:col-span-7 lg:col-start-6">
-              <CheckList items={product.scope} />
-            </div>
-          </div>
-        </Section>
-      ) : null}
+      <ProductCompare product={product} products={products} />
 
       <ProductRoles product={product} />
 
+      <ProductScope product={product} />
+
       <ProductTrust product={product} />
 
-      <FaqSection faqs={product.faqs} title={`Questions about ${product.name}`} tone="white" />
+      <FaqSection faqs={product.faqs} tone="white" />
 
       <OtherProducts products={products} current={product.slug} />
-
-      <StoryNext path={`/products/${product.slug}`} />
 
       <CtaBanner
         title={`See ${product.name} working`}

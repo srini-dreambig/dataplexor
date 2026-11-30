@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CellGrid, CtaBanner, DeliveryTimeline, EngageOptions, PageHero } from "@/components/sections";
 import { Arrow, Button, Section } from "@/components/ui";
-import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Services & Consulting",
@@ -98,7 +97,7 @@ export default function ServicesPage() {
         path={"/services"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
         title="One team from strategy to run"
-        lead="Most data and AI programmes fail in the handoffs: between the plan and the build, and between the pilot and the system that has to run every night. We advise, build and operate with one senior team that stays accountable throughout."
+        lead="Most data and AI programs fail in the handoffs: between the plan and the build, and between the pilot and the system that has to run every night. We advise, build and operate with one senior team that stays accountable throughout."
         actions={
           <>
             <Button href="/company/contact">Start a conversation</Button>
@@ -150,8 +149,6 @@ export default function ServicesPage() {
       <DeliveryTimeline />
 
       <EngageOptions />
-
-      <StoryNext path={"/services"} />
 
       <CtaBanner />
     </>

@@ -63,7 +63,7 @@ function industryFocus(industry: Industry | undefined): MenuFocus | undefined {
     kicker: "Featured industry",
     title: industry.statement,
     href: `/industries/${industry.slug}`,
-    cta: `Explore ${industry.name}`,
+    cta: `Explore ${industry.name.split(" & ")[0].toLowerCase()}`,
     plate: { big: industry.name, small: "Industry" },
   };
 }
@@ -77,6 +77,16 @@ function offerFocus(offer: SectionsContent["entryOffers"][number] | undefined): 
     href: "/services#engage",
     cta: "See the ways to start",
     plate: { big: length, small: "A way to start" },
+  };
+}
+
+function aboutFocus(): MenuFocus {
+  return {
+    kicker: "About us",
+    title: "A data and AI firm run by the people who do the work.",
+    href: "/company/about",
+    cta: "Read about us",
+    plate: { big: "Dataplexor", small: "Company" },
   };
 }
 
@@ -114,7 +124,7 @@ const CONNECT: Record<string, Menu["connect"]> = {
     cta: { label: "Ways to start", href: "/services#engage" },
   },
   Company: {
-    text: "We hire practitioners who want to stay close to the work. See the roles that are open now.",
+    text: "We hire practitioners who want to stay close to the work.",
     cta: { label: "View open roles", href: "/company/careers" },
   },
 };
@@ -163,7 +173,7 @@ export function buildMenus({ products, solutions, industries, sections, careers 
       {
         label: "All products",
         href: "/products",
-        description: "The full catalogue at a glance",
+        description: "All seven products at a glance",
       },
     ],
   };
@@ -179,7 +189,7 @@ export function buildMenus({ products, solutions, industries, sections, careers 
     Industries: industryFocus(industries.find((i) => i.slug === "banking") ?? industries[0]),
     Products: productFocus(products[0]),
     Services: offerFocus(sections.entryOffers?.[0]),
-    Company: careersFocus(careers),
+    Company: aboutFocus(),
   };
 
   return menus.map((menu) => {

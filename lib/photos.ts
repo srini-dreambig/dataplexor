@@ -23,8 +23,8 @@ export const PHOTOS: Record<string, Photo> = {
     "height": 630
   },
   "solutions-ai": {
-    "src": "/photos/solutions-ai.jpg",
-    "alt": "A person writing equations on a whiteboard",
+    "src": "/photos/solutions-ai-v2.jpg",
+    "alt": "A person with lines of code projected across them",
     "width": 1800,
     "height": 1201
   },
@@ -129,10 +129,10 @@ export const PHOTOS: Record<string, Photo> = {
     "height": 1202
   },
   "products-caro": {
-    "src": "/photos/products-caro.jpg",
-    "alt": "A researcher holding sample vials in a laboratory",
+    "src": "/photos/products-caro-v2.jpg",
+    "alt": "Hands marking up printed charts beside a notebook",
     "width": 1800,
-    "height": 1200
+    "height": 1192
   },
   "services": {
     "src": "/photos/services.jpg",
@@ -153,10 +153,11 @@ export const PHOTOS: Record<string, Photo> = {
     "height": 1200
   },
   "leadership": {
-    "src": "/photos/leadership.jpg",
-    "alt": "A team meeting in a glass-walled conference room",
-    "width": 1800,
-    "height": 1202
+    "src": "/photos/render-green-disc.jpg",
+    "alt": "Abstract render of a finely ribbed disc on dark green",
+    "width": 2200,
+    "height": 1238,
+    "render": true
   },
   "careers": {
     "src": "/photos/careers.jpg",

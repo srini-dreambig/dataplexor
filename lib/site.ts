@@ -140,6 +140,8 @@ export type ProductStory = {
   changes: { heading: string; items: { before: string; after: string }[] };
   roles: { role: string; body: string }[];
   trust?: { heading: string; items: { label: string; body: string }[] };
+  /** A side-by-side with an overlapping product. */
+  compare?: { heading: string; rows: { label: string; a: string; b: string }[] };
 };
 
 export type Product = {
@@ -1148,7 +1150,7 @@ export const FOOTER_LINKS: { heading: string; links: { label: string; href: stri
       { label: "Banking & Financial Services", href: "/industries/banking" },
       { label: "Insurance", href: "/industries/insurance" },
       { label: "Healthcare & Life Sciences", href: "/industries/healthcare" },
-      { label: "Manufacturing", href: "/industries/manufacturing" },
+      { label: "Manufacturing & Supply Chain", href: "/industries/manufacturing" },
       { label: "Telecom & Media", href: "/industries/telecom-media" },
     ],
   },
@@ -1158,7 +1160,6 @@ export const FOOTER_LINKS: { heading: string; links: { label: string; href: stri
       { label: "Consulting & Advisory", href: "/services#consulting" },
       { label: "Product & Platform Engineering", href: "/services#engineering" },
       { label: "Managed Data & AI", href: "/services#managed" },
-      { label: "Insights & Research", href: "/insights" },
     ],
   },
   {

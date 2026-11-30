@@ -1,16 +1,16 @@
 {
   "hero": {
-    "title": "Do the best work of your career on problems that matter",
-    "subtitle": "The most interesting problems in data and AI are not in a lab — they are in production, under real constraints, for people who depend on the answer. Join a team of practitioners with decades in the field, at a moment when everything is still being shaped, and do the best work of your career on problems that actually matter."
+    "title": "Build production data and AI systems with the people who lead the firm",
+    "subtitle": "The most interesting problems in data and AI are in production, under real constraints, for people who depend on the answer. Join a team of practitioners while the firm is still taking shape."
   },
   "benefits": [
     {
-      "title": "Work on the frontier",
-      "body": "Ship production AI and agentic systems most engineers only read about — with the guardrails to do it responsibly."
+      "title": "Work on production AI",
+      "body": "Ship production AI and agentic systems most engineers only read about, with the guardrails to do it responsibly."
     },
     {
       "title": "Practitioners lead",
-      "body": "Your managers still write code, run models and sit with clients. Career paths reward craft, not just headcount."
+      "body": "Your managers still write code, run models and sit with clients. Career paths reward craft, as well as leadership."
     },
     {
       "title": "Flexible by design",
@@ -21,12 +21,12 @@
       "body": "Annual learning budget, conference time, and 10% time for research and open source."
     },
     {
-      "title": "Own the upside",
-      "body": "Founding-stage equity for every early hire — join now and own a real piece of what we build."
+      "title": "Equity for early hires",
+      "body": "Founding-stage equity for every early hire, join now and own a real piece of what we build."
     },
     {
-      "title": "Health, fully covered",
-      "body": "Comprehensive medical, dental and vision for you and your dependents, plus generous parental leave."
+      "title": "Health cover",
+      "body": "Health cover for you and your dependents, according to your country, with generous parental leave."
     }
   ],
   "openings": [
@@ -40,7 +40,7 @@
     {
       "title": "Machine Learning Engineer",
       "team": "AI Practice",
-      "location": "Remote (US/EU)",
+      "location": "Remote (United States or European Union)",
       "type": "Full-time",
       "applyHref": "/company/contact"
     },
@@ -61,7 +61,7 @@
     {
       "title": "Analytics Engineer",
       "team": "PlexusIQ Product",
-      "location": "Remote (US)",
+      "location": "Remote (United States)",
       "type": "Full-time",
       "applyHref": "/company/contact"
     },
@@ -82,7 +82,7 @@
     {
       "step": "02",
       "title": "Craft session",
-      "body": "A working session in your discipline — real problems from our practice, done together, not on a whiteboard from memory."
+      "body": "A working session in your discipline, real problems from our practice, done together, not on a whiteboard from memory."
     },
     {
       "step": "03",
@@ -92,7 +92,7 @@
     {
       "step": "04",
       "title": "Offer & onboarding",
-      "body": "A clear offer with compensation transparency, and a first-quarter plan that puts you on real client work with a dedicated buddy."
+      "body": "A clear offer with compensation transparency, and a first-quarter plan that puts you on real client work with a named mentor."
     }
   ]
 }

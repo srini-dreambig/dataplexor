@@ -47,7 +47,7 @@ export default async function ContactPage() {
           </div>
 
           <aside className="lg:col-span-4 lg:col-start-9">
-            <h2 className="display display-3 border-b border-rule pb-5">Direct</h2>
+            <h2 className="display display-3 border-b border-rule pb-5">Contact details</h2>
             <dl>
               {settings.contact.email ? (
                 <div className="border-b border-rule py-5">

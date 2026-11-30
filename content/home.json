@@ -4,7 +4,7 @@
     "title": "We bring structure to data and intelligence to decisions.",
     "subtitle": "Dataplexor is a data, analytics and AI company. We build the data platforms, AI systems and software products that enterprises run in production, and we advise on how to get there.",
     "primaryCta": {
-      "label": "Talk to our team",
+      "label": "Contact us",
       "href": "/company/contact"
     },
     "secondaryCta": {
@@ -16,43 +16,26 @@
       "href": "/insights"
     }
   },
-  "stats": [
-    {
-      "value": "80+",
-      "label": "Years of combined senior experience on the founding team"
-    },
-    {
-      "value": "120+",
-      "label": "Data platforms and AI systems delivered across our careers"
-    },
-    {
-      "value": "18",
-      "label": "Industries our team has served, from banking to manufacturing"
-    },
-    {
-      "value": "100%",
-      "label": "Senior practitioners on every engagement — no leverage pyramid"
-    }
-  ],
+  "stats": [],
   "advantage": {
     "title": "Senior people, working software, evidence",
-    "intro": "Dataplexor is built by people who have spent their careers designing data platforms, shipping production AI and leading transformations inside global consultancies and technology companies — and we do that work the way we always believed it should be done.",
+    "intro": "Dataplexor is built by people who have designed data platforms and delivered production AI in consultancies and technology companies.",
     "items": [
       {
-        "title": "Decades deep, day one fresh",
-        "body": "Every practice is led by someone with twenty-plus years in the field — and none of it is weighed down by legacy playbooks, old platform loyalties or a bench to keep busy."
+        "title": "Experienced people, a new firm",
+        "body": "Every practice is led by an experienced practitioner who still does the work, without old playbooks or platform loyalties to protect."
       },
       {
         "title": "Founder-led delivery",
-        "body": "The people who scope your engagement are the people who deliver it. No handoff to a junior team after the sale — that is the model we left big consulting to escape."
+        "body": "A founder leads every engagement from scoping to handover. The people you meet are the people who do the work."
       },
       {
-        "title": "AI-native from the start",
-        "body": "We are not retrofitting an AI practice onto a BI-era firm. Our methods, accelerators and evaluation discipline were built for the agentic era from the first commit."
+        "title": "Built for the agentic era",
+        "body": "Our methods, accelerators and evaluation discipline were designed for AI and agents from the start, not added to an older practice."
       },
       {
-        "title": "Evidence over tenure",
-        "body": "We do not ask you to trust a brand. We ask you to judge working software, transparent methods and the track records of the individuals in the room."
+        "title": "Judge the work",
+        "body": "We ask you to judge working software and transparent methods, and the records of the individuals in the room."
       }
     ]
   }

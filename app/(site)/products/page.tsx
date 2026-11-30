@@ -4,13 +4,22 @@ import { Button, Section, SectionHead } from "@/components/ui";
 import { CellGrid, CtaBanner, PageHero, ProductGrid } from "@/components/sections";
 import Link from "next/link";
 import { ProductMark } from "@/components/ProductLogo";
-import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
     "Software from Dataplexor for data quality, data contracts, data engineering, decision intelligence, streaming reliability and clinical protocol consistency.",
   alternates: { canonical: "/products" },
+};
+
+const QUESTION: Record<string, string> = {
+  plexusqual: "Can this table be relied on right now?",
+  plexuspact: "Did the partner send what we agreed?",
+  plexuscore: "Can an agent build this pipeline without risking production?",
+  plexusiq: "Why do two reports give two numbers for the same thing?",
+  semora: "Can our teams ask Databricks a question in plain language?",
+  nimblis: "Is a stream failing without anyone noticing?",
+  caro: "Does this trial protocol contradict itself?",
 };
 
 const PRINCIPLES = [
@@ -26,10 +35,6 @@ const PRINCIPLES = [
     title: "A record you can show",
     body: "Verdicts, findings and changes are logged and signed, so what happened can be shown to an auditor or a regulator later.",
   },
-  {
-    title: "Honest about scope",
-    body: "Each product page says what the product does today and, where it matters, what it does not do.",
-  },
 ];
 
 export default async function ProductsPage() {
@@ -40,54 +45,50 @@ export default async function ProductsPage() {
       <PageHero
         path={"/products"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Products" }]}
-        title="Software we build and stand behind"
+        title="Software we build and support ourselves"
         lead="Each Dataplexor product began as a problem we kept meeting in client work. They are sold on their own, work with the stack you already run, and are supported by the people who built them."
         actions={
           <>
             <Button href="/company/contact">Request a demo</Button>
-            <Button href="#catalogue" variant="secondary">
-              See the catalogue
+            <Button href="#all-products" variant="secondary">
+              See all products
             </Button>
           </>
         }
       />
 
-      <Section id="catalogue">
-        <h2 className="display display-3 border-b border-rule pb-5">Catalogue</h2>
-        <div className="mt-10">
+      <Section id="all-products">
+        <div>
           <ProductGrid products={products} />
         </div>
       </Section>
 
-      {/* Comparison table */}
+      {/* Which product answers which question */}
       <Section tone="white">
-        <SectionHead
-          title="Which product answers which question"
-        />
-        <div className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[720px] border-t border-ink text-left">
+        <SectionHead title="Which product answers which question" />
+        <div className="mt-10 overflow-x-auto">
+          <table className="w-full min-w-[640px] border-t border-ink text-left">
             <thead>
               <tr className="border-b border-rule text-[13px] uppercase tracking-[0.09em] text-muted">
-                <th scope="col" className="w-[22%] py-4 pr-6 font-medium">Product</th>
-                <th scope="col" className="w-[24%] py-4 pr-6 font-medium">Area</th>
-                <th scope="col" className="py-4 font-medium">What it does</th>
+                <th scope="col" className="w-[42%] py-4 pr-6 font-medium">If you are asking</th>
+                <th scope="col" className="py-4 font-medium">Look at</th>
               </tr>
             </thead>
             <tbody>
               {products.map((p) => (
                 <tr key={p.slug} className="border-b border-rule align-top">
-                  <th scope="row" className="py-5 pr-6 font-normal">
+                  <td className="display py-5 pr-6 text-[22px] leading-snug">
+                    {QUESTION[p.slug] ?? p.headline}
+                  </td>
+                  <td className="py-5">
                     <Link
                       href={`/products/${p.slug}`}
-                      className="display inline-flex items-center gap-3.5 text-[24px] leading-tight underline-offset-4 hover:text-brand hover:underline"
+                      className="inline-flex items-center gap-3 text-[18px] font-medium underline-offset-4 hover:text-brand hover:underline"
                     >
                       <ProductMark slug={p.slug} name={p.name} size="sm" />
                       {p.name}
                     </Link>
-                  </th>
-                  <td className="py-5 pr-6 text-[16px] text-ink">{p.tag}</td>
-                  <td className="py-5 pr-6 text-[16px] leading-relaxed text-ink-soft">
-                    {p.headline}
+                    <span className="mt-1.5 block text-[15px] text-ink-soft">{p.tag}</span>
                   </td>
                 </tr>
               ))}
@@ -99,14 +100,12 @@ export default async function ProductsPage() {
       <Section tone="ink">
         <SectionHead
           dark
-          title="Four things every product has in common"
+          title="Three things every product has in common"
         />
         <div className="mt-10">
-          <CellGrid items={PRINCIPLES} columns={4} dark numbered />
+          <CellGrid items={PRINCIPLES} columns={3} dark />
         </div>
       </Section>
-
-      <StoryNext path={"/products"} />
 
       <CtaBanner
         title="See a product on data like yours"

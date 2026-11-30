@@ -1,17 +1,17 @@
 {
   "testimonials": [
     {
-      "quote": "They are the first team whose strategy actually compiled. The roadmap came with running code, and the running code came with our engineers trained to own it.",
+      "quote": "They are the first team whose strategy compiled. The roadmap came with running code, and the running code came with our engineers trained to own it.",
       "author": "Chief Technology Officer",
       "org": "Global 500 retailer"
     },
     {
-      "quote": "Our regulator asked who built the agent audit trail — because it was better evidence than our manual process ever produced. That is a sentence I never expected to say.",
+      "quote": "Our regulator asked who built the agent audit trail, because it was better evidence than our manual process ever produced. That is a sentence I never expected to say.",
       "author": "Chief Operating Officer",
       "org": "European corporate bank"
     },
     {
-      "quote": "Half consultancy, half engineering team, fully accountable. Eighteen months later the platform they built is still getting faster and cheaper — and it is our people running it.",
+      "quote": "Half consultancy, half engineering team, fully accountable. Eighteen months later the platform they built is still getting faster and cheaper, and it is our people running it.",
       "author": "Chief Data Officer",
       "org": "Fortune 100 manufacturer"
     }
@@ -20,9 +20,9 @@
     {
       "name": "Data & AI Readiness Assessment",
       "duration": "2 weeks · fixed fee",
-      "body": "A practitioner team maps your data estate, AI portfolio and operating model against where the value actually is.",
+      "body": "A practitioner team maps your data landscape, AI portfolio and operating model against where the value is.",
       "deliverables": [
-        "Estate and use-case inventory with honest feasibility scoring",
+        "Estate and use-case inventory with feasibility scores",
         "Value-ranked roadmap with costed next quarter",
         "Executive readout your board can act on"
       ],
@@ -31,7 +31,7 @@
     {
       "name": "Proof-to-Production Pilot",
       "duration": "6–10 weeks · milestone priced",
-      "body": "One high-value use case taken all the way to production — with the evaluation harness and runbook to operate it.",
+      "body": "One high-value use case taken all the way to production, with the evaluation harness and runbook to operate it.",
       "deliverables": [
         "Working system in your environment, not a demo",
         "Evaluation baseline and monitoring wired to release gates",
@@ -42,7 +42,7 @@
     {
       "name": "Architecture & AI Review",
       "duration": "3 weeks · fixed fee",
-      "body": "An independent, evidence-based review of your platform or AI portfolio — for leaders who need the unvarnished picture.",
+      "body": "An independent, evidence-based review of your platform or AI portfolio, for leaders who need a candid assessment.",
       "deliverables": [
         "Findings benchmarked against your data, not averages",
         "Risk register and run-cost savings quantified",
@@ -60,7 +60,7 @@
     {
       "phase": "Weeks 2–6",
       "title": "Build in your environment",
-      "body": "Cross-functional pod ships working software into your cloud from the first sprint — your engineers embedded, weekly demos, no surprise reveal."
+      "body": "Cross-functional pod ships working software into your cloud from the first sprint, your engineers embedded, weekly demos, no surprises at the end."
     },
     {
       "phase": "Weeks 6–10",
@@ -70,7 +70,7 @@
     {
       "phase": "Week 10+",
       "title": "Scale & transfer",
-      "body": "What works is industrialized across domains; skills transfer completes and — where you want it — our managed service takes the pager."
+      "body": "What works is industrialized across domains; skills transfer completes and, where you want it, our managed service takes over on-call support."
     }
   ]
 }

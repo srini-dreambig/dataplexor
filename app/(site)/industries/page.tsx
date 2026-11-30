@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getIndustries } from "@/lib/sitecontent";
 import { Button, Section } from "@/components/ui";
 import { CtaBanner, EngageOptions, LinkRows, PageHero } from "@/components/sections";
-import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -34,7 +33,6 @@ export default async function IndustriesPage() {
         </div>
       </Section>
       <EngageOptions />
-      <StoryNext path={"/industries"} />
 
       <CtaBanner
         title="Working in a sector you do not see here?"

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Cookie Policy" updated="July 1, 2026">
+    <LegalPage title="Cookie Policy" updated="1 July 2026">
       <p>
         This policy explains how Dataplexor, Inc. uses cookies and similar
         technologies on www.dataplexor.com.

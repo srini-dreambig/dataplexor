@@ -6,7 +6,7 @@ All photographs are from [Pexels](https://www.pexels.com) and used under the Pex
 | --- | --- |
 | `render-navy-fan.jpg` | https://www.pexels.com/photo/29703881/ |
 | `solutions-data-analytics.jpg` | https://www.pexels.com/photo/325229/ |
-| `solutions-ai.jpg` | https://www.pexels.com/photo/3862130/ |
+| `solutions-ai-v2.jpg` | https://www.pexels.com/photo/3861969/ |
 | `render-green-disc.jpg` | https://www.pexels.com/photo/29703884/ |
 | `solutions-app-building.jpg` | https://www.pexels.com/photo/1181263/ |
 | `solutions-product-building.jpg` | https://www.pexels.com/photo/7688336/ |
@@ -23,10 +23,9 @@ All photographs are from [Pexels](https://www.pexels.com) and used under the Pex
 | `products-plexuscore.jpg` | https://www.pexels.com/photo/3861972/ |
 | `products-plexusiq.jpg` | https://www.pexels.com/photo/3184292/ |
 | `products-nimblis.jpg` | https://www.pexels.com/photo/1148820/ |
-| `products-caro.jpg` | https://www.pexels.com/photo/3735747/ |
+| `products-caro-v2.jpg` | https://www.pexels.com/photo/669615/ |
 | `services.jpg` | https://www.pexels.com/photo/3184291/ |
 | `insights.jpg` | https://www.pexels.com/photo/590022/ |
 | `about.jpg` | https://www.pexels.com/photo/3182812/ |
-| `leadership.jpg` | https://www.pexels.com/photo/1181406/ |
 | `careers.jpg` | https://www.pexels.com/photo/1170412/ |
 | `contact.jpg` | https://www.pexels.com/photo/1024248/ |
