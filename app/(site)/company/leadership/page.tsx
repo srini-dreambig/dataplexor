@@ -26,7 +26,6 @@ export default async function LeadershipPage() {
       <PageHero
         path={"/company/leadership"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "Leadership" }]}
-        label="Leadership"
         title={hero.title}
         lead={hero.subtitle}
       />

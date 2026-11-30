@@ -21,7 +21,6 @@ export default async function InsightsPage() {
       <PageHero
         path={"/insights"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Insights" }]}
-        label="Insights"
         title="Research and field notes"
         lead="What we are learning from building and running data and AI systems, written by the people doing the work."
       />

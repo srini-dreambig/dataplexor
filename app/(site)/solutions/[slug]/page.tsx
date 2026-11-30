@@ -63,7 +63,6 @@ export default async function SolutionPage({
       <PageHero
         path={`/solutions/${solution.slug}`}
         crumbs={[{ name: "Home", href: "/" }, { name: "Solutions" }, { name: solution.name }]}
-        label={solution.name}
         title={solution.headline}
         lead={solution.intro}
         actions={

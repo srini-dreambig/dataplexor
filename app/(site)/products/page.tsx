@@ -40,7 +40,6 @@ export default async function ProductsPage() {
       <PageHero
         path={"/products"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Products" }]}
-        label="Products"
         title="Software we build and stand behind"
         lead="Each Dataplexor product began as a problem we kept meeting in client work. They are sold on their own, work with the stack you already run, and are supported by the people who built them."
         actions={

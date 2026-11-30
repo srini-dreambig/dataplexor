@@ -34,7 +34,6 @@ export default async function ContactPage() {
         path="/company/contact"
         compact
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "Contact" }]}
-        label="Contact"
         title="Tell us what you are trying to build"
         lead="Use the form or write to us directly. Either way a person reads it."
       />

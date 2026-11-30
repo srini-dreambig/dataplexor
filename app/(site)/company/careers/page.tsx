@@ -19,7 +19,6 @@ export default async function CareersPage() {
       <PageHero
         path={"/company/careers"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "Careers" }]}
-        label="Careers"
         title={hero.title}
         lead={hero.subtitle}
         actions={

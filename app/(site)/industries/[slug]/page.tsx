@@ -58,7 +58,6 @@ export default async function IndustryPage({
           { name: "Industries", href: "/industries" },
           { name: industry.name },
         ]}
-        label={industry.name}
         title={industry.headline}
         lead={industry.intro}
         actions={

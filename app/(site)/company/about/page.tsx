@@ -18,7 +18,6 @@ export default async function AboutPage() {
       <PageHero
         path={"/company/about"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "About us" }]}
-        label="About us"
         title={about.hero.title}
         lead={about.hero.subtitle}
         actions={

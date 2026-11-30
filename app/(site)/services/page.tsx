@@ -97,7 +97,6 @@ export default function ServicesPage() {
       <PageHero
         path={"/services"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
-        label="Services & consulting"
         title="One team from strategy to run"
         lead="Most data and AI programmes fail in the handoffs: between the plan and the build, and between the pilot and the system that has to run every night. We advise, build and operate with one senior team that stays accountable throughout."
         actions={

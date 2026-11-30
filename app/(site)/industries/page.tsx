@@ -18,7 +18,6 @@ export default async function IndustriesPage() {
       <PageHero
         path={"/industries"}
         crumbs={[{ name: "Home", href: "/" }, { name: "Industries" }]}
-        label="Industries"
         title="Sectors we know from the inside"
         lead="The regulators, the data and the constraints are different in every sector. We work in the ones where our people have spent their careers, and we say so when a problem sits outside them."
         actions={<Button href="/company/contact">Talk to our team</Button>}
