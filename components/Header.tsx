@@ -55,10 +55,12 @@ function FocusPlate({ focus }: { focus: MenuFocus }) {
             <ProductMark slug={focus.mark} name={focus.plate.big} size="md" dark />
           ) : null}
           <p
-            className={`display figures leading-none ${
-              focus.mark
-                ? "text-[clamp(1.75rem,2.6vw,2.5rem)]"
-                : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
+            className={`display figures leading-[1.05] ${
+              focus.mark || focus.plate.big.length > 12
+                ? "text-[clamp(1.5rem,2.3vw,2.1rem)]"
+                : focus.plate.big.length > 6
+                  ? "text-[clamp(1.9rem,3vw,2.75rem)]"
+                  : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
             }`}
           >
             {focus.plate.big}
