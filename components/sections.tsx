@@ -6,7 +6,6 @@ import {
   ArrowBox,
   Button,
   Container,
-  Label,
   Section,
   SectionHead,
   formatDate,
@@ -16,7 +15,6 @@ import { readingTime } from "@/lib/content";
 import type { Product } from "@/lib/site";
 import { getSections } from "@/lib/sitecontent";
 import { photoFor, type Photo } from "@/lib/photos";
-import { PART_COUNT, partFor } from "@/lib/story";
 import { ProductMark } from "@/components/ProductLogo";
 import { Motif } from "@/components/Motif";
 
@@ -71,7 +69,7 @@ export function HeroBackdrop({ photo }: { photo: Photo }) {
         className={`-z-20 object-cover ${photo.render ? "" : "photo"}`}
       />
       <div
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,14,20,0.9)_0%,rgba(12,14,20,0.74)_45%,rgba(12,14,20,0.5)_100%)]"
+        className="absolute inset-0 -z-10 bg-ink/80 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(12,14,20,0.94)_0%,rgba(12,14,20,0.86)_48%,rgba(12,14,20,0.55)_100%)]"
         aria-hidden
       />
     </>
@@ -97,6 +95,7 @@ export function PageHero({
 }: {
   path?: string;
   crumbs?: Crumb[];
+  /** Shown above the headline, for example a product's mark and name. */
   label?: React.ReactNode;
   title: React.ReactNode;
   lead?: React.ReactNode;
@@ -105,7 +104,6 @@ export function PageHero({
   compact?: boolean;
 }) {
   const photo = path ? photoFor(path) : undefined;
-  const part = path ? partFor(path) : undefined;
   const dark = Boolean(photo);
   return (
     <>
@@ -120,32 +118,9 @@ export function PageHero({
                 : "pb-16 pt-10 lg:pb-20"
           }
         >
-          {crumbs || part ? (
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-              {crumbs ? <Breadcrumbs items={crumbs} dark={dark} /> : <span />}
-              {part ? (
-                <p
-                  className={`figures text-[13px] uppercase tracking-[0.09em] ${
-                    dark ? "text-white/65" : "text-muted"
-                  }`}
-                >
-                  Part {String(part.n).padStart(2, "0")} of {String(PART_COUNT).padStart(2, "0")}
-                  <span className="mx-2.5" aria-hidden>·</span>
-                  <span className={dark ? "text-white" : "text-ink"}>{part.name}</span>
-                </p>
-              ) : null}
-            </div>
-          ) : null}
+          {crumbs ? <Breadcrumbs items={crumbs} dark={dark} /> : null}
           <div className={`max-w-[52rem] ${crumbs ? "mt-14 lg:mt-20" : ""}`}>
-            {label ? (
-              typeof label === "string" ? (
-                <Label rule={false} dark={dark}>
-                  {label}
-                </Label>
-              ) : (
-                label
-              )
-            ) : null}
+            {label}
             <h1 className={`display ${compact ? "display-2" : "display-1"} ${label ? "mt-7" : ""}`}>
               {title}
             </h1>
@@ -243,13 +218,10 @@ export function LinkRows({
             href={item.href}
             className="group grid items-center gap-x-8 gap-y-2 py-7 transition-colors hover:bg-tint md:grid-cols-12 lg:py-8"
           >
-            <span className="figures text-[14px] text-muted md:col-span-1 md:pl-2">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="display display-3 md:col-span-4 group-hover:text-brand">
+            <span className="display display-3 md:col-span-4 md:pl-2 group-hover:text-brand">
               {item.title}
             </span>
-            <span className="text-[16px] leading-relaxed text-ink-soft md:col-span-5">
+            <span className="text-[16px] leading-relaxed text-ink-soft md:col-span-6">
               {item.body}
             </span>
             <span className="flex items-center gap-5 md:col-span-2 md:justify-end md:pr-2">
@@ -295,30 +267,43 @@ export function CheckList({ items, dark = false }: { items: string[]; dark?: boo
 
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
-    <ul className="grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid border-l border-t border-rule sm:grid-cols-2 xl:grid-cols-4">
       {products.map((product) => (
         <li key={product.slug} className="border-b border-r border-rule">
           <Link
             href={`/products/${product.slug}`}
-            className="group flex h-full flex-col p-7 transition-colors hover:bg-tint lg:p-9"
+            className="group flex h-full flex-col p-6 transition-colors hover:bg-tint lg:p-7"
           >
             <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
-                {product.tag}
-              </p>
-            <div className="mt-9 flex items-center gap-4">
-              <ProductMark slug={product.slug} name={product.name} />
-              <h3 className="display text-[32px] leading-none">{product.name}</h3>
+              {product.tag}
+            </p>
+            <div className="mt-6 flex items-center gap-3.5">
+              <ProductMark slug={product.slug} name={product.name} size="sm" />
+              <h3 className="display text-[28px] leading-none">{product.name}</h3>
             </div>
-            <p className="mt-5 text-[16px] leading-relaxed text-ink-soft">{product.summary}</p>
-            <div className="mt-auto flex items-center justify-between pt-9">
-              <span className="text-[15px] font-medium text-ink group-hover:text-brand">
-                View product
-              </span>
-              <ArrowBox />
-            </div>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">{product.summary}</p>
+            <span className="mt-auto flex items-center gap-2.5 pt-6 text-[15px] font-medium text-ink group-hover:text-brand">
+              View product
+              <Arrow className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </span>
           </Link>
         </li>
       ))}
+      <li className="border-b border-r border-rule bg-tint">
+        <Link href="/company/contact" className="group flex h-full flex-col p-6 lg:p-7">
+          <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
+            See one working
+          </p>
+          <h3 className="display mt-6 text-[28px] leading-[1.1]">Request a demo</h3>
+          <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
+            Tell us which product, and we will walk you through it on scenarios like yours.
+          </p>
+          <span className="mt-auto flex items-center gap-2.5 pt-6 text-[15px] font-medium text-ink group-hover:text-brand">
+            Contact us
+            <Arrow className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+          </span>
+        </Link>
+      </li>
     </ul>
   );
 }
@@ -337,7 +322,7 @@ export function PostMeta({ post, dark = false }: { post: Post; dark?: boolean })
       <span className={dark ? "text-white" : "text-brand"}>{post.category}</span>
       <span aria-hidden>·</span>
       <time dateTime={post.date} className="figures">
-        {formatDate(post.date, "short")}
+        {formatDate(post.date)}
       </time>
       <span aria-hidden>·</span>
       <span>{readingTime(post.body)} min read</span>
@@ -371,7 +356,7 @@ export function InsightCard({ post }: { post: Post }) {
 
 export function FaqSection({
   faqs,
-  title = "Questions we are asked",
+  title = "Common questions",
   tone = "paper",
 }: {
   faqs: { q: string; a: string }[];
@@ -396,12 +381,11 @@ export function FaqSection({
       />
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Label rule={false}>FAQ</Label>
-          <h2 className="display display-2 mt-6">{title}</h2>
+          <h2 className="display display-2">{title}</h2>
         </div>
         <div className="border-t border-ink lg:col-span-7 lg:col-start-6">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="group border-b border-rule">
+          {faqs.map((faq, i) => (
+            <details key={faq.q} open={i === 0} className="group border-b border-rule">
               <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 text-[19px] font-medium leading-snug tracking-[-0.012em] hover:text-brand">
                 {faq.q}
                 <span
@@ -434,11 +418,10 @@ export async function EngageOptions({ tone = "white" }: { tone?: "white" | "pape
   return (
     <Section tone={tone} id="engage">
       <SectionHead
-        label="Ways to start"
         title="Three fixed-scope ways to begin"
-        lead="Each is small enough to approve without a procurement marathon, and each ends with something you keep whether or not we work together again."
+        lead="Each is small enough to approve without a long procurement process, and each ends with something you keep whether or not we work together again."
       />
-      <ul className="mt-14 grid border-l border-t border-rule lg:grid-cols-3">
+      <ul className="mt-10 grid border-l border-t border-rule lg:grid-cols-3">
         {entryOffers.map((offer) => (
           <li key={offer.name} className="flex flex-col border-b border-r border-rule p-7 lg:p-9">
             <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
@@ -460,6 +443,12 @@ export async function EngageOptions({ tone = "white" }: { tone?: "white" | "pape
                 </li>
               ))}
             </ul>
+            {offer.success ? (
+              <p className="mt-6 text-[15px] leading-relaxed text-ink">
+                <span className="font-medium">How we judge success: </span>
+                {offer.success}
+              </p>
+            ) : null}
             <div className="mt-auto pt-8">
               <Button href="/company/contact" variant="secondary" size="sm">
                 {offer.cta}
@@ -484,11 +473,10 @@ export async function DeliveryTimeline({
     <Section tone="ink">
       <SectionHead
         dark
-        label="Delivery"
         title={title}
-        lead="Working software in your environment from the first sprint, measured against a baseline agreed at the start."
+        lead="A typical timeline. Yours is agreed in the first two weeks, and results are measured against a baseline set at the start."
       />
-      <ol className="mt-14 grid border-l border-t border-white/18 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-10 grid border-l border-t border-white/18 sm:grid-cols-2 lg:grid-cols-4">
         {deliveryPhases.map((phase) => (
           <li key={phase.title} className="border-b border-r border-white/18 p-7 lg:p-8">
             <p className="figures text-[13px] font-medium uppercase tracking-[0.09em] text-white/55">
@@ -503,20 +491,14 @@ export async function DeliveryTimeline({
   );
 }
 
-/** Technologies as a ruled, wrapping list. */
+/** Technologies named in a sentence. */
 export function TechList({ technologies }: { technologies: string[] }) {
   if (!technologies?.length) return null;
   return (
-    <ul className="flex flex-wrap gap-2">
-      {technologies.map((t) => (
-        <li
-          key={t}
-          className="border border-rule bg-white px-3.5 py-2 text-[15px] text-ink"
-        >
-          {t}
-        </li>
-      ))}
-    </ul>
+    <p className="text-[16px] leading-relaxed text-ink-soft">
+      <span className="font-medium text-ink">Tools our engineers work with: </span>
+      {technologies.join(", ")}.
+    </p>
   );
 }
 
@@ -538,21 +520,11 @@ export function CtaBanner({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand text-white">
-      <Motif
-        name="handover"
-        tone="brand"
-        className="pointer-events-none absolute right-0 top-0 hidden h-full w-auto opacity-70 xl:block"
-      />
-      <Container className="relative grid gap-x-12 gap-y-10 py-20 lg:grid-cols-12 lg:py-24">
-        <div className="lg:col-span-6">
-          <Label dark rule={false}>
-            Get in touch
-          </Label>
-          <h2 className="display display-2 mt-6">{title}</h2>
-        </div>
-        <div className="lg:col-span-4 lg:col-start-7 lg:pt-10 xl:col-span-3">
-          <p className="text-[18px] leading-relaxed text-white/85">{body}</p>
+    <section className="bg-brand text-white">
+      <Container className="grid items-center gap-x-12 gap-y-8 py-14 lg:grid-cols-12 lg:py-16">
+        <div className="lg:col-span-8">
+          <h2 className="display display-2">{title}</h2>
+          <p className="mt-5 max-w-[38rem] text-[18px] leading-relaxed text-white/85">{body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href={ctaHref} variant="inverse">
               {ctaLabel}
@@ -563,6 +535,9 @@ export function CtaBanner({
               </Button>
             ) : null}
           </div>
+        </div>
+        <div className="hidden justify-end lg:col-span-4 lg:flex">
+          <Motif name="handover" tone="brand" className="h-40 w-40 opacity-80" />
         </div>
       </Container>
     </section>

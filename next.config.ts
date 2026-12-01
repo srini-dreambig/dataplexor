@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./content/**"],
   },
+  // Hero images are already sized and compressed; serve them directly rather
+  // than through the image optimiser, which can fail or run out of quota.
+  images: { unoptimized: true },
   async headers() {
     return [
       {

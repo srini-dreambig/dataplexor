@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getIndustries } from "@/lib/sitecontent";
-import { Button, Label, Section } from "@/components/ui";
+import { Button, Section } from "@/components/ui";
 import { CtaBanner, EngageOptions, LinkRows, PageHero } from "@/components/sections";
-import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -23,7 +22,6 @@ export default async function IndustriesPage() {
         actions={<Button href="/company/contact">Talk to our team</Button>}
       />
       <Section>
-        <Label rule={false}>{industries.length} sectors</Label>
         <div className="mt-8">
           <LinkRows
             items={industries.map((i) => ({
@@ -35,7 +33,6 @@ export default async function IndustriesPage() {
         </div>
       </Section>
       <EngageOptions />
-      <StoryNext path={"/industries"} />
 
       <CtaBanner
         title="Working in a sector you do not see here?"

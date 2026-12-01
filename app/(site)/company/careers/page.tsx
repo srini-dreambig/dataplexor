@@ -3,7 +3,6 @@ import Link from "next/link";
 import { CellGrid, CtaBanner, PageHero } from "@/components/sections";
 import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
 import { getCareers } from "@/lib/sitecontent";
-import { StoryNext } from "@/components/story";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -31,7 +30,6 @@ export default async function CareersPage() {
       {/* Openings */}
       <Section id="openings">
         <SectionHead
-          label="Open roles"
           title="Where we are hiring"
           lead="Do not see your role? Write to us anyway. We read every note."
         />
@@ -67,16 +65,16 @@ export default async function CareersPage() {
 
       {/* Benefits */}
       <Section tone="white">
-        <SectionHead label="Working here" title="What you can expect from us" />
-        <div className="mt-14">
+        <SectionHead title="What you can expect from us" />
+        <div className="mt-10">
           <CellGrid items={benefits} columns={3} />
         </div>
       </Section>
 
       {/* Hiring process */}
       <Section tone="ink">
-        <SectionHead dark label="How we hire" title="Four conversations, no surprises" />
-        <div className="mt-14">
+        <SectionHead dark title="Four conversations, no surprises" />
+        <div className="mt-10">
           <CellGrid
             dark
             columns={4}
@@ -84,8 +82,6 @@ export default async function CareersPage() {
           />
         </div>
       </Section>
-
-      <StoryNext path={"/company/careers"} />
 
       <CtaBanner
         title="Introduce yourself"

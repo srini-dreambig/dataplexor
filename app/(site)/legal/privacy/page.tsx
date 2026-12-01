@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="July 1, 2026">
+    <LegalPage title="Privacy Policy" updated="1 July 2026">
       <p>
         Dataplexor, Inc. (&quot;Dataplexor&quot;, &quot;we&quot;, &quot;us&quot;)
         respects your privacy. This policy explains what personal information we
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
 
       <h2>How we use information</h2>
       <ul>
-        <li>To respond to enquiries and provide requested services</li>
+        <li>To respond to inquiries and provide requested services</li>
         <li>To operate, secure and improve our website and products</li>
         <li>To send communications you have requested, which you may opt out of at any time</li>
         <li>To comply with legal obligations</li>

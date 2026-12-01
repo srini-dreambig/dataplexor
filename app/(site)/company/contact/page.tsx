@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/content";
 import { PageHero } from "@/components/sections";
-import { Label, Section, TextLink } from "@/components/ui";
+import { Section, TextLink } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -40,14 +40,14 @@ export default async function ContactPage() {
       <Section>
         <div className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Label>Send a message</Label>
+            <h2 className="display display-3 border-b border-rule pb-5">Send a message</h2>
             <div className="mt-10">
               <ContactForm />
             </div>
           </div>
 
           <aside className="lg:col-span-4 lg:col-start-9">
-            <Label>Direct</Label>
+            <h2 className="display display-3 border-b border-rule pb-5">Contact details</h2>
             <dl>
               {settings.contact.email ? (
                 <div className="border-b border-rule py-5">
@@ -76,7 +76,7 @@ export default async function ContactPage() {
               ) : null}
             </dl>
 
-            <Label className="mt-14">What happens next</Label>
+            <h2 className="display display-3 mt-12 border-b border-rule pb-5">What happens next</h2>
             <ol>
               {STEPS.map((step, i) => (
                 <li key={step.title} className="flex gap-5 border-b border-rule py-5">

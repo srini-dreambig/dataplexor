@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { Button, Container } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { FOOTER_LINKS, type Product } from "@/lib/site";
 import type { Settings } from "@/lib/content";
 
@@ -66,9 +66,6 @@ export function Footer({
               {settings.contact.phone ? <p>{settings.contact.phone}</p> : null}
               {settings.contact.address ? <p>{settings.contact.address}</p> : null}
             </address>
-            <Button href="/company/contact" variant="inverse" size="sm" className="mt-7">
-              Contact us
-            </Button>
           </div>
         </div>
 

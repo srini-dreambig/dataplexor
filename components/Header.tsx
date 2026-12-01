@@ -55,10 +55,12 @@ function FocusPlate({ focus }: { focus: MenuFocus }) {
             <ProductMark slug={focus.mark} name={focus.plate.big} size="md" dark />
           ) : null}
           <p
-            className={`display figures leading-none ${
-              focus.mark
-                ? "text-[clamp(1.75rem,2.6vw,2.5rem)]"
-                : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
+            className={`display figures leading-[1.05] ${
+              focus.mark || focus.plate.big.length > 12
+                ? "text-[clamp(1.5rem,2.3vw,2.1rem)]"
+                : focus.plate.big.length > 6
+                  ? "text-[clamp(1.9rem,3vw,2.75rem)]"
+                  : "text-[clamp(2.75rem,4.4vw,4.25rem)]"
             }`}
           >
             {focus.plate.big}
@@ -72,7 +74,7 @@ function FocusPlate({ focus }: { focus: MenuFocus }) {
 
 function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void }) {
   const items = menu.items ?? [];
-  const wide = items.length > 7;
+  const wide = true;
   const primary = buttonClasses("primary");
 
   return (
@@ -91,7 +93,7 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
           {/* Discover */}
           <div className="py-11 pr-10">
             <Label>Discover</Label>
-            <ul className={`mt-7 ${wide ? "grid grid-cols-2 gap-x-12" : ""}`}>
+            <ul className={`mt-7 ${items.length > 4 ? "grid grid-cols-2 gap-x-12" : ""}`}>
               {items.map((item) => (
                 <li key={item.href}>
                   <Link

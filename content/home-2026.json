@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "eyebrow": "",
+    "title": "Production AI on data you can prove.",
+    "subtitle": "Dataplexor builds the data foundations, software and governed AI that enterprises run in production, so every number, answer and automated action can be traced and trusted.",
+    "primaryCta": {
+      "label": "Request a walkthrough",
+      "href": "/company/contact"
+    },
+    "secondaryCta": {
+      "label": "See the products",
+      "href": "/products"
+    },
+    "tertiaryCta": {
+      "label": "Read our research",
+      "href": "/insights"
+    }
+  },
+  "stats": [],
+  "advantage": {
+    "title": "Senior people, working software, evidence",
+    "intro": "Dataplexor is built by people who have designed data platforms and delivered production AI in consultancies and technology companies.",
+    "items": [
+      {
+        "title": "Experienced people, a new firm",
+        "body": "Every practice is led by an experienced practitioner who still does the work, without old playbooks or platform loyalties to protect."
+      },
+      {
+        "title": "Founder-led delivery",
+        "body": "A founder leads every engagement from scoping to handover. The people you meet are the people who do the work."
+      },
+      {
+        "title": "Built for the agentic era",
+        "body": "Our methods, accelerators and evaluation discipline were designed for AI and agents from the start, not added to an older practice."
+      },
+      {
+        "title": "Judge the work",
+        "body": "We ask you to judge working software and transparent methods, and the records of the individuals in the room."
+      }
+    ]
+  }
+}

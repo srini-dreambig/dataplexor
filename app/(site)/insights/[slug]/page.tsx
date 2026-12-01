@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost, getPosts, getSettings } from "@/lib/content";
 import { Markdown } from "@/lib/markdown";
-import { StoryNext } from "@/components/story";
-import { Container, Label, Section } from "@/components/ui";
+import { Container, Section } from "@/components/ui";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { Breadcrumbs, CtaBanner, InsightCard, PostMeta } from "@/components/sections";
 
@@ -89,7 +88,7 @@ export default async function InsightPage({
               {post.title}
             </h1>
             <p className="mt-8 text-[16px] text-ink-soft">
-              By <span className="text-ink">{post.author}</span> · {date}
+              By <span className="text-ink">{post.author}</span>
             </p>
           </div>
         </Container>
@@ -106,7 +105,7 @@ export default async function InsightPage({
           <aside className="lg:col-span-4">
             {post.takeaways?.length ? (
               <div className="lg:sticky lg:top-32">
-                <Label>Key takeaways</Label>
+                <h2 className="display display-3 border-b border-rule pb-5">Key takeaways</h2>
                 <ul>
                   {post.takeaways.map((t) => (
                     <li
@@ -121,27 +120,24 @@ export default async function InsightPage({
               </div>
             ) : null}
           </aside>
-          <article className="lg:col-span-7 lg:col-start-6">
-            <p className="display display-3 text-ink">{post.excerpt}</p>
+          <article className="max-w-[40rem] lg:col-span-7 lg:col-start-6">
+            <p className="text-[20px] leading-[1.55] text-ink">{post.excerpt}</p>
             <div className="prose-dpx mt-10">
               <Markdown text={post.body} />
             </div>
-            <div className="mt-14 border-t border-ink pt-6">
-              <p className="text-[13px] font-medium uppercase tracking-[0.09em] text-muted">
-                Written by
-              </p>
-              <p className="mt-3 text-[19px] text-ink">{post.author}</p>
-              {post.authorRole ? (
+            {post.authorRole ? (
+              <div className="mt-12 border-t border-ink pt-6">
+                <p className="text-[19px] text-ink">{post.author}</p>
                 <p className="mt-1 text-[15.5px] text-ink-soft">{post.authorRole}</p>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </article>
         </div>
       </Section>
 
       {related.length > 0 ? (
         <Section>
-          <Label>Keep reading</Label>
+          <h2 className="display display-3 border-b border-rule pb-5">Keep reading</h2>
           <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
             {related.map((p) => (
               <InsightCard key={p.slug} post={p} />
@@ -150,11 +146,9 @@ export default async function InsightPage({
         </Section>
       ) : null}
 
-      <StoryNext path="/insights" />
-
       <CtaBanner
         title="Want to talk through this article?"
-        body="We are glad to walk through it and what it means for your organisation."
+        body="We are glad to walk through it and what it means for your organization."
       />
     </>
   );

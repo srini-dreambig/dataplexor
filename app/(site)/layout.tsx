@@ -1,7 +1,13 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { getPosts, getSettings } from "@/lib/content";
-import { getProducts } from "@/lib/sitecontent";
+import { getSettings } from "@/lib/content";
+import {
+  getCareers,
+  getIndustries,
+  getProducts,
+  getSections,
+  getSolutions,
+} from "@/lib/sitecontent";
 import { buildMenus } from "@/lib/menu";
 
 export default async function SiteLayout({
@@ -9,12 +15,15 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [settings, products, posts] = await Promise.all([
+  const [settings, products, solutions, industries, sections, careers] = await Promise.all([
     getSettings(),
     getProducts(),
-    getPosts(),
+    getSolutions(),
+    getIndustries(),
+    getSections(),
+    getCareers(),
   ]);
-  const menus = buildMenus(products, posts);
+  const menus = buildMenus({ products, solutions, industries, sections, careers });
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",

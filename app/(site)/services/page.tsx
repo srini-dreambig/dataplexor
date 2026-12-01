@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { CellGrid, CtaBanner, DeliveryTimeline, EngageOptions, PageHero } from "@/components/sections";
-import { Arrow, Button, Label, Section } from "@/components/ui";
-import { StoryNext } from "@/components/story";
+import Link from "next/link";
+import { CtaBanner, DeliveryTimeline, EngageOptions, FaqSection, PageHero } from "@/components/sections";
+import { ShiftBlock } from "@/components/story-blocks";
+import { Arrow, Button, Section, SectionHead, TextLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services & Consulting",
   description:
-    "Dataplexor services: data & AI consulting and advisory, product and platform engineering, and managed data & AI operations.",
+    "Dataplexor advises, builds and runs data and AI systems with one senior team, and starts every relationship with a fixed-scope first engagement.",
   alternates: { canonical: "/services" },
 };
 
@@ -15,52 +16,32 @@ const SERVICES = [
     id: "consulting",
     tag: "Advise",
     name: "Consulting & Advisory",
-    statement: "Advice that survives contact with production.",
-    intro:
-      "Strategy, architecture and operating-model consulting for data, analytics and AI — delivered by people who build what they recommend. Every engagement ships with working reference implementations, not just slideware.",
-    offerings: [
-      {
-        title: "Data & AI strategy",
-        body: "Value-ranked roadmaps that connect data and AI investment to business outcomes, with feasibility scored by engineers.",
-      },
-      {
-        title: "Architecture & tooling advisory",
-        body: "Target-state architectures, platform selection and rationalization grounded in your workloads and economics.",
-      },
-      {
-        title: "Operating model & governance",
-        body: "Data-product operating models, governance frameworks and AI policy design that people actually follow.",
-      },
-      {
-        title: "Due diligence & assessments",
-        body: "Independent assessment of data estates, AI portfolios and engineering organizations for executives and investors.",
-      },
+    statement: "Advice from the people who will build it.",
+    body: "Strategy, architecture and operating-model work for data, analytics and AI. Every recommendation comes with the engineering judgment to say what it will take, and a reference implementation where it helps.",
+    questions: [
+      "Which AI use cases will pay back, and which depend on data we do not have yet?",
+      "Should we consolidate our warehouse and lakehouse, and in what order?",
+      "Who should own each data product, and how do we govern AI without slowing teams down?",
+      "What would it cost to move a pilot into production, and what could go wrong?",
     ],
+    products: [] as { label: string; href: string }[],
   },
   {
     id: "engineering",
     tag: "Build",
     name: "Product & Platform Engineering",
     statement: "We build the systems your strategy depends on.",
-    intro:
-      "Full-lifecycle engineering of data platforms, analytics products, AI systems and agentic applications — from first commit to production launch, with your teams embedded throughout.",
-    offerings: [
-      {
-        title: "Data platform engineering",
-        body: "Warehouse-native models, pipelines and quality monitors, built and reviewed with our PlexusCore agentic data-engineering platform.",
-      },
-      {
-        title: "Analytics & BI products",
-        body: "Semantic layers, dashboards and embedded analytics designed around decisions, powered by PlexusIQ.",
-      },
-      {
-        title: "AI & GenAI engineering",
-        body: "RAG systems, fine-tuned models and ML services with evaluation harnesses wired into deployment.",
-      },
-      {
-        title: "Agentic systems",
-        body: "Autonomous agents with policy guardrails, complete decision logs and observability.",
-      },
+    body: "Data platforms, metric layers, AI services and agent workflows, built in your environment with your engineers working alongside ours. We use our own products where they save time, and other tools where they fit better.",
+    questions: [
+      "How do we put quality checks in front of the pipelines that feed finance and AI?",
+      "How do we define revenue, churn and margin once and use them everywhere?",
+      "How do we let an agent build pipelines without risking production?",
+      "How do we take this model from a notebook to a monitored service?",
+    ],
+    products: [
+      { label: "PlexusQual", href: "/products/plexusqual" },
+      { label: "PlexusIQ", href: "/products/plexusiq" },
+      { label: "PlexusCore", href: "/products/plexuscore" },
     ],
   },
   {
@@ -68,26 +49,35 @@ const SERVICES = [
     tag: "Run",
     name: "Managed Data & AI",
     statement: "Systems improve in operation, or they decay.",
-    intro:
-      "We operate, optimize and evolve data and AI platforms as a managed service — with SLAs on freshness, quality, model performance and cost, and a roadmap that keeps compounding value.",
-    offerings: [
-      {
-        title: "Platform operations",
-        body: "24/7 monitoring, incident response and cost optimization for data platforms with published SLAs.",
-      },
-      {
-        title: "ModelOps & agent operations",
-        body: "Continuous evaluation, retraining and graduated-autonomy management for models and agent fleets.",
-      },
-      {
-        title: "Data quality management",
-        body: "Quality monitoring, contract enforcement and stewardship workflows run as a service.",
-      },
-      {
-        title: "Continuous improvement",
-        body: "A standing product roadmap: every quarter your platform gets faster, cheaper and more capable.",
-      },
+    body: "We operate data platforms, models and agents under service levels we agree with you: freshness, quality, model performance and cost. A roadmap of improvements is reviewed with you every quarter.",
+    questions: [
+      "Who is on call when a stream stalls or a model drifts at night?",
+      "How do we know our models and agents are still performing as they did at launch?",
+      "How do we keep platform cost under control as usage grows?",
     ],
+    products: [
+      { label: "Nimblis", href: "/products/nimblis" },
+      { label: "PlexusQual", href: "/products/plexusqual" },
+    ],
+  },
+];
+
+const FAQS = [
+  {
+    q: "Do you only use your own products?",
+    a: "No. We use them where they save you time and money, and we say when another tool fits better. You are never required to license our software to work with us.",
+  },
+  {
+    q: "Who will actually do the work?",
+    a: "The people who scope the engagement deliver it. You meet them before you sign, and they stay with the work through handover.",
+  },
+  {
+    q: "Where does the work happen, and who can see our data?",
+    a: "In your cloud tenancy, under access you grant for the engagement and revoke at handover. Your data does not move into our systems.",
+  },
+  {
+    q: "What do we own at the end?",
+    a: "Everything we build for you: code, documentation, runbooks and the skills to run it. Our products stay under their own license terms.",
   },
 ];
 
@@ -95,15 +85,15 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        path={"/services"}
+        path="/services"
         crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
-        title="One team from strategy to run"
-        lead="Most data and AI programmes fail in the handoffs: between the plan and the build, and between the pilot and the system that has to run every night. We advise, build and operate with one senior team that stays accountable throughout."
+        title="The plan, the build and the run, owned by one team."
+        lead="Most data and AI programs fail in the handoffs: between the plan and the build, and between the pilot and the system that runs every night. We stay accountable from the first workshop to production."
         actions={
           <>
-            <Button href="/company/contact">Start a conversation</Button>
-            <Button href="#engage" variant="secondary">
-              Ways to start
+            <Button href="#engage">See the ways to start</Button>
+            <Button href="/company/contact" variant="secondary">
+              Book a 30-minute review
             </Button>
           </>
         }
@@ -112,12 +102,10 @@ export default function ServicesPage() {
             <ul className="grid lg:grid-cols-3">
               {SERVICES.map((s, i) => (
                 <li key={s.id} className={`border-rule ${i ? "border-t lg:border-l lg:border-t-0" : ""}`}>
-                  <a href={`#${s.id}`} className="group flex items-center justify-between gap-4 px-5 py-6 lg:px-8">
+                  <a href={`#${s.id}`} className="group flex items-center justify-between gap-4 px-1 py-5 lg:px-8">
                     <span>
-                      <span className="block text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
-                        {String(i + 1).padStart(2, "0")} · {s.tag}
-                      </span>
-                      <span className="mt-2 block text-[19px] tracking-[-0.01em] text-ink group-hover:text-brand">
+                      <span className="block text-[14px] font-medium text-brand">{s.tag}</span>
+                      <span className="mt-1 block text-[18px] tracking-[-0.01em] text-ink group-hover:text-brand">
                         {s.name}
                       </span>
                     </span>
@@ -130,33 +118,78 @@ export default function ServicesPage() {
         }
       />
 
+      <ShiftBlock
+        heading="Most AI pilots stall between the demo and production."
+        body={[
+          "A pilot proves that a model can work on a clean sample. Production asks harder questions: whether the data feeding it is checked, who approves what it does, what happens when it drifts, and who is on call.",
+          "Those questions fall between the strategy team, the engineers and the operations team. We answer them as one team, so nothing is handed over until it runs.",
+        ]}
+        evidence={[
+          {
+            text: "More than 60% of business buyers buy some form of trial, but only about a third plan to convert with the same provider.",
+            source: "Forrester, State of Business Buying 2026",
+            url: "https://www.forrester.com/blogs/state-of-business-buying-2026",
+          },
+        ]}
+      />
+
       {SERVICES.map((service, i) => (
-        <Section key={service.id} id={service.id} tone={i % 2 === 1 ? "white" : "paper"}>
+        <Section key={service.id} id={service.id} tone={i % 2 ? "white" : "paper"} className="scroll-mt-24">
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Label rule={false}>
-                {String(i + 1).padStart(2, "0")} · {service.tag}
-              </Label>
-              <h2 className="display display-2 mt-6">{service.name}</h2>
-              <p className="display display-3 mt-5 text-brand">{service.statement}</p>
+            <div className="lg:col-span-5">
+              <p className="text-[14px] font-medium text-brand">{service.tag}</p>
+              <h2 className="display display-2 mt-3">{service.name}</h2>
+              <p className="display display-3 mt-4 text-ink-soft">{service.statement}</p>
+              <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">{service.body}</p>
+              {service.products.length ? (
+                <p className="mt-5 text-[15.5px] text-ink">
+                  <span className="font-medium">Software we may bring: </span>
+                  {service.products.map((p, j) => (
+                    <span key={p.href}>
+                      <Link href={p.href} className="text-brand underline-offset-4 hover:underline">
+                        {p.label}
+                      </Link>
+                      {j < service.products.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </div>
-            <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
-              {service.intro}
-            </p>
-          </div>
-          <div className="mt-14">
-            <CellGrid items={service.offerings} columns={4} />
+            <div className="lg:col-span-6 lg:col-start-7">
+              <p className="text-[14px] font-medium text-muted">Questions this helps you answer</p>
+              <ul className="mt-3 border-t border-rule">
+                {service.questions.map((q) => (
+                  <li key={q} className="flex gap-3.5 border-b border-rule py-4 text-[17px] leading-relaxed text-ink">
+                    <span className="mt-[0.62em] h-1.5 w-1.5 flex-none bg-brand" aria-hidden />
+                    {q}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Section>
       ))}
 
-      <DeliveryTimeline />
-
       <EngageOptions />
 
-      <StoryNext path={"/services"} />
+      <DeliveryTimeline />
 
-      <CtaBanner />
+      <Section>
+        <SectionHead
+          title="The people you will work with"
+          lead="Every engagement is led by a founder and staffed by practitioners. You meet them before you sign."
+          action={<TextLink href="/company/leadership">Meet the leadership</TextLink>}
+        />
+      </Section>
+
+      <FaqSection faqs={FAQS} tone="white" />
+
+      <CtaBanner
+        title="Tell us what you are trying to build"
+        body="A practitioner reads every message and replies within one business day."
+        ctaLabel="Book a 30-minute review"
+        secondary={{ label: "See the ways to start", href: "#engage" }}
+      />
     </>
   );
 }

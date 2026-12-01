@@ -1,0 +1,923 @@
+[
+  {
+    "slug": "retail",
+    "name": "Retail & E-commerce",
+    "headline": "Stop a bad feed before it reprices the shelf.",
+    "intro": "Dataplexor builds the data foundations and governed AI that retailers use to forecast, price and replenish, so a broken feed is caught before it changes a price or an order.",
+    "shift": {
+      "heading": "Pricing and replenishment now run without a person reading the numbers.",
+      "body": [
+        "Retailers used to find a bad number in the weekly trading report. A merchandiser questioned it, and the team spent the meeting reconciling.",
+        "Today, price engines, replenishment jobs and shopping assistants read the same data and act on it within minutes. A duplicated sales feed can trigger a reorder. A missing cost file can publish a promotional price to every store and web shop.",
+        "The retailers that stay in control check point-of-sale, inventory and supplier data before any automated job reads it. They also record who approved each price and order change."
+      ]
+    },
+    "segments": [
+      {
+        "name": "Store-based retail",
+        "body": "Grocery, fashion and general merchandise chains forecast at store and SKU level, manage perishables and markdowns, and plan replenishment against point-of-sale and store inventory data."
+      },
+      {
+        "name": "E-commerce and marketplaces",
+        "body": "Online retailers and marketplaces run on clickstream, order and inventory events in streams, and on product feeds from third-party sellers and drop-ship suppliers they do not control."
+      },
+      {
+        "name": "Retail media networks",
+        "body": "Retailers that sell advertising build first-party audiences and measurement for brands, often through clean rooms, and must show how each audience was built and which consents apply."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Store-SKU demand forecasting and replenishment",
+        "body": "We build forecasts at store and SKU level and connect them to reorder and allocation proposals. Planners approve the proposals before they reach the ERP.",
+        "whyNow": "Replenishment jobs now write purchase orders directly, so a gap in point-of-sale data becomes a wrong order instead of a wrong chart.",
+        "standards": "GS1 GTIN and GLN identifiers (global), ANSI X12 852 product activity and 856 advance ship notice (North America), UN/EDIFACT (international)"
+      },
+      {
+        "title": "Markdown and promotional price optimization",
+        "body": "We build markdown and promotion models at SKU and store level. Each price change is staged for a pricing manager's approval and recorded with the data it used.",
+        "whyNow": "Electronic shelf labels and web stores let a price change go live the same day, so the data behind it has to be checked first.",
+        "standards": "Omnibus Directive (EU) 2019/2161 prior-price rules (EU), national unit-pricing and consumer protection rules (by market)"
+      },
+      {
+        "title": "Omnichannel inventory accuracy and available-to-promise",
+        "body": "We stream inventory events from stores, warehouses and marketplaces into one available-to-promise view. An alert fires when an inventory consumer falls behind.",
+        "whyNow": "Buy online, pick up in store and ship-from-store orders promise stock that exists only if the inventory feed is current.",
+        "standards": "Apache Kafka consumer lag objectives, GS1 GTIN (global), GS1 EPC RFID tag data (global)"
+      },
+      {
+        "title": "Retail media audiences and clean-room measurement",
+        "body": "We build consented first-party audience tables and the measurement data that advertisers receive through clean rooms. Partner files are checked against a data contract on arrival.",
+        "whyNow": "Advertisers ask how an audience was built and how a campaign was measured, and the answer depends on lineage from source to audience.",
+        "standards": "GDPR (EU), UK GDPR (United Kingdom), CCPA as amended by CPRA (California, United States), ePrivacy Directive (EU)"
+      },
+      {
+        "title": "Supplier item and marketplace catalog onboarding",
+        "body": "We validate supplier item files, cost files and marketplace catalog feeds against agreed contracts. A wrong unit of measure or a missing cost stays out of pricing.",
+        "whyNow": "Marketplaces and drop-ship suppliers mean more of the catalog arrives from outside the company in formats the retailer does not control.",
+        "standards": "GS1 Global Data Synchronisation Network (GDSN, global), General Product Safety Regulation (EU) 2023/988 (EU), supplier data contracts"
+      }
+    ],
+    "help": [
+      {
+        "kind": "product",
+        "slug": "nimblis",
+        "body": "Gives the platform team that runs store and e-commerce event streams service-level objectives on Kafka consumer lag. When the inventory consumer stops committing, Nimblis opens an incident with the lag runbook attached."
+      },
+      {
+        "kind": "product",
+        "slug": "plexuspact",
+        "body": "Checks every supplier item file, cost file and marketplace feed against the contract that governs it. Merchandising systems receive a signed verdict before a single bad row lands."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusqual",
+        "body": "Lets a replenishment or pricing job ask whether the sales and inventory tables are trusted before it reads them. The job branches on the verdict, and each clearance is signed and kept."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusiq",
+        "body": "Defines comparable-store sales, sell-through and gross margin once. Merchants, finance and AI assistants then answer from the same definition, with its SQL and lineage shown."
+      }
+    ],
+    "regulation": [
+      {
+        "name": "Omnibus Directive (Directive (EU) 2019/2161)",
+        "jurisdiction": "EU",
+        "body": "When a retailer announces a price reduction, it must show the lowest price it applied in a period before the reduction, normally 30 days. Pricing systems need that price history kept and queryable."
+      },
+      {
+        "name": "General Data Protection Regulation (GDPR)",
+        "jurisdiction": "EU (UK GDPR in the United Kingdom)",
+        "body": "Personal data used for personalization and retail media needs a lawful basis and a stated purpose. Data teams must know which tables hold a customer's data to answer access and erasure requests."
+      },
+      {
+        "name": "California Consumer Privacy Act, as amended by the CPRA",
+        "jurisdiction": "California, United States",
+        "body": "Consumers can opt out of the sale or sharing of their personal information, including for cross-context behavioral advertising. Retail media audiences must honor those opt-outs."
+      },
+      {
+        "name": "PCI DSS v4.0",
+        "jurisdiction": "Global industry standard (PCI Security Standards Council)",
+        "body": "Systems that store or process cardholder data fall within card security controls. Most retailers keep card data out of analytics and AI platforms for that reason."
+      }
+    ],
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A stalled inventory consumer, caught before a weekend promotion.",
+      "moments": [
+        {
+          "when": "Thursday evening",
+          "what": "The consumer that writes store inventory to the available-to-promise table stops committing. Consumer-group lag rises past its objective."
+        },
+        {
+          "when": "Minutes later",
+          "what": "Nimblis opens an incident in the platform team's channel with the Kafka lag runbook attached."
+        },
+        {
+          "when": "Overnight",
+          "what": "The replenishment job asks PlexusQual about the inventory table before it runs. The checks find the table stale and return degraded, so the job holds its orders."
+        },
+        {
+          "when": "Friday morning",
+          "what": "An engineer restarts the consumer and the lag clears. The table returns trusted, the job runs, and the incident timeline records each step."
+        }
+      ],
+      "close": "The promotion starts on current stock figures, and no store receives an order based on stale inventory."
+    },
+    "faqs": [
+      {
+        "q": "Do we need to replace our merchandising or ERP systems?",
+        "a": "No. We build on the data platform you already run and send approved changes back through the systems your planners use. The specific integrations are confirmed in a walkthrough."
+      },
+      {
+        "q": "Where should a retailer start?",
+        "a": "Start with the decision that runs most often without review, such as replenishment or markdowns. The 2-week data and AI readiness assessment ranks your use cases by feasibility and value and prices the next quarter."
+      },
+      {
+        "q": "How do you keep personalization and retail media within privacy law?",
+        "a": "We record consent and purpose with each audience table and keep lineage from source to audience. You can then show which customers were included and why. Your counsel sets the policy for each market."
+      }
+    ],
+    "solutions": [
+      "data-analytics",
+      "ai",
+      "agentic-ai"
+    ]
+  },
+  {
+    "slug": "banking",
+    "name": "Banking & Financial Services",
+    "headline": "Report risk figures your supervisor can trace to source.",
+    "intro": "Dataplexor builds the risk, finance and payments data foundations that banks run in production, so every reported figure and automated decision traces to checked data and an accountable approver.",
+    "shift": {
+      "heading": "Payment and credit decisions now act before anyone reviews the data.",
+      "body": [
+        "For years, data problems in a bank showed up in reconciliation. Finance and risk disagreed on a number, and a team traced it by hand before the reporting deadline.",
+        "Instant payments, automated credit decisions and AI agents in operations now act on data within seconds. A stale sanctions list or a broken counterparty mapping becomes a released payment or a misstated exposure.",
+        "Supervisors already expect banks to show where risk figures come from. BCBS 239 (Basel Committee) sets that expectation for risk data aggregation, and DORA (EU) adds requirements for the ICT systems that produce the data."
+      ]
+    },
+    "segments": [
+      {
+        "name": "Retail and commercial banking",
+        "body": "Credit decisioning, customer onboarding, KYC refresh and deposit products. Data comes from core banking, the loan origination system and the CRM, and much of it feeds regulatory returns."
+      },
+      {
+        "name": "Payments",
+        "body": "Instant payments, card issuing and acquiring, and scheme files. Fraud decisions happen in seconds on streaming data, so a lagging pipeline matters as much as the model."
+      },
+      {
+        "name": "Capital markets and treasury",
+        "body": "Trade, position and market data feed market risk, liquidity and regulatory trade reporting. Figures must reconcile between front office, risk and finance."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "BCBS 239 risk data aggregation and lineage",
+        "body": "We map each risk report figure to its source systems and put quality checks at each step. The bank can then show supervisors the lineage and the checks behind every figure.",
+        "whyNow": "The ECB published its Guide on effective risk data aggregation and risk reporting in May 2024, setting out its supervisory expectations in more detail.",
+        "standards": "BCBS 239 (Basel Committee, international), ECB Guide on effective risk data aggregation and risk reporting (euro area), OpenLineage"
+      },
+      {
+        "title": "Authorized push payment (APP) scam and fraud detection on instant payments",
+        "body": "We build streaming features and scoring for payment fraud. We also monitor the streams that feed them, so a lagging feature pipeline is caught before scores go stale.",
+        "whyNow": "The EU Instant Payments Regulation requires euro credit transfers to reach the payee within ten seconds, which leaves no batch window for screening.",
+        "standards": "Instant Payments Regulation (EU) 2024/886 (EU), PSR APP scam reimbursement rules (United Kingdom), PSD2 (EU), ISO 20022 (international)"
+      },
+      {
+        "title": "KYC refresh and AML alert triage with analyst sign-off",
+        "body": "We build agents that assemble customer due diligence evidence and draft alert dispositions. A named analyst approves each decision, and the approval is recorded.",
+        "whyNow": "The EU has created a new Anti-Money Laundering Authority (AMLA) and a single AML rulebook that applies from July 2027.",
+        "standards": "AMLR, Regulation (EU) 2024/1624 (EU), FATF Recommendations (international), Bank Secrecy Act (United States)"
+      },
+      {
+        "title": "Explainable credit decisioning and model risk documentation",
+        "body": "We build credit models with reason codes, monitoring and the development evidence a model validation team asks for.",
+        "whyNow": "The EU AI Act classifies AI that assesses the creditworthiness of individuals as high-risk, with data governance duties under Article 10.",
+        "standards": "EU AI Act Annex III and Article 10 (EU), SR 11-7 (Federal Reserve and OCC, United States), PRA SS1/23 (United Kingdom), ECOA and Regulation B adverse action notices (United States)"
+      },
+      {
+        "title": "COREP, FINREP and FR Y-9C return production",
+        "body": "We rebuild regulatory returns as tested pipelines with one definition per metric. Finance and risk then report from the same figures.",
+        "whyNow": "When finance and risk compute the same exposure in different ways, reconciliation work grows with every new return.",
+        "standards": "COREP and FINREP (EBA, EU), FR Y-9C (Federal Reserve, United States), XBRL"
+      },
+      {
+        "title": "DORA register of information and ICT incident data",
+        "body": "We build the register of ICT third-party arrangements and the incident records DORA requires. Data comes from contracts, asset inventories and incident tools, with completeness checks on each source.",
+        "whyNow": "DORA has applied since January 2025, and EU supervisors now collect the register of information from financial entities.",
+        "standards": "DORA, Regulation (EU) 2022/2554 (EU), ESAs implementing technical standards on the register of information (EU)"
+      }
+    ],
+    "help": [
+      {
+        "kind": "product",
+        "slug": "plexusqual",
+        "body": "Lets risk and finance pipelines ask whether a source table is trusted before they aggregate it. The risk data office gets a signed receipt for each clearance and evidence packs scoped to the reporting period."
+      },
+      {
+        "kind": "product",
+        "slug": "plexuspact",
+        "body": "Checks payment scheme files, correspondent bank feeds and market data deliveries against the contract that governs each one. The ledger and the risk engine receive a signed verdict before a bad row lands."
+      },
+      {
+        "kind": "product",
+        "slug": "nimblis",
+        "body": "Gives payments platform teams service-level objectives on the Kafka and Flink pipelines that feed fraud scoring. When lag breaches its objective, Nimblis opens an incident with the runbook attached."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusiq",
+        "body": "Defines exposure, risk-weighted assets and net interest margin once for finance, risk and AI assistants. Each answer shows the definition, the generated SQL and the lineage."
+      }
+    ],
+    "regulation": [
+      {
+        "name": "BCBS 239",
+        "jurisdiction": "Basel Committee on Banking Supervision (international, applied by national supervisors)",
+        "body": "Sets principles for how banks aggregate and report risk data, covering accuracy, completeness, timeliness and adaptability. Supervisors expect banks to show lineage and controls for the figures in risk reports."
+      },
+      {
+        "name": "Digital Operational Resilience Act (DORA)",
+        "jurisdiction": "EU",
+        "body": "Requires EU financial entities to manage ICT risk, report major ICT incidents and keep a register of ICT third-party arrangements. Data platforms and AI services that support important functions are in scope."
+      },
+      {
+        "name": "EU AI Act",
+        "jurisdiction": "EU",
+        "body": "Classifies AI used to assess the creditworthiness of individuals as high-risk. Article 10 requires training, validation and test data to meet data quality and governance criteria."
+      },
+      {
+        "name": "SR 11-7 model risk management guidance",
+        "jurisdiction": "United States (Federal Reserve and OCC)",
+        "body": "Expects development documentation, independent validation and ongoing monitoring for models used in decisions. Banks apply it to machine learning models as well as statistical ones."
+      }
+    ],
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A counterparty mapping error caught before the liquidity report.",
+      "moments": [
+        {
+          "when": "Month-end close",
+          "what": "A source system team changes its counterparty mapping. The change is correct for their system but splits one counterparty into two in the risk warehouse."
+        },
+        {
+          "when": "Before aggregation",
+          "what": "The liquidity reporting pipeline asks PlexusQual about the counterparty table. A uniqueness rule fails, the verdict is untrusted, and the pipeline stops."
+        },
+        {
+          "when": "Same morning",
+          "what": "The risk data office opens the incident and sees the offending rows. A data engineer fixes the mapping, and the data owner reviews and approves the change."
+        },
+        {
+          "when": "Before submission",
+          "what": "The pipeline reruns on a trusted table. The signed receipt goes into the evidence pack for the reporting period."
+        }
+      ],
+      "close": "The reported figure traces to checked data and to the person who approved the fix."
+    },
+    "faqs": [
+      {
+        "q": "Can this run inside our own data centers or cloud tenancy?",
+        "a": "Yes. PlexusQual is self-hosted only, supports air-gapped installation and makes no call home. Nimblis places one small agent in your environment that makes outbound HTTPS connections only and keeps secrets as references in your vault."
+      },
+      {
+        "q": "Will your models pass our model risk management review?",
+        "a": "We build for that review: development documentation, evaluation baselines, monitoring and decision logs, agreed with your second line at the start. Your validation team makes the decision, and we do not claim approval in advance."
+      },
+      {
+        "q": "How do you help with DORA?",
+        "a": "We build the data behind it: the register of ICT third-party arrangements, incident records and the lineage of critical data flows. Your compliance and legal teams decide how the bank meets each requirement."
+      },
+      {
+        "q": "Where do banks usually start?",
+        "a": "With one regulatory report or one payment stream. The 3-week architecture and AI review produces a risk register and a sequenced plan. The 6 to 10 week pilot takes one use case to production, with exit terms agreed first."
+      }
+    ],
+    "solutions": [
+      "data-analytics",
+      "agentic-ai",
+      "ai"
+    ]
+  },
+  {
+    "slug": "insurance",
+    "name": "Insurance",
+    "headline": "Price, reserve and settle on data you can defend.",
+    "intro": "Dataplexor builds the data foundations and governed AI that carriers use in underwriting, claims and actuarial work, so every rate, reserve and claim payment traces to checked data.",
+    "shift": {
+      "heading": "Underwriting and claims decisions now start in software.",
+      "body": [
+        "Insurers once checked data at the end. Actuaries reconciled extracts before reserving, and underwriters questioned a broker's schedule by phone.",
+        "Today, triage models rank submissions, rating engines reprice renewals and claims systems pay simple claims without an adjuster. A bad exposure file or a duplicated claims feed now changes a price or a payment.",
+        "Regulators are looking at the same point. The EU AI Act (EU) treats AI used for risk assessment and pricing in life and health insurance as high-risk. US states that adopt the NAIC model bulletin expect insurers to govern the data behind AI decisions."
+      ]
+    },
+    "segments": [
+      {
+        "name": "Property and casualty",
+        "body": "Commercial and personal lines carriers work from broker submissions, statements of values, loss runs and catastrophe exposure. Claims volume and speed drive most automation."
+      },
+      {
+        "name": "Life, annuity and health",
+        "body": "Carriers manage long-duration contracts with mortality, morbidity and lapse assumptions. Actuarial models and IFRS 17 or US GAAP reporting depend on policy data that may span decades of systems."
+      },
+      {
+        "name": "Specialty, MGAs and reinsurance",
+        "body": "Delegated authority business arrives as premium and claims bordereaux from coverholders and managing general agents (MGAs). Reinsurers price treaties from the exposure data that cedents submit."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Submission ingestion and appetite triage",
+        "body": "We extract broker submissions, statements of values and loss runs into structured data. The system ranks each risk against appetite for an underwriter to review.",
+        "whyNow": "Triage now decides which risks reach an underwriter first, so extraction errors change what gets quoted.",
+        "standards": "ACORD forms and data standards (international), statements of values, loss runs"
+      },
+      {
+        "title": "Delegated authority bordereaux validation",
+        "body": "We check premium and claims bordereaux from coverholders and MGAs against an agreed contract on arrival. Each file receives a verdict before it enters the ledger.",
+        "whyNow": "Delegated business increases the share of data that arrives from partners in formats the carrier does not control.",
+        "standards": "Lloyd's Coverholder Reporting Standards (Lloyd's, United Kingdom), ACORD (international)"
+      },
+      {
+        "title": "Claims straight-through processing with adjuster referral",
+        "body": "We build claims intake that pays simple claims within set limits and refers the rest to adjusters with the evidence assembled. Each automated payment is recorded against the rule that allowed it.",
+        "whyNow": "Once a claim is paid automatically, the quality of the first notice of loss (FNOL) data decides whether the payment was right.",
+        "standards": "Unfair claims settlement practices laws (US states), FCA Consumer Duty (United Kingdom), FNOL data"
+      },
+      {
+        "title": "Rating model governance and unfair discrimination testing",
+        "body": "We build pricing data pipelines with documented features, monitoring and tests for proxy discrimination. The pricing committee approves each change with that evidence in front of it.",
+        "whyNow": "Colorado SB21-169 requires life insurers that use external consumer data to govern and test it for unfair discrimination.",
+        "standards": "EU AI Act Annex III (EU, life and health insurance), Colorado SB21-169 (Colorado, United States), NAIC Model Bulletin on AI (US states that adopt it), FCA general insurance pricing practices rules (United Kingdom)"
+      },
+      {
+        "title": "IFRS 17 and Solvency II data lineage",
+        "body": "We build the actuarial and finance data flows for contract groups, cash flows and solvency returns, with checks at each step. Actuaries start from data they do not need to reconcile.",
+        "whyNow": "IFRS 17 joins actuarial and accounting data at the level of contract groups and cohorts, which many legacy systems did not record.",
+        "standards": "IFRS 17 (IASB, adopted by jurisdiction), Solvency II (EU), Solvency UK (United Kingdom), EIOPA quantitative reporting templates (EU)"
+      },
+      {
+        "title": "Catastrophe exposure data quality",
+        "body": "We check location, construction and occupancy data before it feeds catastrophe models. Accumulation figures then reflect the book as written.",
+        "whyNow": "Reinsurers price treaties from the exposure data cedents submit, so missing geocodes or construction codes affect the reinsurance program.",
+        "standards": "Open Exposure Data (OED, Oasis LMF), catastrophe model exposure formats"
+      }
+    ],
+    "help": [
+      {
+        "kind": "product",
+        "slug": "plexuspact",
+        "body": "Checks bordereaux from coverholders and MGAs, broker submissions and third-party data deliveries against the contract that governs each one. The delegated authority team receives a signed verdict before a bad row reaches the ledger."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusqual",
+        "body": "Lets reserving, pricing and claims jobs ask whether exposure, policy and claims tables are trusted before they read them. Evidence packs scoped to a reporting period support the actuarial function and auditors."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusiq",
+        "body": "Defines loss ratio, combined ratio and written premium once for underwriting, actuarial and finance teams. Forecasts and anomaly alerts publish into the same layer."
+      },
+      {
+        "kind": "product",
+        "slug": "plexuscore",
+        "body": "Lets actuarial and data engineers describe a model or pipeline in plain language. The agent writes the SQL or dbt, rehearses each write on a sandbox copy and publishes only after an approver signs off."
+      }
+    ],
+    "regulation": [
+      {
+        "name": "EU AI Act",
+        "jurisdiction": "EU",
+        "body": "AI systems for risk assessment and pricing of individuals in life and health insurance are high-risk. Providers must meet the data governance requirements of Article 10, and deployers must keep human oversight."
+      },
+      {
+        "name": "Solvency II",
+        "jurisdiction": "EU (Solvency UK in the United Kingdom)",
+        "body": "Requires insurers to show that data used for technical provisions is appropriate, complete and accurate. Data quality is a documented control that the actuarial function reviews."
+      },
+      {
+        "name": "NAIC Model Bulletin on the Use of AI Systems by Insurers",
+        "jurisdiction": "United States (states that adopt it)",
+        "body": "Expects insurers to keep a written program for governing AI systems, including data practices and oversight of third-party models and data. Each state adopts it separately."
+      },
+      {
+        "name": "IFRS 17",
+        "jurisdiction": "IASB (international, adopted by jurisdiction)",
+        "body": "Measures insurance contracts by groups and annual cohorts. Actuarial and finance data must reconcile at that level, with a clear trail from policy to disclosure."
+      }
+    ],
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A coverholder bordereau that would have misstated premium.",
+      "moments": [
+        {
+          "when": "Month-end",
+          "what": "A coverholder sends its premium bordereau with a changed column order. The premium and tax columns are now swapped."
+        },
+        {
+          "when": "On arrival",
+          "what": "PlexusPact checks the file against its contract, finds that the columns no longer match, and returns a failing verdict. The file does not land."
+        },
+        {
+          "when": "Same day",
+          "what": "The delegated authority team sends the finding to the coverholder, who resubmits a corrected file."
+        },
+        {
+          "when": "On resubmission",
+          "what": "The corrected file passes. Finance books premium from it, and the verdict is kept with the period's records."
+        }
+      ],
+      "close": "The ledger never held the wrong premium, so nobody had to reverse it later."
+    },
+    "faqs": [
+      {
+        "q": "Do you work with Guidewire, Duck Creek or our own policy administration system?",
+        "a": "We work with the data these systems produce once it is in your data platform. Specific extracts and connectors depend on your version and hosting, so we confirm them in a walkthrough."
+      },
+      {
+        "q": "Can AI triage stay within our underwriting authority rules?",
+        "a": "Yes. Triage ranks and drafts, and it does not bind cover. Underwriters keep their authority, and each recommendation shows the data and the appetite rule behind it."
+      },
+      {
+        "q": "How do you test pricing models for unfair discrimination?",
+        "a": "We build the tests into the pricing pipeline, using the methods your jurisdiction expects, such as Colorado's rules for life insurers. Your actuaries and counsel set the thresholds and approve the results."
+      }
+    ],
+    "solutions": [
+      "ai",
+      "data-analytics",
+      "agentic-ai"
+    ]
+  },
+  {
+    "slug": "healthcare",
+    "name": "Healthcare & Life Sciences",
+    "headline": "Check clinical data and protocols before decisions depend on them.",
+    "intro": "Dataplexor builds clinical data foundations, governed AI and protocol checks for providers, payers and life sciences sponsors, so each finding, measure and automated step can be traced and reviewed.",
+    "shift": {
+      "heading": "Clinical and trial decisions now draw on data that software prepares.",
+      "body": [
+        "Health data used to reach a decision through people. A clinician read the chart, a coder reviewed the claim, and a medical writer checked the protocol line by line.",
+        "Now models prioritize worklists, agents assemble prior authorization requests, and study build teams generate EDC configurations from protocol text. An inconsistency in the source data or the protocol travels into the system that acts on it.",
+        "Rules differ by country, so this page names the jurisdiction of each one. HIPAA applies in the United States, GDPR and the European Health Data Space in the EU, and ICH guidelines in the regions that adopt them."
+      ]
+    },
+    "evidence": [
+      {
+        "text": "“83% of healthcare executives are piloting gen AI in pre-production environments, but fewer than 10% are investing in the infrastructure necessary for enterprise-wide deployment.”",
+        "source": "Accenture, Health industry page (accenture.com, read December 2026)",
+        "url": "https://www.accenture.com/us-en/industries/health"
+      }
+    ],
+    "segments": [
+      {
+        "name": "Life sciences sponsors and CROs",
+        "body": "Clinical operations, medical writing and clinical data management teams turn protocols into study builds and submission datasets. They work to ICH guidelines and CDISC standards, and real-world evidence teams work with OMOP data."
+      },
+      {
+        "name": "Providers",
+        "body": "Hospitals and health systems run on EHR data, clinical documentation, capacity and quality measures. In many countries they are public or national systems with their own data rules, such as the NHS in England."
+      },
+      {
+        "name": "Payers and health plans",
+        "body": "In the United States, health plans run claims, prior authorization and risk adjustment under CMS rules. In countries with statutory or national insurance, public payers do this work under national law."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Protocol consistency review before study build",
+        "body": "Caro checks a protocol against itself, for example arm totals against sample size and the visit schedule against observed activities. A named reviewer records a decision on each finding.",
+        "whyNow": "ICH M11 defines a common structured protocol template, which makes protocol content something software can check reliably.",
+        "standards": "ICH M11 (ICH regions), ICH E6(R3) good clinical practice (ICH regions), CDISC USDM 4.0"
+      },
+      {
+        "title": "USDM study design, SDTM trial design datasets and EDC build files",
+        "body": "We turn the reviewed study design into CDISC USDM, SDTM trial design datasets and EDC build files. Data management starts from the protocol instead of re-keying it.",
+        "whyNow": "Each manual re-entry of a protocol into an EDC build is a point where the schedule of activities can drift from the approved design.",
+        "standards": "CDISC USDM 4.0, CDISC SDTM (required for submissions to the FDA, United States, and the PMDA, Japan), CDISC ODM 1.3.2"
+      },
+      {
+        "title": "OMOP real-world evidence data foundation",
+        "body": "We map EHR, claims and registry data to the OMOP Common Data Model with quality checks at each load. Real-world evidence (RWE) studies start from data the team can describe and defend.",
+        "whyNow": "The EMA's DARWIN EU network uses the OMOP Common Data Model, and the FDA has published guidance on real-world evidence.",
+        "standards": "OMOP CDM (OHDSI), DARWIN EU (EMA, EU), FDA real-world evidence guidance (United States), GDPR Article 9 (EU)"
+      },
+      {
+        "title": "FHIR-based clinical data platforms",
+        "body": "We bring EHR data through HL7 FHIR interfaces into a governed platform with consent, pseudonymization and access by purpose.",
+        "whyNow": "The European Health Data Space Regulation (EU) and the Cures Act information blocking rules (United States) both push providers toward standard, accessible health data.",
+        "standards": "HL7 FHIR R4 (international), EHDS Regulation (EU) 2025/327 (EU), ONC Cures Act Final Rule (United States), HIPAA (United States)"
+      },
+      {
+        "title": "Prior authorization automation (United States)",
+        "body": "We build agents that assemble clinical evidence for prior authorization requests and track payer responses. A clinician or nurse reviewer approves each submission.",
+        "whyNow": "The CMS Interoperability and Prior Authorization Final Rule requires impacted US payers to meet decision timeframes and support prior authorization APIs.",
+        "standards": "CMS-0057-F (United States), HL7 Da Vinci prior authorization implementation guides, HIPAA (United States)"
+      },
+      {
+        "title": "Quality and capacity measures with one definition",
+        "body": "We define measures such as readmissions, length of stay and bed occupancy once. Clinical, finance and operations teams then report the same figures.",
+        "whyNow": "Quality and capacity measures now feed automated alerts, so two definitions of the same measure produce two different actions.",
+        "standards": "HEDIS (NCQA, United States), NHS Data Model and Dictionary (England), national quality registers (by country)"
+      }
+    ],
+    "help": [
+      {
+        "kind": "product",
+        "slug": "caro",
+        "body": "Gives clinical operations, medical writing and clinical data management ten deterministic consistency checks on a protocol, with each finding tied to its source passage. A named reviewer signs each decision, and Caro never edits the protocol."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusqual",
+        "body": "Lets RWE, quality reporting and AI pipelines ask whether a clinical or claims table is trusted before they read it. Checks run as SQL inside your systems, and only aggregates and up to ten offending rows come back."
+      },
+      {
+        "kind": "product",
+        "slug": "plexuspact",
+        "body": "Checks site, laboratory, CRO and data vendor transfers against the contract that governs each one. Clinical data management receives a signed verdict before a single bad row lands."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusiq",
+        "body": "Defines readmission, length of stay and occupancy once for clinical, finance and operations leaders. Each answer shows the definition, the generated SQL and the lineage."
+      }
+    ],
+    "regulation": [
+      {
+        "name": "HIPAA Privacy and Security Rules",
+        "jurisdiction": "United States",
+        "body": "Set rules for protected health information held by covered entities and their business associates. Analytics and AI systems that handle it need access controls, audit logs and a business associate agreement with each vendor involved."
+      },
+      {
+        "name": "GDPR Article 9",
+        "jurisdiction": "EU (UK GDPR in the United Kingdom)",
+        "body": "Treats health data as a special category that needs a specific legal condition for processing. Secondary use for research or AI training needs a documented basis, data minimization and usually pseudonymization."
+      },
+      {
+        "name": "European Health Data Space Regulation",
+        "jurisdiction": "EU",
+        "body": "Gives patients rights over their electronic health data and creates a framework for secondary use through health data access bodies. Its requirements phase in over several years."
+      },
+      {
+        "name": "ICH E6(R3) and ICH M11",
+        "jurisdiction": "ICH member regions, including the EU, the United States and Japan",
+        "body": "E6(R3) sets good clinical practice, including expectations for data integrity and computerized systems. M11 defines a structured protocol template that sponsors can author and exchange electronically."
+      }
+    ],
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A protocol contradiction found before the EDC build.",
+      "moments": [
+        {
+          "when": "Final protocol draft",
+          "what": "Medical writing sends the protocol for review. An amendment changed the sample size, but the arm totals were not updated."
+        },
+        {
+          "when": "Caro review",
+          "what": "Caro reports \"Arm enrolment sums to 100, protocol declares 120\" and links both source passages."
+        },
+        {
+          "when": "Same week",
+          "what": "The head of clinical data management records the decision \"acted\" with a written rationale and re-enters a password to sign it."
+        },
+        {
+          "when": "Study build",
+          "what": "Medical writing corrects the protocol. The USDM study design and EDC build files are exported from the corrected version."
+        }
+      ],
+      "close": "Sites receive a protocol whose arm totals and sample size agree, and the audit log shows who decided and why."
+    },
+    "faqs": [
+      {
+        "q": "Which parts of this page apply only in the United States?",
+        "a": "HIPAA, the CMS prior authorization rule, the Cures Act rules and HEDIS are US-specific. In the EU we work under GDPR and the European Health Data Space Regulation. National rules, such as those for NHS data in England, apply in addition."
+      },
+      {
+        "q": "Is Caro validated for 21 CFR Part 11?",
+        "a": "No. Caro is advisory software for protocol review. It is not validated for 21 CFR Part 11 (United States) use, makes no claim of USDM or ICH M11 conformance, and does not give medical, statistical or regulatory advice."
+      },
+      {
+        "q": "Does patient data leave our environment?",
+        "a": "PlexusQual is self-hosted and runs its checks as SQL inside your systems, returning only aggregates and up to ten offending rows. For consulting work, we design deployments inside your compliance boundary and agree data handling before work starts."
+      },
+      {
+        "q": "Do you work with sponsors directly or through CROs?",
+        "a": "Both. Sponsor clinical operations and data management teams use Caro directly, and CROs can run it on the studies they manage for sponsors."
+      }
+    ],
+    "solutions": [
+      "data-analytics",
+      "ai",
+      "agentic-ai"
+    ]
+  },
+  {
+    "slug": "manufacturing",
+    "name": "Manufacturing & Supply Chain",
+    "headline": "Find the yield loss in hours, not at month-end.",
+    "intro": "Dataplexor connects machine, MES and ERP data into one checked foundation, so OEE, quality and supply plans rest on figures that plant and planning teams agree on.",
+    "shift": {
+      "heading": "Plant data now drives schedules and orders without a person in between.",
+      "body": [
+        "Plants used to review yesterday's performance in a morning meeting. If a sensor tag was mislabeled, someone noticed the odd chart and fixed it later.",
+        "Now scheduling tools, maintenance planners and supply planning engines read MES and historian data directly and create work orders and purchase orders. A tag mapped to the wrong line, or a unit of measure changed in a supplier file, becomes a wrong order.",
+        "Rules on product data are also expanding. The Batteries Regulation (EU) introduces a battery passport, and the Ecodesign for Sustainable Products Regulation (EU) sets digital product passports for more product groups."
+      ]
+    },
+    "segments": [
+      {
+        "name": "Discrete manufacturing",
+        "body": "Automotive, industrial equipment and electronics plants track bills of materials, serial genealogy and supplier part quality. Questions run from one serial number back to every lot and station it passed."
+      },
+      {
+        "name": "Process manufacturing",
+        "body": "Chemicals, food and pharmaceutical plants run recipes and batches on continuous process data. Batch records, lab results and process parameters must line up, and in regulated plants they fall under data integrity rules."
+      },
+      {
+        "name": "Supply chain and logistics",
+        "body": "Planning teams run sales and operations planning on demand history, supplier lead times and EDI messages from many partners. Most of that data arrives from outside the company."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "OEE and downtime reporting from MES and historian data",
+        "body": "We model overall equipment effectiveness (OEE), downtime reasons and scrap from MES and historian data. Each plant metric has one definition, and tag mappings are checked against the asset register.",
+        "whyNow": "When OEE feeds automated scheduling, a mislabeled downtime reason changes the next shift's plan as well as the report.",
+        "standards": "ISA-95 (IEC 62264, international), OPC UA (IEC 62541, international), MQTT"
+      },
+      {
+        "title": "Predictive maintenance on vibration and process data",
+        "body": "We build failure-signal models on vibration, temperature and process data. The models propose maintenance work orders that a planner approves.",
+        "whyNow": "Once a model proposes work orders, a false signal books a technician, so sensor data quality matters as much as the model.",
+        "standards": "ISO 13374 condition monitoring (international), ISO 55000 asset management (international), CMMS work order data"
+      },
+      {
+        "title": "Batch genealogy and yield root cause",
+        "body": "We join batch records, process parameters and lab results. Engineers can trace a yield drop to the batch, step and material lot behind it.",
+        "whyNow": "In regulated plants, the same lineage that finds a root cause also supports data integrity reviews of electronic batch records.",
+        "standards": "ISA-88 (IEC 61512, international), 21 CFR Parts 11 and 211 (United States, pharmaceutical), EU GMP Annex 11 (EU)"
+      },
+      {
+        "title": "Supplier EDI and item master data contracts",
+        "body": "We put a contract on every supplier feed, from advance ship notices to item master updates. Files that break the contract are rejected before they reach MRP.",
+        "whyNow": "Each supplier added for resilience adds a data feed in its own format that planning must validate.",
+        "standards": "ANSI X12 856 and 830 (North America), UN/EDIFACT DESADV and DELFOR (international), GS1 GTIN (global)"
+      },
+      {
+        "title": "Battery and digital product passport data",
+        "body": "We assemble material, supplier and production data into the records a battery or digital product passport needs, with lineage to each source.",
+        "whyNow": "The battery passport applies to EV, light means of transport and industrial batteries from February 2027.",
+        "standards": "Batteries Regulation (EU) 2023/1542 (EU), ESPR, Regulation (EU) 2024/1781 (EU), REACH (EU)"
+      },
+      {
+        "title": "Sales and operations planning on one set of numbers",
+        "body": "We define demand, supply, inventory and capacity measures once. Sales and operations planning (S&OP) meetings then compare scenarios built on the same figures.",
+        "whyNow": "Planning tools now generate scenarios automatically, and each scenario depends on the definitions it starts from.",
+        "standards": "ERP and MRP data, demand history, supplier lead times"
+      }
+    ],
+    "help": [
+      {
+        "kind": "product",
+        "slug": "plexusqual",
+        "body": "Lets scheduling and planning jobs ask whether production, quality and ERP tables in your warehouse or lakehouse are trusted before they read them. Checks run inside your systems and connections are read-only."
+      },
+      {
+        "kind": "product",
+        "slug": "plexuspact",
+        "body": "Checks supplier ship notices, forecasts and item master files against the contract that governs each one. Procurement and planning receive a signed verdict before a bad row lands in MRP."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusiq",
+        "body": "Defines OEE, first-pass yield and on-time in full once for plant managers, planners and finance. Downtime anomaly alerts and forecasts publish into the same layer."
+      },
+      {
+        "kind": "product",
+        "slug": "plexuscore",
+        "body": "Lets data engineers describe a plant data model or pipeline in plain language. The agent writes the SQL or dbt, rehearses each write on a sandbox copy and publishes only after approval."
+      }
+    ],
+    "regulation": [
+      {
+        "name": "Batteries Regulation (EU) 2023/1542",
+        "jurisdiction": "EU",
+        "body": "Requires a digital battery passport for EV, light means of transport and industrial batteries above 2 kWh. The passport holds data on composition, carbon footprint and supply chain due diligence."
+      },
+      {
+        "name": "Ecodesign for Sustainable Products Regulation (ESPR)",
+        "jurisdiction": "EU",
+        "body": "Sets ecodesign requirements and digital product passports for product groups defined in later delegated acts. Manufacturers will need product data they can trace to its source."
+      },
+      {
+        "name": "NIS2 Directive",
+        "jurisdiction": "EU",
+        "body": "Brings many manufacturers of machinery, vehicles, electronics and medical devices into scope for cybersecurity risk management and incident reporting. Plant data systems are part of that scope."
+      },
+      {
+        "name": "21 CFR Part 11 and EU GMP Annex 11",
+        "jurisdiction": "United States and EU (pharmaceutical manufacturing)",
+        "body": "Require electronic records and signatures to be trustworthy, attributable and audited. Data pipelines that support batch release fall within data integrity reviews."
+      }
+    ],
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A remapped sensor tag caught before the schedule changed.",
+      "moments": [
+        {
+          "when": "Night shift",
+          "what": "A controls engineer replaces a PLC on a packaging line, and the tag names change. The historian keeps recording, but downtime is now booked to the wrong line."
+        },
+        {
+          "when": "Before the morning plan",
+          "what": "The scheduling job asks PlexusQual about the OEE table. A rule that checks tags against the asset register fails, the verdict is untrusted, and the job keeps the previous plan."
+        },
+        {
+          "when": "Morning",
+          "what": "A data engineer updates the tag mapping in PlexusCore. The rehearsal on a sandbox copy shows the rows the change will rewrite, and the plant's data owner approves it."
+        },
+        {
+          "when": "Same day",
+          "what": "The table returns trusted and the schedule runs. The run manifest records what was read, written and checked."
+        }
+      ],
+      "close": "The next shift was planned on the right line's downtime, and the record shows who approved the correction."
+    },
+    "faqs": [
+      {
+        "q": "Our OT data sits in historians and MES. Do we have to move all of it?",
+        "a": "No. We bring the data a use case needs into your data platform and leave control systems as they are. PlexusQual connects read-only and runs its checks where the data lives."
+      },
+      {
+        "q": "Will this touch our control network?",
+        "a": "Our work stays on the IT side, using data that has already left the control layer through your existing gateways. We follow the zones and conduits your OT security team defines under IEC 62443 (international)."
+      },
+      {
+        "q": "Where should a plant start?",
+        "a": "With one line and one metric that drives decisions, usually OEE or first-pass yield. The 6 to 10 week proof-to-production pilot takes that use case to production with a runbook, skills transfer and agreed exit terms."
+      }
+    ],
+    "solutions": [
+      "data-analytics",
+      "ai",
+      "app-building"
+    ]
+  },
+  {
+    "slug": "telecom-media",
+    "name": "Telecom & Media",
+    "headline": "Catch stalled streams before they reach the bill.",
+    "intro": "Dataplexor builds streaming data foundations and governed AI for operators and media companies, so usage records, network telemetry and audience data are checked before billing, provisioning or recommendations act on them.",
+    "shift": {
+      "heading": "Networks and streaming services now act on data in seconds.",
+      "body": [
+        "Operators once found data problems at the bill run or in a weekly churn report. Revenue assurance reconciled the gap after the fact.",
+        "Today, event streams drive real-time charging, automated network operations, retention offers and content recommendations. A stalled consumer or a malformed usage record can under-bill customers, trigger the wrong offer or hide a fault.",
+        "Regulators expect more as well. The European Electronic Communications Code (EU) and NIS2 (EU) set security and incident duties for providers. GDPR (EU) and the ePrivacy Directive (EU) restrict how traffic and location data are used."
+      ]
+    },
+    "segments": [
+      {
+        "name": "Mobile and fixed operators",
+        "body": "Operators run on usage records, OSS and BSS data and network telemetry. Charging, provisioning and network automation all read streams in near real time."
+      },
+      {
+        "name": "Media and streaming",
+        "body": "Broadcasters and streaming services work with playback events, content rights and advertising data. Ad-supported tiers tie revenue to impressions and audience definitions."
+      },
+      {
+        "name": "Wholesale, roaming and enterprise",
+        "body": "Wholesale and B2B teams settle roaming and interconnect with partner carriers and report against enterprise service-level agreements. Much of their data arrives as partner files."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Usage mediation and revenue assurance",
+        "body": "We validate call detail records (CDRs) and usage events from mediation to rating. Checks on completeness and duplicates run before the bill run.",
+        "whyNow": "With real-time charging, a dropped usage record is lost at the moment of use, before any month-end reconciliation can find it.",
+        "standards": "3GPP charging specifications, TS 32.240 series (international), TM Forum revenue assurance practices (industry)"
+      },
+      {
+        "title": "Roaming and interconnect settlement data",
+        "body": "We check TAP and interconnect files from partner carriers against agreed contracts on arrival. Disputes then start from validated records.",
+        "whyNow": "Partner files arrive from many carriers in versions the operator does not control.",
+        "standards": "GSMA TAP3 and RAP (international), Roaming Regulation (EU) 2022/612 (EU)"
+      },
+      {
+        "title": "Service-level objectives for network telemetry pipelines",
+        "body": "We set service-level objectives on the Kafka and Flink pipelines that carry network telemetry to assurance and automation systems. Lag and freshness are tracked per consumer.",
+        "whyNow": "Closed-loop network automation acts on telemetry directly, so stale telemetry turns into a wrong configuration change.",
+        "standards": "TM Forum Autonomous Networks framework (industry), OpenTelemetry, Prometheus and OpenMetrics, NIS2 (EU)"
+      },
+      {
+        "title": "Churn propensity and next-best-action on governed metrics",
+        "body": "We build churn and next-best-action models on one definition of churn, average revenue per user (ARPU) and tenure. Scores publish into the same metrics layer that care and marketing use.",
+        "whyNow": "When retention offers go out automatically, the definition of an at-risk subscriber decides who receives a discount.",
+        "standards": "GDPR (EU), ePrivacy Directive (EU), CPNI rules (FCC, United States)"
+      },
+      {
+        "title": "Audience measurement and content performance",
+        "body": "We join playback, advertising and rights data into audience tables with one definition of a view, a session and a completion. The tables are checked before they reach ad sales or content teams.",
+        "whyNow": "Ad-supported streaming tiers tie revenue to impressions and audiences that advertisers can question.",
+        "standards": "IAB Tech Lab VAST (industry), GDPR (EU), CCPA as amended by CPRA (California, United States), Video Privacy Protection Act (United States)"
+      },
+      {
+        "title": "SIM swap and port-out fraud signals",
+        "body": "We stream SIM change, port-out and account events into fraud features for the operator's fraud team and for partners through network APIs. Consent and purpose are recorded with each feature.",
+        "whyNow": "The FCC adopted rules in 2023 requiring US wireless carriers to authenticate customers before SIM changes and port-outs.",
+        "standards": "FCC SIM swap and port-out rules (United States), GSMA Open Gateway and CAMARA SIM Swap API (industry), GDPR (EU)"
+      }
+    ],
+    "help": [
+      {
+        "kind": "product",
+        "slug": "nimblis",
+        "body": "Gives platform and network data teams service-level objectives on consumer lag across Kafka, Redpanda and Flink. When a usage or telemetry consumer falls behind, Nimblis opens an incident in Slack or Microsoft Teams with the runbook attached."
+      },
+      {
+        "kind": "product",
+        "slug": "plexuspact",
+        "body": "Checks roaming, interconnect and content partner files against the contract that governs each one. Revenue assurance receives a signed verdict before a bad row reaches rating or settlement."
+      },
+      {
+        "kind": "product",
+        "slug": "plexusiq",
+        "body": "Defines churn, ARPU and engagement once for marketing, care and finance. Churn propensity scores and anomaly alerts publish into the same layer."
+      },
+      {
+        "kind": "product",
+        "slug": "semora",
+        "body": "Lets analysts on Databricks ask questions such as weekly churn by region in plain language. Each answer resolves to the definitions the company has agreed."
+      }
+    ],
+    "regulation": [
+      {
+        "name": "European Electronic Communications Code (Directive (EU) 2018/1972)",
+        "jurisdiction": "EU",
+        "body": "Sets rules for electronic communications providers, including the security of networks and services and contract transparency. National regulators enforce it."
+      },
+      {
+        "name": "NIS2 Directive",
+        "jurisdiction": "EU",
+        "body": "Treats providers of public electronic communications networks and services as essential or important entities. They must manage cybersecurity risk, including in data systems, and report significant incidents."
+      },
+      {
+        "name": "ePrivacy Directive",
+        "jurisdiction": "EU",
+        "body": "Allows traffic and location data to be used for value-added services or marketing only with consent or once anonymized. Models trained on network data need that basis recorded."
+      },
+      {
+        "name": "CPNI rules",
+        "jurisdiction": "United States (FCC)",
+        "body": "Restrict how carriers use and disclose customer proprietary network information, including call detail. Many marketing uses require customer approval."
+      }
+    ],
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A stalled usage consumer found before the bill run.",
+      "moments": [
+        {
+          "when": "Late evening",
+          "what": "After a deployment, the consumer that writes rated usage events to the billing store stops committing offsets. Consumer-group lag starts to rise."
+        },
+        {
+          "when": "When lag passes its objective",
+          "what": "Nimblis opens an incident, posts it to the revenue assurance and platform channels, and attaches the Kafka lag runbook."
+        },
+        {
+          "when": "Same night",
+          "what": "The on-call engineer rolls back the deployment. The consumer resumes and works through the backlog, and each step is recorded on the incident timeline."
+        },
+        {
+          "when": "Before the bill run",
+          "what": "Revenue assurance reviews the incident record and confirms that usage for the period is complete."
+        }
+      ],
+      "close": "Customers are billed for the usage they had, and the record shows why the bill run went ahead."
+    },
+    "faqs": [
+      {
+        "q": "Does Nimblis need inbound access to our network?",
+        "a": "No. The Nimblis agent makes outbound HTTPS connections only, accepts none and has no command channel. It runs as non-root on a read-only filesystem, and secrets stay in your environment as references."
+      },
+      {
+        "q": "Can a managed service provider operate this for us?",
+        "a": "Yes. Each customer grants its provider time-bounded access to its own workspace. Every change, including denied and failed ones, is recorded in an append-only audit log."
+      },
+      {
+        "q": "How do you use network and viewing data within privacy rules?",
+        "a": "We record the purpose and legal basis with each dataset and keep lineage to the source, so you can show which data fed a model. Your privacy team sets the policy for each market."
+      }
+    ],
+    "solutions": [
+      "data-analytics",
+      "ai",
+      "agentic-ai"
+    ]
+  }
+]

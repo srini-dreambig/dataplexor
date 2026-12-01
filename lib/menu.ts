@@ -1,6 +1,6 @@
 import { NAV } from "@/lib/site";
-import type { Post } from "@/lib/content";
-import type { Product } from "@/lib/site";
+import type { CareersContent, Industry, Product, Solution } from "@/lib/site";
+import type { SectionsContent } from "@/lib/sitecontent";
 
 export type MenuLink = {
   label: string;
@@ -34,22 +34,6 @@ export type Menu = {
   focus?: MenuFocus;
 };
 
-function postFocus(post: Post | undefined): MenuFocus | undefined {
-  if (!post) return undefined;
-  const d = new Date(post.date + "T00:00:00");
-  return {
-    kicker: post.category,
-    title: post.title,
-    meta: d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
-    href: `/insights/${post.slug}`,
-    cta: "Read the article",
-    plate: {
-      big: `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}`,
-      small: `Insights ${d.getFullYear()}`,
-    },
-  };
-}
-
 function productFocus(product: Product | undefined): MenuFocus | undefined {
   if (!product) return undefined;
   return {
@@ -57,8 +41,68 @@ function productFocus(product: Product | undefined): MenuFocus | undefined {
     title: product.headline,
     href: `/products/${product.slug}`,
     cta: `Explore ${product.name}`,
-    plate: { big: product.name, small: "Product" },
+    plate: { big: product.name, small: "Featured product" },
     mark: product.slug,
+  };
+}
+
+function solutionFocus(solution: Solution | undefined): MenuFocus | undefined {
+  if (!solution) return undefined;
+  return {
+    kicker: "Featured solution",
+    title: solution.headline,
+    href: `/solutions/${solution.slug}`,
+    cta: `Explore ${solution.name}`,
+    plate: { big: solution.name, small: "Solution" },
+  };
+}
+
+function industryFocus(industry: Industry | undefined): MenuFocus | undefined {
+  if (!industry) return undefined;
+  return {
+    kicker: "Featured industry",
+    title: industry.headline,
+    href: `/industries/${industry.slug}`,
+    cta: `Explore ${industry.name.split(" & ")[0].toLowerCase()}`,
+    plate: { big: industry.name, small: "Industry" },
+  };
+}
+
+function offerFocus(offer: SectionsContent["entryOffers"][number] | undefined): MenuFocus | undefined {
+  if (!offer) return undefined;
+  const [length, ...terms] = offer.duration.split("·").map((part) => part.trim());
+  return {
+    kicker: terms.join(" · ") || "A way to start",
+    title: offer.name,
+    href: "/services#engage",
+    cta: "See the ways to start",
+    plate: { big: length, small: "A way to start" },
+  };
+}
+
+function aboutFocus(): MenuFocus {
+  return {
+    kicker: "About us",
+    title: "A data and AI firm run by the people who do the work.",
+    href: "/company/about",
+    cta: "Read about us",
+    plate: { big: "Dataplexor", small: "Company" },
+  };
+}
+
+function careersFocus(careers: CareersContent | undefined): MenuFocus | undefined {
+  if (!careers) return undefined;
+  const count = careers.openings.length;
+  return {
+    kicker: "Careers",
+    title: count
+      ? "We are hiring practitioners who want to stay close to the work."
+      : "How we work, and what you can expect from us.",
+    href: "/company/careers",
+    cta: count ? "View open roles" : "Working here",
+    plate: count
+      ? { big: String(count).padStart(2, "0"), small: count === 1 ? "Open role" : "Open roles" }
+      : { big: "Careers", small: "Company" },
   };
 }
 
@@ -80,7 +124,7 @@ const CONNECT: Record<string, Menu["connect"]> = {
     cta: { label: "Ways to start", href: "/services#engage" },
   },
   Company: {
-    text: "We hire practitioners who want to stay close to the work. See the roles that are open now.",
+    text: "We hire practitioners who want to stay close to the work.",
     cta: { label: "View open roles", href: "/company/careers" },
   },
 };
@@ -103,12 +147,20 @@ const MATCH: Record<string, string[]> = {
   Company: ["/company"],
 };
 
+export type MenuSources = {
+  products: Product[];
+  solutions: Solution[];
+  industries: Industry[];
+  sections: SectionsContent;
+  careers: CareersContent;
+};
+
 /**
  * Assemble the header menus: static sections from lib/site.ts, the product
- * list from the live catalogue, and a different recent article "in focus"
- * for each menu.
+ * list from the live catalogue, and an "In focus" item drawn from each
+ * menu's own section, so no two menus feature the same thing.
  */
-export function buildMenus(products: Product[], posts: Post[]): Menu[] {
+export function buildMenus({ products, solutions, industries, sections, careers }: MenuSources): Menu[] {
   const productsMenu: Menu = {
     label: "Products",
     items: [
@@ -121,25 +173,29 @@ export function buildMenus(products: Product[], posts: Post[]): Menu[] {
       {
         label: "All products",
         href: "/products",
-        description: "The full catalogue at a glance",
+        description: "All seven products at a glance",
       },
     ],
   };
 
-  const sections: Menu[] = [];
+  const menus: Menu[] = [];
   for (const item of NAV) {
-    sections.push({ label: item.label, href: item.href, items: item.items });
-    if (item.label === "Industries") sections.push(productsMenu);
+    menus.push({ label: item.label, href: item.href, items: item.items });
+    if (item.label === "Industries") menus.push(productsMenu);
   }
 
-  let postIndex = 0;
-  return sections.map((menu) => {
+  const focusFor: Record<string, MenuFocus | undefined> = {
+    Solutions: solutionFocus(solutions.find((s) => s.slug === "agentic-ai") ?? solutions[0]),
+    Industries: industryFocus(industries.find((i) => i.slug === "banking") ?? industries[0]),
+    Products: productFocus(products[0]),
+    Services: offerFocus(sections.entryOffers?.[0]),
+    Company: aboutFocus(),
+  };
+
+  return menus.map((menu) => {
     const next: Menu = { ...menu, match: MATCH[menu.label], connect: CONNECT[menu.label] };
     if (!menu.items) return next;
-    const focus =
-      menu.label === "Products"
-        ? productFocus(products[0])
-        : postFocus(posts[postIndex++ % Math.max(posts.length, 1)]);
+    const focus = focusFor[menu.label];
     next.focus = focus ? { ...focus, image: PLATE_IMAGE[menu.label] } : undefined;
     return next;
   });

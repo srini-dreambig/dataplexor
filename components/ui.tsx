@@ -68,7 +68,7 @@ const BUTTON_STYLES: Record<ButtonVariant, { base: string; box: string }> = {
 export function buttonClasses(variant: ButtonVariant = "primary", size: "md" | "sm" = "md") {
   const s = BUTTON_STYLES[variant];
   return {
-    base: `group inline-flex items-center justify-between font-medium tracking-[-0.01em] transition-colors duration-150 ${
+    base: `group inline-flex items-center justify-between font-medium tracking-[-0.01em] transition-colors duration-150 max-sm:w-full ${
       size === "sm" ? "h-11 gap-3 pl-4 pr-1.5 text-[15px]" : "h-[52px] gap-4 pl-5 pr-2 text-[17px]"
     } ${s.base}`,
     box: `inline-flex flex-none items-center justify-center transition-colors duration-150 ${
@@ -179,23 +179,21 @@ export function Section({
   };
   return (
     <section id={id} className={tones[tone]}>
-      <Container className={`py-20 lg:py-28 ${className}`}>{children}</Container>
+      <Container className={`py-14 lg:py-20 ${className}`}>{children}</Container>
     </section>
   );
 }
 
 /**
- * Section opening: label on its rule, then a serif heading on the left and
- * an optional lead paragraph or action on the right.
+ * Section opening: a serif heading on the left and an optional lead
+ * paragraph or action on the right.
  */
 export function SectionHead({
-  label,
   title,
   lead,
   action,
   dark = false,
 }: {
-  label: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   action?: React.ReactNode;
@@ -203,8 +201,7 @@ export function SectionHead({
 }) {
   return (
     <div>
-      <Label dark={dark}>{label}</Label>
-      <div className="mt-10 grid gap-x-12 gap-y-6 lg:grid-cols-12">
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
         <h2 className="display display-2 lg:col-span-7">{title}</h2>
         {lead || action ? (
           <div className="lg:col-span-4 lg:col-start-9">
