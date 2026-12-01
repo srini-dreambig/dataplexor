@@ -170,6 +170,66 @@ export const PHOTOS: Record<string, Photo> = {
     "alt": "A bright atrium lounge with people seated at tables",
     "width": 1800,
     "height": 1200
+  },
+  "insights-the-agentic-enterprise": {
+    "src": "/photos/insights-the-agentic-enterprise.jpg",
+    "alt": "A robotic hand reaching toward a human hand",
+    "width": 1800,
+    "height": 1200
+  },
+  "insights-governed-autonomy-agent-guardrails": {
+    "src": "/photos/insights-governed-autonomy-agent-guardrails.jpg",
+    "alt": "A robot arm handing a cup to a man in a suit",
+    "width": 1800,
+    "height": 1202
+  },
+  "insights-eu-ai-act-high-risk-deadline-playbook": {
+    "src": "/photos/insights-eu-ai-act-high-risk-deadline-playbook.jpg",
+    "alt": "A team planning around a table of documents, seen from above",
+    "width": 1800,
+    "height": 1125
+  },
+  "insights-iceberg-open-table-formats-lakehouse": {
+    "src": "/photos/insights-iceberg-open-table-formats-lakehouse.jpg",
+    "alt": "Lines of light forming a network",
+    "width": 1800,
+    "height": 1200
+  },
+  "insights-ai-in-retail-from-personalization-to-agents": {
+    "src": "/photos/insights-ai-in-retail-from-personalization-to-agents.jpg",
+    "alt": "A shopper choosing fruit in a supermarket",
+    "width": 1800,
+    "height": 1200
+  },
+  "insights-governed-agents-banking-auditability": {
+    "src": "/photos/insights-governed-agents-banking-auditability.jpg",
+    "alt": "A trader holding a phone with market charts",
+    "width": 1800,
+    "height": 1200
+  },
+  "insights-data-products-not-data-projects": {
+    "src": "/photos/insights-data-products-not-data-projects.jpg",
+    "alt": "A team working at laptops around a shared table, seen from above",
+    "width": 1800,
+    "height": 1201
+  },
+  "insights-evaluating-llms-in-production": {
+    "src": "/photos/insights-evaluating-llms-in-production.jpg",
+    "alt": "Code on a monitor behind a pair of glasses",
+    "width": 1800,
+    "height": 1350
+  },
+  "insights-modern-data-platform-blueprint": {
+    "src": "/photos/insights-modern-data-platform-blueprint.jpg",
+    "alt": "A close view of a computer motherboard",
+    "width": 1200,
+    "height": 1800
+  },
+  "insights-consulting-in-the-age-of-ai": {
+    "src": "/photos/insights-consulting-in-the-age-of-ai.jpg",
+    "alt": "Colleagues working through a problem at a meeting table",
+    "width": 1800,
+    "height": 1200
   }
 };
 

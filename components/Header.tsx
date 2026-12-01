@@ -80,7 +80,7 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
   return (
     <div
       id={`menu-${menu.label}`}
-      className="menu-in absolute inset-x-0 top-full max-h-[calc(100vh-88px)] overflow-y-auto border-t border-rule bg-paper shadow-[0_28px_56px_-28px_rgba(12,14,20,0.35)]"
+      className="menu-in absolute inset-x-0 top-full max-h-[calc(100vh-72px)] overflow-y-auto border-t border-rule bg-paper shadow-[0_28px_56px_-28px_rgba(12,14,20,0.35)]"
     >
       <Container>
         <div
@@ -269,16 +269,16 @@ export function Header({ menus }: { menus: Menu[] }) {
         onMouseLeave={scheduleLeave}
         onMouseEnter={cancelLeave}
       >
-        <Container className="flex h-[68px] items-center gap-6 lg:h-[88px] lg:gap-10">
+        <Container className="flex h-[64px] items-center gap-6 lg:h-[72px] lg:gap-10">
           <Link href="/" className="flex-none text-brand" aria-label="Dataplexor home" onClick={closeAll}>
-            <Logo textClassName="text-[24px] text-brand" markClassName="h-9 w-9 text-brand" />
+            <Logo textClassName="text-[22px] text-brand" markClassName="h-8 w-8 text-brand" />
           </Link>
 
           {/* desktop nav */}
           <nav className="hidden flex-1 items-center gap-0.5 lg:flex" aria-label="Main">
             {menus.map((menu) => {
               const isOpen = open === menu.label;
-              const cls = `flex h-[58px] items-center gap-2.5 rounded-[5px] px-4 text-[18px] tracking-[-0.012em] text-ink transition-colors ${
+              const cls = `flex h-[44px] items-center gap-2 rounded-[5px] px-3.5 text-[16.5px] tracking-[-0.012em] text-ink transition-colors ${
                 isOpen
                   ? "bg-sand-deep shadow-[inset_0_0_0_2px_var(--color-brand)]"
                   : "hover:bg-sand-deep/70"
@@ -328,11 +328,11 @@ export function Header({ menus }: { menus: Menu[] }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-5">
-            <span className="hidden h-[52px] w-px bg-ink lg:block" aria-hidden />
+            <span className="hidden h-[32px] w-px bg-rule lg:block" aria-hidden />
             <Link
               href="/company/contact"
               onClick={closeAll}
-              className="hidden h-[46px] items-center bg-brand px-4 text-[16px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-brand-dark sm:inline-flex"
+              className="hidden h-[40px] items-center bg-brand px-4 text-[15px] font-semibold tracking-[-0.01em] text-white transition-colors hover:bg-brand-dark sm:inline-flex"
             >
               Contact us
             </Link>
@@ -363,7 +363,7 @@ export function Header({ menus }: { menus: Menu[] }) {
 
         {/* mobile sheet */}
         {mobileOpen ? (
-          <div className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-rule bg-paper lg:hidden">
+          <div className="fixed inset-x-0 bottom-0 top-[64px] overflow-y-auto border-t border-rule bg-paper lg:hidden">
             <Container className="pb-10 pt-2">
               {menus.map((menu) =>
                 menu.items ? (

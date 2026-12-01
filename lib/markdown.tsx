@@ -1,4 +1,5 @@
 import React from "react";
+import { Diagram, type DiagramSpec } from "@/components/Diagram";
 
 /**
  * Minimal markdown renderer for admin-authored post bodies.
@@ -28,7 +29,42 @@ function inline(text: string, keyBase: string): React.ReactNode[] {
   return parts;
 }
 
+const FENCE = /```diagram\s*\n([\s\S]*?)\n```/g;
+
+/** Split the text into ordinary markdown and fenced diagram blocks. */
+function segments(text: string): ({ kind: "md"; text: string } | { kind: "diagram"; spec: DiagramSpec | null })[] {
+  const out: ({ kind: "md"; text: string } | { kind: "diagram"; spec: DiagramSpec | null })[] = [];
+  let last = 0;
+  for (const m of text.matchAll(FENCE)) {
+    if (m.index! > last) out.push({ kind: "md", text: text.slice(last, m.index) });
+    let spec: DiagramSpec | null = null;
+    try {
+      spec = JSON.parse(m[1]) as DiagramSpec;
+    } catch {
+      spec = null;
+    }
+    out.push({ kind: "diagram", spec });
+    last = m.index! + m[0].length;
+  }
+  if (last < text.length) out.push({ kind: "md", text: text.slice(last) });
+  return out;
+}
+
 export function Markdown({ text }: { text: string }) {
+  return (
+    <>
+      {segments(text).map((seg, si) =>
+        seg.kind === "diagram" ? (
+          seg.spec ? <Diagram key={`d${si}`} spec={seg.spec} id={`d${si}`} /> : null
+        ) : (
+          <MarkdownBlocks key={`m${si}`} text={seg.text} />
+        ),
+      )}
+    </>
+  );
+}
+
+function MarkdownBlocks({ text }: { text: string }) {
   const blocks = text.split(/\n\s*\n/).filter((b) => b.trim());
   return (
     <>

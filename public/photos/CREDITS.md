@@ -29,3 +29,13 @@ All photographs are from [Pexels](https://www.pexels.com) and used under the Pex
 | `about.jpg` | https://www.pexels.com/photo/3182812/ |
 | `careers.jpg` | https://www.pexels.com/photo/1170412/ |
 | `contact.jpg` | https://www.pexels.com/photo/1024248/ |
+| `insights-the-agentic-enterprise.jpg` | https://www.pexels.com/photo/6153354/ |
+| `insights-governed-autonomy-agent-guardrails.jpg` | https://www.pexels.com/photo/8439093/ |
+| `insights-eu-ai-act-high-risk-deadline-playbook.jpg` | https://www.pexels.com/photo/416405/ |
+| `insights-iceberg-open-table-formats-lakehouse.jpg` | https://www.pexels.com/photo/373543/ |
+| `insights-ai-in-retail-from-personalization-to-agents.jpg` | https://www.pexels.com/photo/3962285/ |
+| `insights-governed-agents-banking-auditability.jpg` | https://www.pexels.com/photo/7567443/ |
+| `insights-data-products-not-data-projects.jpg` | https://www.pexels.com/photo/3183150/ |
+| `insights-evaluating-llms-in-production.jpg` | https://www.pexels.com/photo/577585/ |
+| `insights-modern-data-platform-blueprint.jpg` | https://www.pexels.com/photo/2582937/ |
+| `insights-consulting-in-the-age-of-ai.jpg` | https://www.pexels.com/photo/3184360/ |

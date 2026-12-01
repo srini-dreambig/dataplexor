@@ -4,6 +4,7 @@ import { getPost, getPosts, getSettings } from "@/lib/content";
 import { Markdown } from "@/lib/markdown";
 import { Container, Section } from "@/components/ui";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
+import { photoFor } from "@/lib/photos";
 import { Breadcrumbs, CtaBanner, InsightCard, PostMeta } from "@/components/sections";
 
 type Params = { slug: string };
@@ -92,47 +93,42 @@ export default async function InsightPage({
             </p>
           </div>
         </Container>
-        {post.cover ? (
-          <Container className="pb-14">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.cover} alt="" className="aspect-[21/9] w-full object-cover" />
-          </Container>
-        ) : null}
+        <Container className="pb-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.cover || photoFor(`/insights/${post.slug}`).src}
+            alt={post.cover ? "" : photoFor(`/insights/${post.slug}`).alt}
+            className="photo aspect-[16/9] w-full object-cover lg:aspect-[21/9]"
+          />
+        </Container>
       </section>
 
       <Section tone="white">
-        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
-          <aside className="lg:col-span-4">
-            {post.takeaways?.length ? (
-              <div className="lg:sticky lg:top-32">
-                <h2 className="display display-3 border-b border-rule pb-5">Key takeaways</h2>
-                <ul>
-                  {post.takeaways.map((t) => (
-                    <li
-                      key={t}
-                      className="flex gap-4 border-b border-rule py-4 text-[15.5px] leading-relaxed text-ink"
-                    >
-                      <span className="mt-[0.6em] h-1.5 w-1.5 flex-none bg-brand" aria-hidden />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </aside>
-          <article className="max-w-[40rem] lg:col-span-7 lg:col-start-6">
-            <p className="text-[20px] leading-[1.55] text-ink">{post.excerpt}</p>
-            <div className="prose-dpx mt-10">
-              <Markdown text={post.body} />
+        <article className="mx-auto max-w-[42rem]">
+          <p className="text-[21px] leading-[1.55] text-ink">{post.excerpt}</p>
+          {post.takeaways?.length ? (
+            <aside className="mt-10 border-l-2 border-brand bg-tint px-7 py-6">
+              <h2 className="text-[16px] font-medium text-ink">Key takeaways</h2>
+              <ul className="mt-3">
+                {post.takeaways.map((t) => (
+                  <li key={t} className="flex gap-4 py-2 text-[16px] leading-relaxed text-ink">
+                    <span className="mt-[0.62em] h-1.5 w-1.5 flex-none bg-brand" aria-hidden />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
+          <div className="prose-dpx mt-10">
+            <Markdown text={post.body} />
+          </div>
+          {post.authorRole ? (
+            <div className="mt-12 border-t border-ink pt-6">
+              <p className="text-[19px] text-ink">{post.author}</p>
+              <p className="mt-1 text-[15.5px] text-ink-soft">{post.authorRole}</p>
             </div>
-            {post.authorRole ? (
-              <div className="mt-12 border-t border-ink pt-6">
-                <p className="text-[19px] text-ink">{post.author}</p>
-                <p className="mt-1 text-[15.5px] text-ink-soft">{post.authorRole}</p>
-              </div>
-            ) : null}
-          </article>
-        </div>
+          ) : null}
+        </article>
       </Section>
 
       {related.length > 0 ? (
