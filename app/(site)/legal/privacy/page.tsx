@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy Policy",
-  description: "How Dataplexor collects, uses and protects personal information.",
-  alternates: { canonical: "/legal/privacy" },
-  robots: { index: true, follow: true },
-};
+  description:
+    "How Dataplexor collects, uses and protects personal information.",
+  path: "/legal/privacy",
+});
 
 export default function PrivacyPage() {
   return (

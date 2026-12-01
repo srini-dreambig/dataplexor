@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Dataplexor",
     short_name: "Dataplexor",
     description:
-      "Data & Analytics, AI and Agentic AI — products, services and consulting.",
+      "Production AI on data you can prove: data foundations, software and governed AI for the enterprise.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

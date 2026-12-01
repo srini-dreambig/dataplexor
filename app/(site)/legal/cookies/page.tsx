@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Cookie Policy",
-  description: "How Dataplexor uses cookies and similar technologies.",
-  alternates: { canonical: "/legal/cookies" },
-};
+  description:
+    "How Dataplexor uses cookies and similar technologies.",
+  path: "/legal/cookies",
+});
 
 export default function CookiesPage() {
   return (

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms of Service",
-  description: "Terms governing use of the Dataplexor website and content.",
-  alternates: { canonical: "/legal/terms" },
-};
+  description:
+    "Terms governing use of the Dataplexor website and content.",
+  path: "/legal/terms",
+});
 
 export default function TermsPage() {
   return (

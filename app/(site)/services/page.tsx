@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBanner, DeliveryTimeline, EngageOptions, FaqSection, PageHero } from "@/components/sections";
 import { ShiftBlock } from "@/components/story-blocks";
 import { Arrow, Button, Section, SectionHead, TextLink } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Services & Consulting",
   description:
     "Dataplexor advises, builds and runs data and AI systems with one senior team, and starts every relationship with a fixed-scope first engagement.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 const SERVICES = [
   {

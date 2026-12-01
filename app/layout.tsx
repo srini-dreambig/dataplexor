@@ -23,10 +23,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(settings.siteUrl),
     title: {
-      default: `${settings.siteName} — Data & Analytics, AI and Agentic AI`,
+      default: `${settings.siteName} | Production AI on data you can prove`,
       template: `%s | ${settings.siteName}`,
     },
     description: settings.description,
+    applicationName: settings.siteName,
+    authors: [{ name: settings.siteName, url: settings.siteUrl }],
+    creator: settings.siteName,
+    publisher: settings.siteName,
+    formatDetection: { telephone: false },
     keywords: [
       "data analytics",
       "artificial intelligence",
@@ -39,19 +44,24 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     openGraph: {
       type: "website",
+      locale: "en_US",
       siteName: settings.siteName,
-      title: `${settings.siteName} — Data & Analytics, AI and Agentic AI`,
+      title: `${settings.siteName} | Production AI on data you can prove`,
       description: settings.description,
       url: settings.siteUrl,
       images: [{ url: "/og.png", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${settings.siteName} — Data & Analytics, AI and Agentic AI`,
+      title: `${settings.siteName} | Production AI on data you can prove`,
       description: settings.description,
       images: ["/og.png"],
     },
-    robots: { index: true, follow: true },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
     verification: process.env.GOOGLE_SITE_VERIFICATION
       ? { google: process.env.GOOGLE_SITE_VERIFICATION }
       : undefined,

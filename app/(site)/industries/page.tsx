@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getIndustries } from "@/lib/sitecontent";
 import { Button, Section } from "@/components/ui";
 import { CtaBanner, EngageOptions, LinkRows, PageHero } from "@/components/sections";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Industries",
   description:
     "How Dataplexor applies data, analytics and AI in retail, banking, insurance, healthcare, manufacturing, and telecom and media.",
-  alternates: { canonical: "/industries" },
-};
+  path: "/industries",
+});
 
 export default async function IndustriesPage() {
   const industries = await getIndustries();

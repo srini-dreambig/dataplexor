@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import { PageHero } from "@/components/sections";
 import { Section, TextLink } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact Us",
   description:
-    "Get in touch with Dataplexor about data & analytics, AI, agentic AI, products, services and consulting.",
-  alternates: { canonical: "/company/contact" },
-};
+    "Talk to Dataplexor about data platforms, AI and our products. A practitioner reads every message and replies within one business day.",
+  path: "/company/contact",
+});
 
 const STEPS = [
   {

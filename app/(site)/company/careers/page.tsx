@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CellGrid, CtaBanner, PageHero } from "@/components/sections";
 import { ArrowBox, Button, Section, SectionHead } from "@/components/ui";
 import { getCareers } from "@/lib/sitecontent";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Careers",
   description:
     "Careers at Dataplexor: open roles in data engineering, AI, agentic systems and consulting, and how we hire.",
-  alternates: { canonical: "/company/careers" },
-};
+  path: "/company/careers",
+});
 
 export default async function CareersPage() {
   const { hero, benefits, openings, hiringProcess } = await getCareers();

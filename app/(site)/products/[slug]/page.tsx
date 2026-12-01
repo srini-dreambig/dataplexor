@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { photoFor } from "@/lib/photos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProducts, getProduct } from "@/lib/sitecontent";
 import { Button } from "@/components/ui";
 import { CtaBanner, FaqSection, PageHero } from "@/components/sections";
-import { JsonLd, breadcrumbList } from "@/lib/seo";
+import { JsonLd, breadcrumbList, pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import {
   OtherProducts,
@@ -32,12 +33,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) return {};
-  return {
-    title: `${product.name} — ${product.tag}`,
-    description: product.summary,
-    alternates: { canonical: `/products/${product.slug}` },
-    openGraph: { title: `${product.name} | Dataplexor`, description: product.summary },
-  };
+  return pageMeta({ title: `${product.name}: ${product.tag}`, description: product.summary, path: `/products/${product.slug}`, image: photoFor(`/products/${product.slug}`).src });
 }
 
 export default async function ProductPage({
@@ -56,7 +52,9 @@ export default async function ProductPage({
     name: product.name,
     applicationCategory: "BusinessApplication",
     description: product.summary,
-    provider: { "@type": "Organization", name: "Dataplexor" },
+    url: `${settings.siteUrl}/products/${product.slug}`,
+    image: `${settings.siteUrl}${photoFor(`/products/${product.slug}`).src}`,
+    provider: { "@id": `${settings.siteUrl.replace(/\/$/, "")}/#organization`, "@type": "Organization", name: "Dataplexor" },
   };
   const crumbs = [
     { name: "Home", href: "/" },

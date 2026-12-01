@@ -24,29 +24,79 @@ export default async function SiteLayout({
     getCareers(),
   ]);
   const menus = buildMenus({ products, solutions, industries, sections, careers });
+  const base = settings.siteUrl.replace(/\/$/, "");
+  // "One Market Plaza, Suite 3600, San Francisco, CA 94105" -> structured parts
+  const addr = settings.contact.address.match(/^(.*),\s*([^,]+),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/);
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${base}/#organization`,
     name: settings.siteName,
-    url: settings.siteUrl,
-    logo: `${settings.siteUrl}/logo.svg`,
+    url: `${base}/`,
+    logo: { "@type": "ImageObject", url: `${base}/icon-512.png`, width: 512, height: 512 },
+    image: `${base}/og.png`,
     description: settings.description,
-    email: settings.contact.email,
-    telephone: settings.contact.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: settings.contact.address,
-    },
+    ...(settings.contact.email ? { email: settings.contact.email } : {}),
+    ...(settings.contact.phone ? { telephone: settings.contact.phone } : {}),
+    ...(settings.contact.address
+      ? {
+          address: addr
+            ? {
+                "@type": "PostalAddress",
+                streetAddress: addr[1],
+                addressLocality: addr[2],
+                addressRegion: addr[3],
+                postalCode: addr[4],
+                addressCountry: "US",
+              }
+            : { "@type": "PostalAddress", streetAddress: settings.contact.address },
+        }
+      : {}),
+    ...(settings.contact.email
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            email: settings.contact.email,
+            url: `${base}/company/contact`,
+            availableLanguage: "English",
+          },
+        }
+      : {}),
     sameAs: Object.values(settings.social).filter(Boolean),
   };
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${base}/#website`,
     name: settings.siteName,
-    url: settings.siteUrl,
+    alternateName: ["Dataplexor Inc.", "dataplexor.com"],
+    url: `${base}/`,
     description: settings.description,
-    publisher: { "@type": "Organization", name: settings.siteName },
+    inLanguage: "en-US",
+    publisher: { "@id": `${base}/#organization` },
+  };
+
+  // The main sections, listed for search engines choosing sitelinks
+  const navJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Main sections",
+    itemListElement: [
+      ["Products", "/products"],
+      ["Services & Consulting", "/services"],
+      ["Industries", "/industries"],
+      ["Insights", "/insights"],
+      ["About Us", "/company/about"],
+      ["Careers", "/company/careers"],
+      ["Contact Us", "/company/contact"],
+    ].map(([name, path], i) => ({
+      "@type": "SiteNavigationElement",
+      position: i + 1,
+      name,
+      url: `${base}${path}`,
+    })),
   };
 
   return (
@@ -58,6 +108,10 @@ export default async function SiteLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(navJsonLd) }}
       />
       <div className="site flex min-h-full flex-1 flex-col">
         <Header menus={menus} />
