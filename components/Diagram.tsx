@@ -132,7 +132,7 @@ function DiagramSvg({ spec, id, dir, className }: { spec: DiagramSpec; id: strin
           viewBox={`0 0 ${W} ${H}`}
           width={W}
           height={H}
-          style={{ display: "block", margin: "0 auto", maxWidth: "100%", height: "auto", minWidth: Math.min(W, dir === "TB" ? 320 : 560) }}
+          style={{ display: "block", margin: "0 auto", maxWidth: "100%", height: "auto", minWidth: Math.min(W, dir === "TB" ? 520 : 560) }}
           role="img"
           aria-label={spec.title ?? "Diagram"}
           fontFamily="var(--font-google-sans), ui-sans-serif, system-ui, sans-serif"
