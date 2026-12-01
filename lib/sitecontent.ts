@@ -1,11 +1,9 @@
 import { readDoc } from "@/lib/storage";
+import sectionsSeed from "@/content/sections-2026.json";
 import {
   SOLUTIONS,
   INDUSTRIES,
   PRODUCTS,
-  TESTIMONIALS,
-  ENTRY_OFFERS,
-  DELIVERY_PHASES,
   ABOUT,
   LEADERSHIP,
   CAREERS,
@@ -30,19 +28,20 @@ export type SectionsContent = {
     duration: string;
     body: string;
     deliverables: string[];
+    success?: string;
     cta: string;
   }[];
   deliveryPhases: { phase: string; title: string; body: string }[];
 };
 
 const DEFAULT_SECTIONS: SectionsContent = {
-  testimonials: TESTIMONIALS,
-  entryOffers: ENTRY_OFFERS,
-  deliveryPhases: DELIVERY_PHASES,
+  testimonials: [],
+  entryOffers: sectionsSeed.entryOffers,
+  deliveryPhases: sectionsSeed.deliveryPhases,
 };
 
 export async function getSolutions(): Promise<Solution[]> {
-  return readDoc<Solution[]>("solutions", SOLUTIONS);
+  return readDoc<Solution[]>("solutions-2026", SOLUTIONS);
 }
 
 export async function getSolution(slug: string): Promise<Solution | undefined> {
@@ -50,7 +49,7 @@ export async function getSolution(slug: string): Promise<Solution | undefined> {
 }
 
 export async function getIndustries(): Promise<Industry[]> {
-  return readDoc<Industry[]>("industries", INDUSTRIES);
+  return readDoc<Industry[]>("industries-2026", INDUSTRIES);
 }
 
 export async function getIndustry(slug: string): Promise<Industry | undefined> {
@@ -58,7 +57,7 @@ export async function getIndustry(slug: string): Promise<Industry | undefined> {
 }
 
 export async function getProducts(): Promise<Product[]> {
-  return readDoc<Product[]>("product-catalog", PRODUCTS);
+  return readDoc<Product[]>("products-2026", PRODUCTS);
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
@@ -66,11 +65,11 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
 }
 
 export async function getSections(): Promise<SectionsContent> {
-  return readDoc<SectionsContent>("sections", DEFAULT_SECTIONS);
+  return readDoc<SectionsContent>("sections-2026", DEFAULT_SECTIONS);
 }
 
 export async function getAbout(): Promise<AboutContent> {
-  return readDoc<AboutContent>("about", ABOUT);
+  return readDoc<AboutContent>("about-2026", ABOUT);
 }
 
 export async function getLeadership(): Promise<LeadershipContent> {
@@ -83,11 +82,11 @@ export async function getCareers(): Promise<CareersContent> {
 
 /** Documents editable through the generic admin content API. */
 export const EDITABLE_DOCS = {
-  solutions: { kind: "array" as const, label: "Solutions" },
-  industries: { kind: "array" as const, label: "Industries" },
-  "product-catalog": { kind: "array" as const, label: "Products" },
-  sections: { kind: "object" as const, label: "Shared sections" },
-  about: { kind: "object" as const, label: "About page" },
+  "solutions-2026": { kind: "array" as const, label: "Solutions" },
+  "industries-2026": { kind: "array" as const, label: "Industries" },
+  "products-2026": { kind: "array" as const, label: "Products" },
+  "sections-2026": { kind: "object" as const, label: "Shared sections" },
+  "about-2026": { kind: "object" as const, label: "About page" },
   leadership: { kind: "object" as const, label: "Leadership & team" },
   careers: { kind: "object" as const, label: "Careers & job postings" },
 };

@@ -2,26 +2,22 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProducts, getProduct } from "@/lib/sitecontent";
-import { Button, Section, SectionHead } from "@/components/ui";
-import {
-  CellGrid,
-  CtaBanner,
-  FaqSection,
-  PageHero,
-} from "@/components/sections";
+import { Button } from "@/components/ui";
+import { CtaBanner, FaqSection, PageHero } from "@/components/sections";
 import { JsonLd, breadcrumbList } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import {
   OtherProducts,
+  ProductCapabilities,
   ProductCompare,
-  ProductScope,
-  ProductChanges,
   ProductFacts,
   ProductHow,
   ProductIdea,
+  ProductProblems,
   ProductRoles,
   ProductScenario,
-  ProductStakes,
+  ProductScope,
+  ProductStart,
   ProductTrust,
 } from "@/components/product";
 import { ProductLockup } from "@/components/ProductLogo";
@@ -86,7 +82,7 @@ export default async function ProductPage({
         lead={product.summary}
         actions={
           <>
-            <Button href="/company/contact">Request a demo</Button>
+            <Button href="/company/contact">Request a walkthrough</Button>
             <Button href="#how" variant="secondary">
               See how it works
             </Button>
@@ -95,55 +91,25 @@ export default async function ProductPage({
         aside={<ProductFacts product={product} />}
       />
 
-      {product.story ? (
-        <>
-          <ProductStakes product={product} />
-          <ProductScenario product={product} />
-          <ProductIdea product={product} />
-          <div id="how" className="scroll-mt-24">
-            <ProductHow product={product} />
-          </div>
-        </>
-      ) : (
-        <Section>
-          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-            </div>
-            <p className="display display-3 lg:col-span-8">{product.description}</p>
-          </div>
-        </Section>
-      )}
-
-      {product.capabilities.length ? (
-        <Section tone="white">
-          <SectionHead title={`What ${product.name} does`} />
-          <div className="mt-10">
-            <CellGrid
-              items={product.capabilities}
-              columns={product.capabilities.length % 3 === 0 ? 3 : 4}
-            />
-          </div>
-        </Section>
-      ) : null}
-
-      <ProductChanges product={product} />
-
-      <ProductCompare product={product} products={products} />
-
+      <ProductProblems product={product} />
+      <ProductScenario product={product} />
+      <ProductIdea product={product} />
+      <ProductHow product={product} />
+      <ProductCapabilities product={product} />
       <ProductRoles product={product} />
-
-      <ProductScope product={product} />
-
+      <ProductCompare product={product} products={products} />
       <ProductTrust product={product} />
+      <ProductScope product={product} />
+      <ProductStart product={product} />
 
       <FaqSection faqs={product.faqs} tone="white" />
 
       <OtherProducts products={products} current={product.slug} />
 
       <CtaBanner
-        title={`See ${product.name} working`}
-        body="Ask for a walkthrough on scenarios that look like yours, with someone who works on the product."
-        ctaLabel="Request a demo"
+        title={`See ${product.name} on a scenario like yours`}
+        body="Tell us the system and the problem. A person who works on the product walks you through it on a case that looks like yours."
+        ctaLabel="Request a walkthrough"
       />
     </>
   );

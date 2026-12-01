@@ -1,0 +1,95 @@
+{
+  "hero": {
+    "title": "A data and AI firm run by the people who do the work",
+    "subtitle": "Dataplexor helps enterprises run AI and analytics on data they can trust. We make software for checking data, defining metrics and governing automation, and we design, build and run the systems around it."
+  },
+  "mission": "Every automated decision an enterprise makes should rest on data someone can prove, and be traceable to a person accountable for it.",
+  "story": {
+    "paragraphs": [
+      "Our founders spent their careers inside consultancies, technology companies and enterprise data teams. They designed data platforms, put models into production and led transformation programs in banking, insurance, retail and manufacturing.",
+      "They kept meeting the same failure. A pilot looked good on a clean sample. Then it met production data that nobody had checked, metrics that meant different things to different teams, and no record of who had approved what. The project stalled, or it shipped and someone found the problem later.",
+      "That failure gets more expensive as AI agents start to act on data without a person in between. We founded Dataplexor in 2026 to fix it at the source. Our products check data before it is read, define each metric once and record every automated action. Our consulting puts those controls into the systems our clients already run."
+    ]
+  },
+  "stats": [],
+  "timeline": {
+    "eyebrow": "The road here",
+    "title": "The careers that built Dataplexor",
+    "milestones": []
+  },
+  "locations": [
+    {
+      "city": "San Francisco",
+      "role": "Headquarters",
+      "detail": "Where the founding team builds the products and runs engagements."
+    },
+    {
+      "city": "New York",
+      "role": "Team members based here",
+      "detail": "Close to our financial services clients in the Americas."
+    },
+    {
+      "city": "London",
+      "role": "Team members based here",
+      "detail": "Covering Europe, including work under the EU AI Act and other European rules."
+    }
+  ],
+  "values": [
+    {
+      "title": "Measure before we claim",
+      "body": "We put a number on a result only when we can show how it was measured, and on what."
+    },
+    {
+      "title": "Build what we advise",
+      "body": "The people who recommend a design are the people who build it, so advice has to survive production."
+    },
+    {
+      "title": "Leave your team able to run it",
+      "body": "We plan the handover from the first week. The work is done when your people can run it without us."
+    },
+    {
+      "title": "Make it possible to audit",
+      "body": "Every system we ship keeps a record of what it read, what it changed and who approved it."
+    }
+  ],
+  "responsibleAi": {
+    "title": "Responsible AI, by design",
+    "intro": "We build systems that make consequential decisions, so we hold ourselves to commitments we are willing to be audited against:",
+    "commitments": [
+      "Every model we ship has an evaluation baseline, monitoring and written limitations",
+      "Agents work under policy controls and keep a complete log of their decisions. Autonomy grows only as the record shows it is safe",
+      "A person with the authority and the knowledge to intervene stays accountable for every automated decision",
+      "Bias testing and explainability match the decision at stake, aligned with the EU AI Act and sector rules where they apply",
+      "We decline work we believe causes harm"
+    ]
+  },
+  "dataHandling": {
+    "title": "How we handle your data",
+    "intro": "Security is part of every engagement, not a policy document:",
+    "commitments": [
+      "Delivery happens in your cloud tenancy. Your data does not move into ours",
+      "Access is granted for the engagement only, at the lowest level needed, and revoked at handover",
+      "We model threats, scan dependencies and keep an auditable history of every change",
+      "We publish nothing about your work without written permission",
+      "Data residency and regulatory boundaries are designed into the architecture"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2026"
+    },
+    {
+      "label": "Headquarters",
+      "value": "San Francisco"
+    },
+    {
+      "label": "Software products",
+      "value": "7"
+    },
+    {
+      "label": "Team locations",
+      "value": "San Francisco, New York, London"
+    }
+  ]
+}

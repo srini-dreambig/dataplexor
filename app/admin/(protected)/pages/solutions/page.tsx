@@ -12,7 +12,7 @@ export default async function AdminSolutionsPage() {
         title="Solutions"
         subtitle="Every solution page — hero copy, pillars, capabilities, stats, case study, technologies and FAQs. Changes go live on save."
       />
-      <CollectionEditor doc="solutions" itemNoun="solution" initial={solutions} />
+      <CollectionEditor doc="solutions-2026" itemNoun="solution" initial={solutions} />
     </>
   );
 }

@@ -61,7 +61,7 @@ function industryFocus(industry: Industry | undefined): MenuFocus | undefined {
   if (!industry) return undefined;
   return {
     kicker: "Featured industry",
-    title: industry.statement,
+    title: industry.headline,
     href: `/industries/${industry.slug}`,
     cta: `Explore ${industry.name.split(" & ")[0].toLowerCase()}`,
     plate: { big: industry.name, small: "Industry" },

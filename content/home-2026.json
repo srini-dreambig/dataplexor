@@ -1,14 +1,14 @@
 {
   "hero": {
-    "eyebrow": "Data & analytics · AI · Agentic AI",
-    "title": "We bring structure to data and intelligence to decisions.",
-    "subtitle": "Dataplexor is a data, analytics and AI company. We build the data platforms, AI systems and software products that enterprises run in production, and we advise on how to get there.",
+    "eyebrow": "",
+    "title": "Production AI on data you can prove.",
+    "subtitle": "Dataplexor builds the data foundations, software and governed AI that enterprises run in production, so every number, answer and automated action can be traced and trusted.",
     "primaryCta": {
-      "label": "Contact us",
+      "label": "Request a walkthrough",
       "href": "/company/contact"
     },
     "secondaryCta": {
-      "label": "See our products",
+      "label": "See the products",
       "href": "/products"
     },
     "tertiaryCta": {

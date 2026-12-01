@@ -12,7 +12,7 @@ export default async function AdminProductsPage() {
         title="Products"
         subtitle="Every product page — positioning, capabilities, stats and FAQs. Changes go live on save."
       />
-      <CollectionEditor doc="product-catalog" itemNoun="product" initial={products} />
+      <CollectionEditor doc="products-2026" itemNoun="product" initial={products} />
     </>
   );
 }

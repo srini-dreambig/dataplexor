@@ -1,0 +1,658 @@
+[
+  {
+    "slug": "data-analytics",
+    "name": "Data & Analytics",
+    "headline": "One definition per metric, checked before anyone reads it.",
+    "intro": "We build the lakehouse, data contracts and metrics layer that give finance, sales and your AI systems the same checked number. Your team runs it after we leave.",
+    "shift": {
+      "heading": "Same warehouse. Three answers to one question.",
+      "body": [
+        "Ask three teams for last quarter's revenue and you can get three figures. Each comes from a query written for one report, with its own rules for returns, currency and timing.",
+        "When people read those reports, a mismatch cost a meeting spent reconciling. Now scheduled jobs, forecasting models and AI assistants read the same tables directly. A wrong number becomes a wrong order, price or payment before anyone sees it.",
+        "Supervisors already ask for this discipline. Banks that apply the Basel Committee's BCBS 239 principles must show that their risk data is accurate, complete and timely. The fix is the same for every company: check each table before anything reads it, and define each metric once."
+      ]
+    },
+    "evidence": [
+      {
+        "text": "“47% of CXOs say data-readiness is the top challenge in applying generative AI.”",
+        "source": "Accenture, AI and data services (accenture.com, read December 2026)",
+        "url": "https://www.accenture.com/us-en/services/data-ai"
+      }
+    ],
+    "outcomes": [
+      {
+        "title": "Define each metric once",
+        "body": "Net revenue, active customer and churn each get one definition, one named owner and one place where the SQL lives. Dashboards, notebooks and assistants read that definition instead of rewriting it."
+      },
+      {
+        "title": "Check tables before reports and models run",
+        "body": "Rules run inside your warehouse on the tables that feed decisions. A job asks whether a table is trusted before it reads, and it waits when the answer is no."
+      },
+      {
+        "title": "Trace any figure back to its source",
+        "body": "Anyone who questions a number can see its definition, the query that produced it and the tables it read. Reconciliation becomes a lookup."
+      }
+    ],
+    "offers": [
+      {
+        "title": "Lakehouse architecture and migration",
+        "body": "We design the target platform around your workloads and running costs, then move it one domain at a time. Open table formats such as Apache Iceberg and Delta Lake let the existing warehouse and new workloads share one copy of the data while the migration runs.",
+        "questions": [
+          "Do we need a lakehouse, or can our warehouse stay?",
+          "Which workloads should move first?",
+          "What will the new platform cost to run each month?"
+        ]
+      },
+      {
+        "title": "Data quality and data contracts",
+        "body": "We put rules on the tables that feed revenue, risk and AI, and we write data contracts with the teams and partners who produce them. PlexusQual profiles each table, proposes checks and returns a signed verdict a pipeline can branch on. PlexusPact checks each partner file against its contract before a single row lands.",
+        "questions": [
+          "Which of our tables does anything actually check?",
+          "Who finds out when a partner changes the shape of a file?",
+          "Can we show an auditor what was checked last quarter?"
+        ]
+      },
+      {
+        "title": "Metrics layer and self-service analytics",
+        "body": "We work with finance, sales and operations until each definition is agreed, then publish it once. PlexusIQ holds the definition and serves it to dashboards, notebooks, APIs and AI assistants. Teams on Databricks can ask plain-language questions of the same definitions through Semora.",
+        "questions": [
+          "Why is finance's revenue different from sales' revenue?",
+          "Who owns the definition of an active customer?",
+          "Can business users get answers without writing SQL?"
+        ]
+      },
+      {
+        "title": "Pipeline engineering and handover",
+        "body": "We build batch and streaming pipelines in dbt, Spark and Kafka with version control, tests in continuous integration and a named owner for every data product. Your engineers pair with ours, and the runbooks belong to them at handover.",
+        "questions": [
+          "Who is alerted when a nightly load fails?",
+          "Which data products have a named owner?",
+          "Can our own team run this platform without you?"
+        ]
+      }
+    ],
+    "products": [
+      "plexusqual",
+      "plexuspact",
+      "plexusiq"
+    ],
+    "productNote": "PlexusQual and PlexusPact check tables and partner files before anything reads them, and PlexusIQ publishes the definitions your teams agreed.",
+    "scenario": {
+      "label": "An illustration",
+      "heading": "Two revenue reports become one definition.",
+      "moments": [
+        {
+          "when": "Week 1",
+          "what": "Finance and sales each bring their revenue report to the kickoff. We trace both figures through the SQL and find they treat returns and currency conversion dates differently."
+        },
+        {
+          "when": "Weeks 2 to 4",
+          "what": "The finance director and the head of sales agree one definition of net revenue. We publish it once in PlexusIQ, with the owner's name beside it."
+        },
+        {
+          "when": "Weeks 5 to 8",
+          "what": "PlexusQual watches the source tables that the definition reads. One night a load arrives with missing rows. The gate returns untrusted, and the report run waits instead of publishing."
+        },
+        {
+          "when": "At handover",
+          "what": "The client's data team adds the next metric on its own, using the same review, the same rules and the same runbook."
+        }
+      ],
+      "close": "The next quarterly review starts with the figure itself, because nobody needs to ask whose number it is."
+    },
+    "start": "The architecture and AI review fits best. In three weeks, for a fixed fee, you get an independent review of your data platform, a risk register and a sequenced plan for which domains to fix and move first.",
+    "technologies": [
+      "Snowflake",
+      "Databricks",
+      "BigQuery",
+      "Apache Iceberg",
+      "Delta Lake",
+      "dbt",
+      "Apache Airflow",
+      "Apache Kafka",
+      "Apache Spark",
+      "Great Expectations",
+      "Power BI",
+      "Tableau"
+    ],
+    "faqs": [
+      {
+        "q": "We already have a warehouse. Do we need a lakehouse?",
+        "a": "Often you do not need to replace it. Open table formats let the warehouse and new workloads share one governed copy of the data. We usually connect the two first and move a workload only where cost or capability justifies the move."
+      },
+      {
+        "q": "How do you approach data governance without slowing teams down?",
+        "a": "We put governance into the pipeline. Contracts are checked when data arrives, quality rules run as a build step, and lineage is recorded as jobs run. Teams spend less time asking whether a dataset is safe to use."
+      },
+      {
+        "q": "Can you work with our existing data team rather than replacing it?",
+        "a": "Yes. We build in your cloud accounts, to your standards, alongside your engineers. Skills transfer is a named deliverable, and the test of success is your team running the platform without us."
+      },
+      {
+        "q": "Do we have to buy your software to work with you?",
+        "a": "No. We work with the tools you already run, including Great Expectations, SodaCL and dbt tests. If PlexusQual fits later, it imports those suites, so the work carries over. The first 25 tables are free, and the 90-day evaluation needs no signature."
+      }
+    ],
+    "relatedProduct": "plexusiq"
+  },
+  {
+    "slug": "ai",
+    "name": "Artificial Intelligence",
+    "headline": "AI in production, measured against answers your experts approved.",
+    "intro": "We take machine learning and generative AI from prototype to production. Every release is scored against an evaluation set your experts wrote, on data that was checked before the model read it.",
+    "shift": {
+      "heading": "Same models. Different evidence.",
+      "body": [
+        "Every company can call the same foundation models through the same APIs. The model is rarely what decides whether a system stays in production or is switched off after the pilot.",
+        "What decides it is evidence the company owns. That means an evaluation set that defines a correct answer, data that is checked before retrieval or training, and a record of what the system answered and why. Without that evidence, nobody can say whether the next model version is better or worse.",
+        "Regulation asks for the same evidence. In the European Union, Article 10 of the AI Act requires providers of high-risk AI systems to apply data governance to their training, validation and testing data."
+      ]
+    },
+    "evidence": [
+      {
+        "text": "“97% of companies know gen AI is transformative but only 31% have invested significantly.”",
+        "source": "Accenture, AI and data services (accenture.com, read December 2026)",
+        "url": "https://www.accenture.com/us-en/services/data-ai"
+      },
+      {
+        "text": "“Only 9% of companies have fully deployed an AI use case due to scaling challenges.”",
+        "source": "Accenture, AI and data services (accenture.com, read December 2026)",
+        "url": "https://www.accenture.com/us-en/services/data-ai"
+      }
+    ],
+    "outcomes": [
+      {
+        "title": "Score every release before users see it",
+        "body": "An evaluation set of real questions and approved answers runs in continuous integration. A release that scores below the agreed threshold does not ship."
+      },
+      {
+        "title": "Ground answers in checked sources",
+        "body": "Retrieval reads only documents and tables that passed their checks. Numeric answers come from governed metric definitions, with the SQL and lineage shown."
+      },
+      {
+        "title": "Fund the use cases that can reach production",
+        "body": "Each candidate is scored for value, data availability and running cost. Budget goes to the few that can pass an evaluation and keep running."
+      }
+    ],
+    "offers": [
+      {
+        "title": "AI use-case portfolio",
+        "body": "We score each AI idea for value, feasibility and time to production against your own data and systems. The result is a short ranked list. Each item has an owner, an outcome measure and a priced next step.",
+        "questions": [
+          "Which of our AI ideas can reach production this year?",
+          "What data does each use case need, and do we have it?",
+          "What will each one cost to run every month?"
+        ]
+      },
+      {
+        "title": "Evaluation and large language model (LLM) operations",
+        "body": "We write the evaluation set with your domain experts, from real cases. It runs on every change to a prompt, model or index, and a failing score blocks the release. Production monitoring compares live behavior with the same baseline.",
+        "questions": [
+          "How do we know the new model version is better?",
+          "What does a wrong answer look like in our business?",
+          "Who signs off before a release goes live?"
+        ]
+      },
+      {
+        "title": "Retrieval and machine learning engineering",
+        "body": "We build retrieval-augmented generation (RAG), extraction, classification and forecasting systems, with latency and cost per request set as requirements. Before an index refreshes, PlexusQual confirms that its source tables are trusted. When the question is about a number, PlexusIQ answers from the governed metric and shows the definition, the generated SQL and the lineage.",
+        "questions": [
+          "Why does the assistant give a different number from the dashboard?",
+          "Which documents is the assistant allowed to read?",
+          "How do we stop it answering from stale data?"
+        ]
+      },
+      {
+        "title": "AI governance and regulatory evidence",
+        "body": "We build a model inventory, classify each system's risk and design human oversight where the risk calls for it. The evidence comes from the engineering record, so it stays current. PlexusQual produces evidence packs for a chosen period, mapped to EU AI Act Article 10.",
+        "questions": [
+          "Which of our systems could be high-risk under the EU AI Act?",
+          "What evidence would we show a supervisor?",
+          "Who is accountable for each model?"
+        ]
+      }
+    ],
+    "products": [
+      "plexusqual",
+      "plexusiq"
+    ],
+    "productNote": "PlexusQual checks the tables an AI system reads and records Article 10 evidence, and PlexusIQ gives assistants and dashboards the same governed figure.",
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A support assistant earns its first release.",
+      "moments": [
+        {
+          "when": "Weeks 1 to 2",
+          "what": "The readiness assessment ranks the candidate ideas. The team chooses an assistant that answers product and policy questions for support staff."
+        },
+        {
+          "when": "Weeks 3 to 4",
+          "what": "Senior support agents write real customer questions with approved answers. These become the evaluation set, and the current manual process sets the baseline."
+        },
+        {
+          "when": "Weeks 5 to 8",
+          "what": "The first version fails on pricing questions. The trace shows it retrieved a price table that had not loaded overnight. PlexusQual now gates that table, and the index waits until the table is trusted."
+        },
+        {
+          "when": "Week 10",
+          "what": "The release passes the agreed threshold. Monitoring, a runbook and the evaluation set move to the client's team."
+        }
+      ],
+      "close": "Every later model or prompt change runs against the same evaluation set before any support agent sees it."
+    },
+    "start": "Start with the data and AI readiness assessment. In two weeks, for a fixed fee, you get an inventory of AI use cases with feasibility scores, a value-ranked roadmap with a priced next quarter and an executive readout.",
+    "technologies": [
+      "Anthropic Claude",
+      "OpenAI",
+      "Amazon Bedrock",
+      "Azure AI Foundry",
+      "Google Vertex AI",
+      "Hugging Face",
+      "PyTorch",
+      "MLflow",
+      "LangGraph",
+      "pgvector",
+      "Weights & Biases",
+      "Kubernetes"
+    ],
+    "faqs": [
+      {
+        "q": "How do you decide which AI use cases are worth building?",
+        "a": "We score each candidate on value, feasibility and time to production, using your own data and systems. A use case moves forward only when it has an owner, an outcome measure and the data it needs."
+      },
+      {
+        "q": "What does production-ready mean in your AI work?",
+        "a": "Four things exist before launch: an evaluation set built from real cases, a threshold agreed with the business, monitoring against that baseline and a runbook for when scores drop. The pilot's success criteria are written in those terms."
+      },
+      {
+        "q": "How do you handle AI regulation like the EU AI Act?",
+        "a": "We classify each system under the Act and design the controls its class requires. Evaluation reports, data checks and lineage come from the engineering record, so the evidence stays current. For data governance under Article 10, PlexusQual produces evidence packs for a chosen period."
+      },
+      {
+        "q": "Which models and vendors do you work with?",
+        "a": "We work across the major model providers and clouds, and with self-hosted models. The choice follows quality on your evaluation set, latency, cost and where your data may be processed. We design each system so a model can be replaced and retested against the same evaluation set."
+      }
+    ],
+    "relatedProduct": "plexusqual"
+  },
+  {
+    "slug": "agentic-ai",
+    "name": "Agentic AI",
+    "headline": "Agents that rehearse every write before a person approves it.",
+    "intro": "We design, build and run AI agents that change real systems. Each write is rehearsed on a copy, approved by a named person and recorded. Autonomy grows only where the record supports it.",
+    "shift": {
+      "heading": "The problem is a write nobody approved.",
+      "body": [
+        "A chatbot that answers wrongly costs a correction. An agent with write access that acts wrongly issues the refund, changes the price or deletes the rows. It does so at machine speed, often before a person looks.",
+        "Many agent prototypes hold broad credentials and log what the model said instead of what changed. A risk team asks three questions first. What was the agent allowed to do? Who approved the action? What changed as a result?",
+        "For financial entities in the European Union, the Digital Operational Resilience Act (DORA) already expects ICT changes to be controlled and recorded. An agent that writes to production makes ICT changes, and it needs the same controls as a person who makes them."
+      ]
+    },
+    "outcomes": [
+      {
+        "title": "Rehearse each write on a copy first",
+        "body": "The agent's write runs on a sandbox copy before it touches production. The approver sees the predicted impact, such as how many rows a DELETE will remove."
+      },
+      {
+        "title": "Approve actions by name",
+        "body": "Writes wait in an approvals inbox until a named person approves or rejects them. Reads run freely, so the agent stays useful while it waits."
+      },
+      {
+        "title": "Grant autonomy one action class at a time",
+        "body": "Each workspace runs in suggest only, approve every write or autonomous mode. An action class moves to more autonomy when its record of verified runs supports the move."
+      }
+    ],
+    "offers": [
+      {
+        "title": "Workflow selection and autonomy design",
+        "body": "We look for workflows with high volume, reversible actions and judgment that can be written down, such as reconciliation, evidence assembly, triage and pipeline maintenance. For each workflow we define action classes and mark the ones that must always wait for a person.",
+        "questions": [
+          "Which of our workflows should an agent touch first?",
+          "Which actions must always wait for a person?",
+          "What record would convince our risk team to allow more autonomy?"
+        ]
+      },
+      {
+        "title": "Agent engineering and tool integration",
+        "body": "We connect agents to your systems through existing APIs and the Model Context Protocol (MCP). Each agent gets its own scoped identity. Before an agent reads a table, it can ask PlexusQual through 28 read-only MCP tools whether that table is trusted.",
+        "questions": [
+          "Can an agent use our systems under its own scoped identity?",
+          "How does the agent know the data it reads is current?",
+          "What happens when a tool call fails halfway through a task?"
+        ]
+      },
+      {
+        "title": "Agentic data engineering",
+        "body": "Analysts describe a model, metric or pipeline in plain language. PlexusCore plans the work, writes SQL or dbt in your platform's dialect, tests it, rehearses each write and sends it to the approvals inbox. Every run is sealed in a SHA-256 hashed manifest of what was read, written and checked.",
+        "questions": [
+          "Can analysts request a pipeline change without waiting weeks for the platform team?",
+          "How do we see what a change will do before it runs?",
+          "Can we prove later what a run read and wrote?"
+        ]
+      },
+      {
+        "title": "Agent operations",
+        "body": "We run agents like any other production service, with evaluation on every change, monitoring, runbooks and model fallback when a provider fails. PlexusCore's trust page reports how many runs there were, how many were verified and whether any write went unreviewed.",
+        "questions": [
+          "How many agent runs were verified last month?",
+          "Did any write skip review?",
+          "What happens when our model provider is down?"
+        ]
+      }
+    ],
+    "products": [
+      "plexuscore",
+      "plexusqual"
+    ],
+    "productNote": "PlexusCore supplies the rehearse, approve and prove loop for data engineering agents, and PlexusQual tells any agent whether a table is trusted before it reads.",
+    "scenario": {
+      "label": "An illustration",
+      "heading": "An agent proposes a cleanup. A person decides.",
+      "moments": [
+        {
+          "when": "Week 1",
+          "what": "The pilot's success criteria are agreed in writing: every write passes the approval gate, and every run is compared with its rehearsal. The exit terms are agreed at the same time."
+        },
+        {
+          "when": "Week 3",
+          "what": "An analyst asks PlexusCore to remove duplicate customer records from a staging model. The rehearsal tells the approver: \"This DELETE removes 400 rows.\" The approver expected fewer and selects \"Reject\"."
+        },
+        {
+          "when": "Later that week",
+          "what": "The analyst narrows the matching rule. The second rehearsal removes fewer rows, the approver selects \"Approve & run\", and the publish step reports: \"No drift: production matched the sandbox rehearsal exactly.\""
+        },
+        {
+          "when": "Week 8",
+          "what": "The cleanup has now succeeded often enough to become a certified skill, so it replays the same way without calling the model. The workspace stays on approve every write."
+        }
+      ],
+      "close": "When the risk team asks what the agent changed, the answer is a sealed manifest for each run."
+    },
+    "start": "The proof-to-production pilot fits best. Over 6 to 10 weeks, milestone priced, one agent workflow reaches production in your environment, with success criteria and exit terms agreed before work starts.",
+    "technologies": [
+      "Anthropic Claude",
+      "OpenAI",
+      "Amazon Bedrock",
+      "Azure AI Foundry",
+      "Google Vertex AI",
+      "Model Context Protocol",
+      "LangGraph",
+      "Temporal",
+      "vLLM",
+      "dbt Core",
+      "OpenTelemetry",
+      "Kubernetes"
+    ],
+    "faqs": [
+      {
+        "q": "How is agentic AI different from the copilots we already deployed?",
+        "a": "A copilot drafts and a person acts. An agent pursues a goal across several steps and tools, and it can change records in your systems. That changes what can go wrong, so the controls have to sit on each action."
+      },
+      {
+        "q": "How do you keep autonomous agents safe in production?",
+        "a": "Reads run freely and writes are intercepted. Each write is rehearsed on a sandbox copy, approved by a named person and sealed in a manifest. In PlexusCore, a run is marked verified only when nothing failed and every write went through the gate."
+      },
+      {
+        "q": "Will agents work with our existing systems and permissions?",
+        "a": "Yes. Agents use your existing APIs and access model, each with scoped credentials like any other service account. If identity and permission hygiene needs work first, we say so early, because an agent inherits every permission it is given."
+      },
+      {
+        "q": "Which models do the agents use?",
+        "a": "PlexusCore works with OpenAI, Anthropic, Azure, Amazon Bedrock, Google Vertex and OpenRouter, or self-hosted models through vLLM or Ollama. You bring your own keys, can set a model per workspace and get automatic fallback. A task that succeeds at least five times with a 90% or better success rate becomes a certified skill and replays without calling a model."
+      }
+    ],
+    "relatedProduct": "plexuscore"
+  },
+  {
+    "slug": "app-building",
+    "name": "Application Building",
+    "headline": "Change core applications weekly without stopping the business.",
+    "intro": "We modernize the applications your operations depend on and build the ones that replace them. We move one capability at a time, so releases become routine and every change can be traced and reversed.",
+    "shift": {
+      "heading": "Old code is rarely the risk. Large releases are.",
+      "body": [
+        "Many core applications were built for a few large releases a year. Customers, partners and regulators now expect changes in days. When every change to an untested system is risky, teams batch their changes, and each release grows larger and riskier.",
+        "A full rewrite rarely fixes this. It takes years, freezes new features and asks the business to trust one cutover. The incremental method works better. Put tests and telemetry around the old system, and move one capability at a time behind a stable interface. Remove the old code once traffic has moved.",
+        "Applications are also where data starts. A form that accepts a malformed date creates a bad row in the warehouse and, later, a wrong input to a model. Software with validated inputs and clear interfaces makes everything downstream easier to trust."
+      ]
+    },
+    "outcomes": [
+      {
+        "title": "Release small changes on a schedule",
+        "body": "Changes reach production through one automated pipeline, behind feature flags where needed. Releases stop being quarterly projects."
+      },
+      {
+        "title": "Retire legacy code one capability at a time",
+        "body": "Each capability moves behind a stable interface and runs alongside the old code until the results match. Then it takes the traffic, and the old code is deleted."
+      },
+      {
+        "title": "Trace every change from commit to production",
+        "body": "Every deployment links to a reviewed change, its test results and its approver. Auditors and on-call engineers read the same record."
+      }
+    ],
+    "offers": [
+      {
+        "title": "Application estate assessment",
+        "body": "We map your applications, their dependencies and the places where changes happen most often. For each system we recommend whether to keep, replatform, rebuild or retire it, with the order of the moves and the risk of each.",
+        "questions": [
+          "Which systems should we rebuild, and which should we leave alone?",
+          "What breaks if we move this module?",
+          "How do we fund modernization without freezing new features?"
+        ]
+      },
+      {
+        "title": "Incremental modernization",
+        "body": "We use the strangler fig pattern: new services take over one capability at a time while the legacy system keeps running. Characterization tests record how the old code behaves, and the new service runs in shadow mode until its results match. When data moves with the service, PlexusQual can check the migrated tables before cutover.",
+        "questions": [
+          "How do we replace the system while it keeps running?",
+          "How do we prove the new service gives the same results as the old one?",
+          "When can we switch off the old code?"
+        ]
+      },
+      {
+        "title": "New application engineering",
+        "body": "We design and build web and mobile applications, internal tools and APIs with your users in the room. Accessibility to WCAG 2.2, input validation and observability are part of the first release.",
+        "questions": [
+          "What do our users actually need from this workflow?",
+          "Should this be an API, an event stream or a batch file?",
+          "How do we meet accessibility requirements from the first release?"
+        ]
+      },
+      {
+        "title": "Delivery platform and reliability",
+        "body": "We build the path from commit to production: continuous integration and delivery (CI/CD), infrastructure as code, automated security tests and service-level objectives. We track the four DevOps Research and Assessment measures: deployment frequency, lead time for changes, change failure rate and time to restore service.",
+        "questions": [
+          "Why does a one-line change take weeks to reach production?",
+          "What should wake an engineer at night, and what can wait until morning?",
+          "How do we show auditors who changed what, and when?"
+        ]
+      }
+    ],
+    "products": [
+      "plexusqual"
+    ],
+    "productNote": "Where data moves with an application, PlexusQual checks the migrated tables and returns a verdict the cutover step can branch on.",
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A pricing module leaves the monolith.",
+      "moments": [
+        {
+          "when": "Weeks 1 to 3",
+          "what": "The architecture review maps the order application. Pricing logic changes more often than any other module and has no automated tests. It goes first on the risk register."
+        },
+        {
+          "when": "Month 2",
+          "what": "Characterization tests record how the old pricing code behaves on real orders. The new pricing service runs in shadow mode and compares its result with the old code on every order."
+        },
+        {
+          "when": "Month 3",
+          "what": "The comparison finds a rounding difference in one currency, and the team fixes it. A feature flag sends part of the traffic to the new service, then all of it."
+        },
+        {
+          "when": "Month 4",
+          "what": "The old pricing code is deleted. Price changes now ship through the pipeline after the team's own review, on any working day."
+        }
+      ],
+      "close": "The next capability moves the same way, and no release needs a weekend cutover."
+    },
+    "start": "The architecture and AI review fits best. In three weeks, for a fixed fee, it gives you an independent review of your application platform, a risk register and a sequenced plan for which systems to modernize first.",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Java",
+      ".NET",
+      "Go",
+      "PostgreSQL",
+      "Apache Kafka",
+      "Kubernetes",
+      "Terraform",
+      "GitHub Actions",
+      "OpenTelemetry",
+      "Playwright"
+    ],
+    "faqs": [
+      {
+        "q": "Do you take over legacy systems or only build new ones?",
+        "a": "Both, and usually in the same engagement. New capabilities ship alongside the legacy core, traffic moves one capability at a time, and the old code is removed once the new service has taken over."
+      },
+      {
+        "q": "How fast do you ship?",
+        "a": "We aim to put working software in production in the first weeks, then release small changes on a regular schedule. The pace depends on your test coverage and pipeline, so delivery platform work usually starts early."
+      },
+      {
+        "q": "How do you handle security and compliance in delivery?",
+        "a": "We threat-model at design time, run automated security tests in the pipeline and grant least privilege by default. For regulated clients we build to your control framework and keep the change record your auditors ask for."
+      },
+      {
+        "q": "What happens after launch?",
+        "a": "You choose. We hand over to your team with runbooks and skills transfer, or we run the application for you and keep improving it. A period of both is also possible, and we plan for it from the start."
+      }
+    ],
+    "relatedProduct": ""
+  },
+  {
+    "slug": "product-building",
+    "name": "Product Building",
+    "headline": "Prove demand first. Then build for the security review.",
+    "intro": "We help startups, corporate ventures and product companies find what users will pay for, ship it to them and make it ready for the enterprise buyers who come next.",
+    "shift": {
+      "heading": "The problem is a well-built feature nobody uses.",
+      "body": [
+        "AI coding tools have made code faster and cheaper to write. Knowing what to build has not become easier. A team can now build the wrong thing quickly and well.",
+        "Products that sell to enterprises face a second test. Security, procurement and the people who will use the product all read it before anyone signs. The first enterprise deal can wait for weeks on a questionnaire about single sign-on, audit logs and where data is stored.",
+        "We build and sell our own software products, so we face both tests ourselves. Several of them ship with OIDC and SAML single sign-on, SCIM provisioning and append-only audit logs, because enterprise security reviews ask for exactly those."
+      ]
+    },
+    "outcomes": [
+      {
+        "title": "Test the riskiest assumption first",
+        "body": "Interviews and prototypes test what would make the product fail before engineering commits to it."
+      },
+      {
+        "title": "Measure activation and retention from the first release",
+        "body": "The first release ships with the events you need to see whether users reach value and come back."
+      },
+      {
+        "title": "Pass the enterprise security review",
+        "body": "Single sign-on, SCIM, audit logs, tenant isolation and deployment options are planned before the first enterprise prospect asks for them."
+      }
+    ],
+    "offers": [
+      {
+        "title": "Discovery and product strategy",
+        "body": "We interview prospective users, test prototypes and price hypotheses, and write down what the product will not do. The output is a roadmap ordered by the assumptions each release tests.",
+        "questions": [
+          "Who will pay for this, and how much?",
+          "What is the smallest version that tests our riskiest assumption?",
+          "What should we stop building?"
+        ]
+      },
+      {
+        "title": "First release build",
+        "body": "One team of product, design and engineering takes the concept to a minimum viable product (MVP) in production. Onboarding, billing, feature flags and product analytics are part of the build.",
+        "questions": [
+          "What do users do in their first session?",
+          "Which events do we need to track from the first release?",
+          "How do we release to a few customers before everyone?"
+        ]
+      },
+      {
+        "title": "Enterprise readiness",
+        "body": "We add what enterprise buyers check: OIDC and SAML single sign-on, SCIM provisioning, role-based access, audit logs, tenant isolation and, where buyers need it, a self-hosted or air-gapped deployment. We collect the evidence a SOC 2 audit will ask for as the work happens.",
+        "questions": [
+          "What will the customer's security team ask us?",
+          "Do we need a self-hosted version?",
+          "How do we keep one tenant's data apart from another's?"
+        ]
+      },
+      {
+        "title": "AI features with an evaluation set",
+        "body": "When a product adds an AI feature, we define what a correct result looks like and what each request costs at expected usage before we build it. Model changes are tested against that evaluation set before release.",
+        "questions": [
+          "Does this feature need a model at all?",
+          "What will each AI request cost us at our expected usage?",
+          "How do we know a model update did not make the feature worse?"
+        ]
+      }
+    ],
+    "products": [],
+    "productNote": "",
+    "scenario": {
+      "label": "An illustration",
+      "heading": "A venture moves from prototype to its first enterprise trial.",
+      "moments": [
+        {
+          "when": "Weeks 1 to 2",
+          "what": "Interviews with prospective users expose the riskiest assumption: that operations staff will upload files by hand every week."
+        },
+        {
+          "when": "Weeks 3 to 4",
+          "what": "A clickable prototype tests the upload step with the same users, and they skip it. The team replaces it with a scheduled connector before writing production code."
+        },
+        {
+          "when": "Weeks 5 to 10",
+          "what": "The first release reaches a small group of users behind feature flags. Activation and retention events are tracked from the first session."
+        },
+        {
+          "when": "After the first release",
+          "what": "The first enterprise prospect sends a security questionnaire. Single sign-on, SCIM and the audit log are already in the plan, so each answer names a release date."
+        }
+      ],
+      "close": "The team plans the next quarter from usage data and the questionnaire, and the original feature list becomes one input among several."
+    },
+    "start": "The proof-to-production pilot fits best. Over 6 to 10 weeks, milestone priced, a first release reaches production with real users, monitoring, a runbook and skills transfer. Success criteria and exit terms are agreed before work starts.",
+    "technologies": [
+      "Figma",
+      "TypeScript",
+      "Next.js",
+      "React Native",
+      "Python",
+      "PostgreSQL",
+      "Stripe",
+      "Amplitude",
+      "LaunchDarkly",
+      "Kubernetes",
+      "Terraform",
+      "Anthropic Claude"
+    ],
+    "faqs": [
+      {
+        "q": "Who do you build products for?",
+        "a": "Three groups: startups taking a validated idea to market, corporate teams launching a venture outside their core systems, and product companies preparing to sell to larger customers. The method changes with the stage. The habit of testing assumptions first stays the same."
+      },
+      {
+        "q": "How quickly can we get to first users?",
+        "a": "The proof-to-production pilot runs 6 to 10 weeks and ends with a release in production. Scope decides most of the time, which is why discovery comes first."
+      },
+      {
+        "q": "Who owns the code?",
+        "a": "We build in your repositories and cloud accounts, to your standards, and skills transfer is a named deliverable. Ownership terms are written into the contract before work starts."
+      },
+      {
+        "q": "Should our product have AI features?",
+        "a": "Only where a feature passes a test your users care about. We define what a correct result looks like and what each request costs before building it. If a rule or a search does the job, we recommend that instead."
+      }
+    ],
+    "relatedProduct": ""
+  }
+]

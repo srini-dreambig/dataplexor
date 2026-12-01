@@ -19,6 +19,18 @@ export default async function AboutPage() {
         crumbs={[{ name: "Home", href: "/" }, { name: "Company" }, { name: "About us" }]}
         title={about.hero.title}
         lead={about.hero.subtitle}
+        aside={
+          about.facts?.length ? (
+            <dl className="grid grid-cols-2 lg:grid-cols-4">
+              {about.facts.map((f, i) => (
+                <div key={f.label} className={`border-rule py-5 lg:px-6 ${i % 2 ? "border-l pl-5" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i ? "lg:border-l" : "lg:pl-0"}`}>
+                  <dt className="text-[14px] font-medium text-muted">{f.label}</dt>
+                  <dd className="mt-1 text-[18px] text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null
+        }
         actions={
           <>
             <Button href="/company/leadership">Meet the leadership</Button>
@@ -29,35 +41,25 @@ export default async function AboutPage() {
         }
       />
 
-      {/* Mission + story */}
+      {/* Origin story */}
       <Section>
         <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 className="display display-2">Why we started Dataplexor</h2>
-            <p className="mt-6 text-[19px] leading-relaxed text-ink">{about.mission}</p>
-          </div>
-          <div className="space-y-5 text-[17px] leading-relaxed text-ink-soft lg:col-span-5 lg:col-start-8 lg:pt-12">
+          <h2 className="display display-2 lg:col-span-5">Why we started Dataplexor</h2>
+          <div className="space-y-5 text-[18px] leading-relaxed text-ink lg:col-span-6 lg:col-start-7 lg:pt-2">
             {about.story.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
         </div>
-        {about.stats?.length ? (
-          <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {about.stats.map((stat) => (
-              <div key={stat.label} className="border-t border-ink pt-5">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="display figures block text-[52px] leading-none">{stat.value}</span>
-                  <span className="mt-4 block text-[15px] leading-relaxed text-ink-soft">
-                    {stat.label}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
       </Section>
+
+      {/* What we believe */}
+      <section className="bg-brand text-white">
+        <div className="mx-auto w-full max-w-[1360px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+          <p className="text-[15px] font-medium text-white/75">What we believe</p>
+          <p className="display display-2 mt-4 max-w-4xl">{about.mission}</p>
+        </div>
+      </section>
 
       {/* Values */}
       <Section tone="ink">

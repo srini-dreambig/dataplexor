@@ -1,0 +1,63 @@
+{
+  "testimonials": [],
+  "entryOffers": [
+    {
+      "name": "Data and AI readiness assessment",
+      "duration": "2 weeks · fixed fee",
+      "body": "A practitioner team maps your data, your AI use cases and the decisions they feed, and finds where a wrong value would cost the most.",
+      "deliverables": [
+        "An inventory of data sources and AI use cases, each with a feasibility score",
+        "A plan ranked by value, with the next quarter priced",
+        "A readout for your executive team"
+      ],
+      "success": "You can name the first three things to fix and what each will cost.",
+      "cta": "Book an assessment"
+    },
+    {
+      "name": "Proof-to-production pilot",
+      "duration": "6 to 10 weeks · priced by milestone",
+      "body": "One use case taken all the way to production in your environment, with the tests, monitoring and runbook to operate it.",
+      "deliverables": [
+        "A working system in your environment",
+        "An evaluation baseline and monitoring tied to release decisions",
+        "Skills transfer, and a plan to scale with its costs"
+      ],
+      "success": "Success criteria and exit terms are agreed in writing before work starts. You can stop at any milestone and keep what has been built.",
+      "cta": "Scope a pilot"
+    },
+    {
+      "name": "Architecture and AI review",
+      "duration": "3 weeks · fixed fee",
+      "body": "An independent review of your data platform or AI portfolio, measured against your own workloads and costs.",
+      "deliverables": [
+        "Findings measured on your systems",
+        "A risk register, with run-cost savings estimated",
+        "A sequenced plan to fix what matters first"
+      ],
+      "success": "You leave with a decision your leadership can act on, whether or not you hire us for the work.",
+      "cta": "Request a review"
+    }
+  ],
+  "deliveryPhases": [
+    {
+      "phase": "Weeks 1 to 2",
+      "title": "Discover and design",
+      "body": "We map your systems, workflows and constraints. The design and the first release are agreed with the people who will run them."
+    },
+    {
+      "phase": "Weeks 3 to 6",
+      "title": "Build in your environment",
+      "body": "A small team ships working software into your cloud from the first sprint, with your engineers alongside and a demo every week."
+    },
+    {
+      "phase": "Weeks 7 to 10",
+      "title": "Go to production",
+      "body": "The system goes live with tests, monitoring and runbooks. Results are measured against the baseline agreed in week two."
+    },
+    {
+      "phase": "Week 11 onward",
+      "title": "Scale and hand over",
+      "body": "What works is extended to more teams. Your people take ownership, and our managed service can take on-call support if you want it."
+    }
+  ]
+}

@@ -90,11 +90,11 @@ export async function saveSettings(settings: Settings): Promise<void> {
 }
 
 export async function getHomeContent(): Promise<HomeContent> {
-  return readDoc<HomeContent>("home", DEFAULT_HOME);
+  return readDoc<HomeContent>("home-2026", DEFAULT_HOME);
 }
 
 export async function saveHomeContent(content: HomeContent): Promise<void> {
-  await writeDoc("home", content);
+  await writeDoc("home-2026", content);
 }
 
 export async function getPosts(): Promise<Post[]> {

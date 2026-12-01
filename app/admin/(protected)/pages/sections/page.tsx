@@ -12,7 +12,7 @@ export default async function AdminSectionsPage() {
         title="Shared sections"
         subtitle="Testimonials, entry offers and the delivery timeline — reused across the home, services and solution pages."
       />
-      <DocumentEditor doc="sections" initial={sections} />
+      <DocumentEditor doc="sections-2026" initial={sections} />
     </>
   );
 }

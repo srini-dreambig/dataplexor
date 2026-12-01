@@ -443,6 +443,12 @@ export async function EngageOptions({ tone = "white" }: { tone?: "white" | "pape
                 </li>
               ))}
             </ul>
+            {offer.success ? (
+              <p className="mt-6 text-[15px] leading-relaxed text-ink">
+                <span className="font-medium">How we judge success: </span>
+                {offer.success}
+              </p>
+            ) : null}
             <div className="mt-auto pt-8">
               <Button href="/company/contact" variant="secondary" size="sm">
                 {offer.cta}

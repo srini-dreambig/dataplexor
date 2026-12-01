@@ -2,26 +2,36 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getHomeContent, getPosts, getSettings } from "@/lib/content";
 import { getIndustries, getProducts, getSolutions } from "@/lib/sitecontent";
-import {
-  Arrow,
-  ArrowBox,
-  Button,
-  Container,
-  Section,
-  SectionHead,
-  TextLink,
-} from "@/components/ui";
-import { Motif, MOTIF_ORDER } from "@/components/Motif";
+import { Arrow, Button, Container, Section, SectionHead, TextLink } from "@/components/ui";
 import { photoFor } from "@/lib/photos";
-import { STORY_STEPS } from "@/lib/story";
-import { HeroBackdrop, CellGrid, CtaBanner, InsightCard, LinkRows, ProductGrid } from "@/components/sections";
+import { HOME_FAQS, PATH, PILLARS, PROOF, SHIFT } from "@/lib/story";
+import { HeroBackdrop, CtaBanner, FaqSection, InsightCard } from "@/components/sections";
+import { ProductMark } from "@/components/ProductLogo";
+import type { Product } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Dataplexor — Data & Analytics, AI and Agentic AI" },
+  title: { absolute: "Dataplexor — Production AI on data you can prove" },
   description:
-    "Dataplexor builds the data platforms, AI systems and software products that enterprises run in production, and advises on how to get there.",
+    "Dataplexor builds the data foundations, software and governed AI that enterprises run in production, so every number, answer and automated action can be traced and trusted.",
   alternates: { canonical: "/" },
 };
+
+function ProductChip({ product }: { product: Product }) {
+  return (
+    <Link
+      href={`/products/${product.slug}`}
+      className="group flex items-center gap-3 border-t border-rule py-3"
+    >
+      <ProductMark slug={product.slug} name={product.name} size="sm" />
+      <span className="min-w-0">
+        <span className="block text-[16px] font-medium text-ink group-hover:text-brand">
+          {product.name}
+        </span>
+        <span className="block text-[14px] text-muted">{product.tag}</span>
+      </span>
+    </Link>
+  );
+}
 
 export default async function HomePage() {
   const [home, settings, allPosts, solutions, products, industries] = await Promise.all([
@@ -34,21 +44,17 @@ export default async function HomePage() {
   ]);
   const posts = allPosts.slice(0, 3);
   const photo = photoFor("/");
-
-  const glance = [
-    { label: "Solutions", count: solutions.length, href: `/solutions/${solutions[0]?.slug ?? ""}` },
-    { label: "Products", count: products.length, href: "/products" },
-    { label: "Industries", count: industries.length, href: "/industries" },
-    { label: "Insights", count: allPosts.length, href: "/insights" },
-  ].map(({ label, href }) => ({ label, href }));
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const pick = (slugs: string[]) =>
+    slugs.map((s) => bySlug.get(s)).filter((p): p is Product => Boolean(p));
 
   return (
     <>
-      {/* Hero: the image is the whole background */}
+      {/* 1. The promise */}
       <section className="relative isolate bg-ink text-white">
         <HeroBackdrop photo={photo} />
-        <Container className="flex flex-col justify-center py-20 lg:min-h-[680px] lg:py-28">
-          <div className="max-w-[52rem]">
+        <Container className="flex flex-col justify-center py-20 lg:min-h-[640px] lg:py-28">
+          <div className="max-w-[50rem]">
             <h1 className="display display-1">{home.hero.title}</h1>
             <p className="mt-8 max-w-[42rem] text-[19px] leading-[1.6] text-white/85 lg:text-[21px]">
               {home.hero.subtitle}
@@ -65,43 +71,15 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Quick links */}
-      <section className="border-b border-rule bg-white">
-        <Container>
-          <ul className="grid grid-cols-2 lg:grid-cols-4">
-            {glance.map((row, i) => (
-              <li
-                key={row.label}
-                className={`border-rule ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i ? "lg:border-l" : ""}`}
-              >
-                <Link
-                  href={row.href}
-                  className="group flex min-h-[64px] items-center justify-between gap-4 px-5 py-5 lg:px-8"
-                >
-                  <span className="text-[18px] tracking-[-0.01em] text-ink group-hover:text-brand">
-                    {row.label}
-                  </span>
-                  <Arrow className="h-4 w-4 text-ink transition-transform duration-150 group-hover:translate-x-1" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* In focus strip */}
       {settings.announcement ? (
-        <section className="bg-white">
+        <section className="border-b border-rule bg-white">
           <Container>
             <Link
               href={settings.announcementHref || "/insights"}
-              className="group flex flex-wrap items-center gap-x-8 gap-y-2 py-6"
+              className="group flex flex-wrap items-center gap-x-6 gap-y-1 py-5"
             >
-              <span className="flex items-center gap-3.5 text-[13px] font-medium uppercase tracking-[0.09em] text-ink">
-                <span className="h-2 w-2 bg-brand" aria-hidden />
-                In focus
-              </span>
-              <span className="flex-1 text-[17px] text-ink group-hover:text-brand">
+              <span className="text-[14px] font-medium text-brand">In focus</span>
+              <span className="flex-1 text-[16px] text-ink group-hover:text-brand">
                 {settings.announcement}
               </span>
               <Arrow className="h-4 w-4 text-brand transition-transform duration-150 group-hover:translate-x-1" />
@@ -110,134 +88,150 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* The story */}
+      {/* 2. The shift */}
+      <Section>
+        <h2 className="display display-2 max-w-4xl">{SHIFT.heading}</h2>
+        <div className="mt-10 grid border-t border-ink md:grid-cols-2">
+          {[SHIFT.before, SHIFT.after].map((side, i) => (
+            <div
+              key={side.label}
+              className={`py-8 md:py-10 ${i ? "border-t border-rule md:border-l md:border-t-0 md:pl-10" : "md:pr-10"}`}
+            >
+              <p className={`text-[15px] font-medium ${i ? "text-brand" : "text-muted"}`}>
+                {side.label}
+              </p>
+              <p className={`mt-3 text-[20px] leading-[1.5] ${i ? "text-ink" : "text-ink-soft"}`}>
+                {side.body}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="display display-3 mt-10 max-w-4xl border-t border-rule pt-10">{SHIFT.close}</p>
+      </Section>
+
+      {/* 3. What good looks like */}
       <Section tone="white">
         <SectionHead
-          title="From data you can trust to decisions you can defend"
-          lead="Most enterprises have plenty of data and few decisions they would defend in front of an auditor. Closing that gap takes five steps, in this order. The rest of this site follows them."
+          title="What good looks like"
+          lead="Three properties of a data and AI estate that can be trusted with automation. Each is delivered by software you can run and work we can do with you."
         />
-        <ol className="mt-10 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-5">
-          {STORY_STEPS.map((step, i) => (
-            <li key={step.title} className="flex flex-col border-b border-r border-rule">
-              <Motif name={MOTIF_ORDER[i]} className="hidden aspect-square w-full sm:block" />
-              <div className="flex flex-1 flex-col p-6">
-                <p className="figures text-[13px] font-medium uppercase tracking-[0.09em] text-brand">
-                  Step {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="display mt-4 text-[24px] leading-[1.15]">{step.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{step.body}</p>
-                <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1.5 pt-6">
-                  {step.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-[14px] font-medium text-ink underline decoration-rule decoration-1 underline-offset-4 hover:text-brand hover:decoration-brand"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+        <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-3">
+          {PILLARS.map((pillar, i) => (
+            <article key={pillar.title} className="flex flex-col border-t-2 border-ink pt-6">
+              <p className="figures text-[14px] font-medium text-brand">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="display display-3 mt-3">{pillar.title}</h3>
+              <p className="mt-4 text-[16.5px] leading-relaxed text-ink-soft">{pillar.body}</p>
+              <div className="mt-6">
+                {pick(pillar.products).map((p) => (
+                  <ProductChip key={p.slug} product={p} />
+                ))}
+              </div>
+              {pillar.practice ? (
+                <div className="mt-auto border-t border-rule pt-4">
+                  <TextLink href={pillar.practice.href}>{pillar.practice.label} practice</TextLink>
+                </div>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* 4. How we get you there */}
+      <Section tone="ink">
+        <SectionHead
+          dark
+          title="How we get you there"
+          lead="Consulting removes the one-off obstacles: strategy, architecture, migration. Software removes the ones that come back every day. Both sit on one path."
+        />
+        <ol className="mt-10 grid border-l border-t border-white/18 md:grid-cols-2 xl:grid-cols-4">
+          {PATH.map((stage) => (
+            <li key={stage.step} className="flex flex-col border-b border-r border-white/18 p-7">
+              <p className="text-[14px] font-medium text-[var(--color-brand-light)]">{stage.step}</p>
+              <h3 className="display mt-3 text-[24px] leading-[1.2]">{stage.title}</h3>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-white/75">{stage.body}</p>
+              <div className="mt-auto space-y-2 pt-6 text-[14.5px]">
+                <Link href={stage.service.href} className="block text-white underline-offset-4 hover:underline">
+                  {stage.service.label}
+                </Link>
+                {pick(stage.products).length ? (
+                  <p className="text-white/60">
+                    With{" "}
+                    {pick(stage.products).map((p, i, all) => (
+                      <span key={p.slug}>
+                        <Link href={`/products/${p.slug}`} className="text-white/85 underline-offset-4 hover:underline">
+                          {p.name}
+                        </Link>
+                        {i < all.length - 1 ? ", " : ""}
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}
         </ol>
       </Section>
 
-      {/* Solutions */}
+      {/* 5. Proof you can check */}
       <Section>
         <SectionHead
-          title="Five practices, one accountable team"
-          lead="The five steps are carried out by five practices, from the data foundation to the applications and agents built on top of it. Each is led by someone who still does the work."
+          title="Check our work before you talk to us"
+          lead="We are a young firm, so we do not ask you to take our word for anything. Everything below can be read, run or priced before a first call."
         />
-        <div className="mt-10">
-          <LinkRows
-            items={solutions.map((s) => ({
-              href: `/solutions/${s.slug}`,
-              title: s.name,
-              body: s.intro,
-            }))}
-          />
-        </div>
-      </Section>
-
-      {/* Products */}
-      <Section tone="sand">
-        <SectionHead
-          title="Software we build and stand behind"
-          lead="Where the same problem kept turning up in client work, we built a product for it. Each is sold on its own and works with the stack you already run."
-          action={<TextLink href="/products">All products</TextLink>}
-        />
-        <div className="mt-10">
-          <ProductGrid products={products} />
-        </div>
-      </Section>
-
-      {/* Why Dataplexor */}
-      <Section tone="ink">
-        <SectionHead
-          dark
-          title={home.advantage.title}
-          lead={home.advantage.intro}
-        />
-        <div className="mt-10">
-          <CellGrid items={home.advantage.items} columns={4} dark />
-        </div>
-        {home.stats.length ? (
-          <dl className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {home.stats.map((stat) => (
-              <div key={stat.label} className="border-t border-white/30 pt-5">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="display figures block text-[52px] leading-none">
-                    {stat.value}
-                  </span>
-                  <span className="mt-4 block text-[15px] leading-relaxed text-white/65">
-                    {stat.label}
-                  </span>
-                </dd>
+        <ul className="mt-10 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
+          {PROOF.map((item) => (
+            <li key={item.title} className="flex flex-col border-b border-r border-rule p-7">
+              <h3 className="text-[19px] font-medium tracking-[-0.012em]">{item.title}</h3>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{item.body}</p>
+              <div className="mt-auto pt-6">
+                <TextLink href={item.href}>{item.link}</TextLink>
               </div>
-            ))}
-          </dl>
-        ) : null}
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      {/* Industries */}
-      <Section>
-        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="display display-2">Sectors we work in</h2>
-            <p className="mt-6 text-[17px] leading-relaxed text-ink-soft">
-              The regulators, the data and the constraints differ in each. We work
-              where our people have spent their careers.
-            </p>
-            <div className="mt-8">
-              <TextLink href="/industries">All industries</TextLink>
-            </div>
+      {/* 6. Where we work */}
+      <Section tone="white">
+        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-2">
+          <div>
+            <h2 className="display display-3 border-b border-rule pb-5">Industries</h2>
+            <ul>
+              {industries.map((i) => (
+                <li key={i.slug} className="border-b border-rule">
+                  <Link href={`/industries/${i.slug}`} className="group block py-4">
+                    <span className="block text-[18px] font-medium tracking-[-0.01em] text-ink group-hover:text-brand">
+                      {i.name}
+                    </span>
+                    <span className="mt-1 block text-[15px] text-ink-soft">{i.headline}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid content-start border-t border-rule sm:grid-cols-2 sm:gap-x-10 lg:col-span-7 lg:col-start-6">
-            {industries.map((industry) => (
-              <li key={industry.slug} className="border-b border-rule">
-                <Link
-                  href={`/industries/${industry.slug}`}
-                  className="group flex items-center justify-between gap-5 py-5"
-                >
-                  <span className="text-[19px] leading-snug tracking-[-0.012em] text-ink group-hover:text-brand">
-                    {industry.name}
-                  </span>
-                  <ArrowBox size="sm" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h2 className="display display-3 border-b border-rule pb-5">Practices</h2>
+            <ul>
+              {solutions.map((s) => (
+                <li key={s.slug} className="border-b border-rule">
+                  <Link href={`/solutions/${s.slug}`} className="group block py-4">
+                    <span className="block text-[18px] font-medium tracking-[-0.01em] text-ink group-hover:text-brand">
+                      {s.name}
+                    </span>
+                    <span className="mt-1 block text-[15px] text-ink-soft">{s.headline}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
-      {/* Insights */}
+      {/* 7. Point of view */}
       {posts.length ? (
-        <Section tone="white">
+        <Section>
           <SectionHead
-            title="Research and field notes"
+            title="What we are seeing"
             action={<TextLink href="/insights">All insights</TextLink>}
           />
           <div className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-3">
@@ -248,7 +242,16 @@ export default async function HomePage() {
         </Section>
       ) : null}
 
-      <CtaBanner secondary={{ label: "Ways to start", href: "/services#engage" }} />
+      {/* 8. Objections */}
+      <FaqSection faqs={HOME_FAQS} tone="white" />
+
+      {/* 9. The ask */}
+      <CtaBanner
+        title="Show us where a wrong number would hurt most"
+        body="Book a 30-minute review with a practitioner. You leave with a view of where trust breaks in your data and the first thing to fix."
+        ctaLabel="Book a 30-minute review"
+        secondary={{ label: "See the ways to start", href: "/services#engage" }}
+      />
     </>
   );
 }

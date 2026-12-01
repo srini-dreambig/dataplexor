@@ -12,7 +12,7 @@ export default async function AdminIndustriesPage() {
         title="Industries"
         subtitle="Every industry page — hero copy, challenges, burning use cases, outcomes and FAQs. Changes go live on save."
       />
-      <CollectionEditor doc="industries" itemNoun="industry" initial={industries} />
+      <CollectionEditor doc="industries-2026" itemNoun="industry" initial={industries} />
     </>
   );
 }
