@@ -42,7 +42,7 @@ h3 {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -233,3 +233,6 @@ details > summary::-webkit-details-marker {
   color: var(--color-ink);
   margin: 2rem 0;
 }
+
+/* Diagrams break out of the article column; never let that widen the page */
+body { overflow-x: clip; }

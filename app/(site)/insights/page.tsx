@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/content";
 import { Arrow, Section } from "@/components/ui";
 import { CtaBanner, InsightCard, PageHero, PostMeta } from "@/components/sections";
+import { photoFor } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -31,6 +32,14 @@ export default async function InsightsPage() {
             href={`/insights/${lead.slug}`}
             className="group mt-10 grid gap-x-12 gap-y-6 lg:grid-cols-12"
           >
+            <div className="overflow-hidden lg:col-span-12">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={lead.cover || photoFor(`/insights/${lead.slug}`).src}
+                alt={photoFor(`/insights/${lead.slug}`).alt}
+                className="photo aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] lg:aspect-[21/8]"
+              />
+            </div>
             <div className="lg:col-span-7">
               <PostMeta post={lead} />
               <h2 className="display display-2 group-hover:text-brand">{lead.title}</h2>
