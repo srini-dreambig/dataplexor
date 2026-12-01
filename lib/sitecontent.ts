@@ -69,7 +69,7 @@ export async function getSections(): Promise<SectionsContent> {
 }
 
 export async function getAbout(): Promise<AboutContent> {
-  return readDoc<AboutContent>("about-2026", ABOUT);
+  return readDoc<AboutContent>("about-2026b", ABOUT);
 }
 
 export async function getLeadership(): Promise<LeadershipContent> {
@@ -77,7 +77,7 @@ export async function getLeadership(): Promise<LeadershipContent> {
 }
 
 export async function getCareers(): Promise<CareersContent> {
-  return readDoc<CareersContent>("careers", CAREERS);
+  return readDoc<CareersContent>("careers-2026", CAREERS);
 }
 
 /** Documents editable through the generic admin content API. */
@@ -86,7 +86,7 @@ export const EDITABLE_DOCS = {
   "industries-2026": { kind: "array" as const, label: "Industries" },
   "products-2026": { kind: "array" as const, label: "Products" },
   "sections-2026": { kind: "object" as const, label: "Shared sections" },
-  "about-2026": { kind: "object" as const, label: "About page" },
+  "about-2026b": { kind: "object" as const, label: "About page" },
   leadership: { kind: "object" as const, label: "Leadership & team" },
-  careers: { kind: "object" as const, label: "Careers & job postings" },
+  "careers-2026": { kind: "object" as const, label: "Careers & job postings" },
 };

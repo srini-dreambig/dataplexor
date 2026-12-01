@@ -12,7 +12,7 @@ export default async function AdminAboutPage() {
         title="About page"
         subtitle="Mission, story, timeline, offices, values and your responsible-AI and data-handling commitments."
       />
-      <DocumentEditor doc="about-2026" initial={about} />
+      <DocumentEditor doc="about-2026b" initial={about} />
     </>
   );
 }

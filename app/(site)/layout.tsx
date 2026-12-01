@@ -25,7 +25,7 @@ export default async function SiteLayout({
   ]);
   const menus = buildMenus({ products, solutions, industries, sections, careers });
   const base = settings.siteUrl.replace(/\/$/, "");
-  // "One Market Plaza, Suite 3600, San Francisco, CA 94105" -> structured parts
+  // "#255 US Highway 22 E, STE #1, Green Brook, NJ 08812" -> structured parts
   const addr = settings.contact.address.match(/^(.*),\s*([^,]+),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/);
   const orgJsonLd = {
     "@context": "https://schema.org",

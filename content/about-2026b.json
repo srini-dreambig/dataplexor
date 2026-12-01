@@ -19,7 +19,7 @@
   },
   "locations": [
     {
-      "city": "San Francisco",
+      "city": "Green Brook, New Jersey",
       "role": "Headquarters",
       "detail": "Where the founding team builds the products and runs engagements."
     },
@@ -81,7 +81,7 @@
     },
     {
       "label": "Headquarters",
-      "value": "San Francisco"
+      "value": "Green Brook, New Jersey"
     },
     {
       "label": "Software products",
@@ -89,7 +89,7 @@
     },
     {
       "label": "Team locations",
-      "value": "San Francisco, New York, London"
+      "value": "New Jersey, New York, London"
     }
   ]
 }
