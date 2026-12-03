@@ -73,7 +73,7 @@ export async function getAbout(): Promise<AboutContent> {
 }
 
 export async function getLeadership(): Promise<LeadershipContent> {
-  return readDoc<LeadershipContent>("leadership", LEADERSHIP);
+  return readDoc<LeadershipContent>("leadership-2026", LEADERSHIP);
 }
 
 export async function getCareers(): Promise<CareersContent> {
@@ -87,6 +87,6 @@ export const EDITABLE_DOCS = {
   "products-2026": { kind: "array" as const, label: "Products" },
   "sections-2026": { kind: "object" as const, label: "Shared sections" },
   "about-2026b": { kind: "object" as const, label: "About page" },
-  leadership: { kind: "object" as const, label: "Leadership & team" },
+  "leadership-2026": { kind: "object" as const, label: "Leadership & team" },
   "careers-2026": { kind: "object" as const, label: "Careers & job postings" },
 };
