@@ -63,7 +63,10 @@ export default async function CookiesPage() {
         {CATEGORIES.map((c) => (
           <li key={c.id}>
             <strong>{c.name}.</strong> {c.description}
-            {c.id !== "necessary" && !active[c.id] ? " No service in this category is switched on at the moment, so none of these cookies are set." : ""}
+            {c.id === "analytics"
+              ? " We use Vercel Web Analytics and Speed Insights, which count page views and measure page speed without setting cookies. We still load them only if you allow analytics."
+              : ""}
+            {c.id !== "necessary" && !active[c.id] ? " No cookie-setting service in this category is switched on at the moment, so none of the cookies below are set." : ""}
           </li>
         ))}
       </ul>
