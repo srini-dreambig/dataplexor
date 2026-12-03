@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getHomeContent, getPosts, getSettings } from "@/lib/content";
 import { getIndustries, getProducts, getSolutions } from "@/lib/sitecontent";
 import { Arrow, Button, Container, Section, SectionHead, TextLink } from "@/components/ui";
@@ -9,12 +10,13 @@ import { HeroBackdrop, CtaBanner, FaqSection, InsightCard } from "@/components/s
 import { ProductMark } from "@/components/ProductLogo";
 import type { Product } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: { absolute: "Dataplexor — Production AI on data you can prove" },
+export const metadata: Metadata = pageMeta({
+  title: "Dataplexor | Production AI on data you can prove",
   description:
-    "Dataplexor builds the data foundations, software and governed AI that enterprises run in production, so every number, answer and automated action can be traced and trusted.",
-  alternates: { canonical: "/" },
-};
+    "Dataplexor builds the data foundations, software and governed AI that enterprises run in production, so every number, answer and action can be traced.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 function ProductChip({ product }: { product: Product }) {
   return (

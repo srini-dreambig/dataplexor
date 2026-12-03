@@ -12,7 +12,7 @@ export default async function AdminCareersPage() {
         title="Careers & job postings"
         subtitle="Edit the careers hero and benefits, and manage open positions — add a role, set its team, location and application link."
       />
-      <DocumentEditor doc="careers" initial={careers} />
+      <DocumentEditor doc="careers-2026" initial={careers} />
     </>
   );
 }

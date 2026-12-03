@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getPost, getPosts, getSettings } from "@/lib/content";
 import { Markdown } from "@/lib/markdown";
 import { Container, Section } from "@/components/ui";
-import { JsonLd, breadcrumbList } from "@/lib/seo";
+import { JsonLd, breadcrumbList, pageMeta } from "@/lib/seo";
 import { photoFor } from "@/lib/photos";
 import { Breadcrumbs, CtaBanner, InsightCard, PostMeta } from "@/components/sections";
 
@@ -17,18 +17,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
-  return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: `/insights/${post.slug}` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      publishedTime: post.date,
-      authors: [post.author],
-    },
-  };
+  return pageMeta({ title: post.title, description: post.excerpt, path: `/insights/${post.slug}`, image: post.cover || photoFor(`/insights/${post.slug}`).src, article: { publishedTime: post.date, authors: [post.author] } });
 }
 
 export default async function InsightPage({
@@ -55,9 +44,11 @@ export default async function InsightPage({
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
+    image: `${settings.siteUrl}${post.cover || photoFor(`/insights/${post.slug}`).src}`,
     datePublished: post.date,
-    author: { "@type": "Organization", name: post.author },
-    publisher: { "@type": "Organization", name: settings.siteName },
+    dateModified: post.date,
+    author: { "@type": "Organization", name: post.author, url: settings.siteUrl },
+    publisher: { "@id": `${settings.siteUrl.replace(/\/$/, "")}/#organization`, "@type": "Organization", name: settings.siteName },
     mainEntityOfPage: `${settings.siteUrl}/insights/${post.slug}`,
   };
 

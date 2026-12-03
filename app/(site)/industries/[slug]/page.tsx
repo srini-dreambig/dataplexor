@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { photoFor } from "@/lib/photos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getIndustries, getIndustry, getProducts, getSolutions } from "@/lib/sitecontent";
 import { CtaBanner, FaqSection, PageHero } from "@/components/sections";
 import { ScenarioBlock, ShiftBlock } from "@/components/story-blocks";
-import { JsonLd, breadcrumbList } from "@/lib/seo";
+import { JsonLd, breadcrumbList, pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import { ArrowBox, Button, Section, SectionHead, TextLink } from "@/components/ui";
 import { ProductMark } from "@/components/ProductLogo";
@@ -15,12 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const industry = await getIndustry(slug);
   if (!industry) return {};
-  return {
-    title: `${industry.name} — Data & AI`,
-    description: industry.intro,
-    alternates: { canonical: `/industries/${industry.slug}` },
-    openGraph: { title: `${industry.name} | Dataplexor`, description: industry.intro },
-  };
+  return pageMeta({ title: `Data and AI for ${industry.name}`, description: industry.intro, path: `/industries/${industry.slug}`, image: photoFor(`/industries/${industry.slug}`).src });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<Params> }) {

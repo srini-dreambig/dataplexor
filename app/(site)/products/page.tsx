@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getProducts } from "@/lib/sitecontent";
 import { Button, Section, SectionHead } from "@/components/ui";
 import { CellGrid, CtaBanner, PageHero, ProductGrid } from "@/components/sections";
 import Link from "next/link";
 import { ProductMark } from "@/components/ProductLogo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Products",
   description:
-    "Software from Dataplexor for data quality, data contracts, data engineering, decision intelligence, streaming reliability and clinical protocol consistency.",
-  alternates: { canonical: "/products" },
-};
+    "Seven Dataplexor products for data quality, data contracts, agentic data engineering, metrics, conversational BI, streaming reliability and clinical protocols.",
+  path: "/products",
+});
 
 const QUESTION: Record<string, string> = {
   plexusqual: "Can this table be relied on right now?",

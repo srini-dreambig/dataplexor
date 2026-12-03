@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { photoFor } from "@/lib/photos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProducts, getSolution, getSolutions } from "@/lib/sitecontent";
 import { CtaBanner, FaqSection, PageHero, TechList } from "@/components/sections";
 import { ScenarioBlock, ShiftBlock } from "@/components/story-blocks";
-import { JsonLd, breadcrumbList } from "@/lib/seo";
+import { JsonLd, breadcrumbList, pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import { ArrowBox, Button, Section, SectionHead, TextLink } from "@/components/ui";
 import { ProductMark } from "@/components/ProductLogo";
@@ -15,12 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const solution = await getSolution(slug);
   if (!solution) return {};
-  return {
-    title: `${solution.name} Solutions`,
-    description: solution.intro,
-    alternates: { canonical: `/solutions/${solution.slug}` },
-    openGraph: { title: `${solution.name} | Dataplexor`, description: solution.intro },
-  };
+  return pageMeta({ title: `${solution.name} Solutions`, description: solution.intro, path: `/solutions/${solution.slug}`, image: photoFor(`/solutions/${solution.slug}`).src });
 }
 
 export default async function SolutionPage({ params }: { params: Promise<Params> }) {

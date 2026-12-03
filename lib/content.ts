@@ -82,11 +82,11 @@ const DEFAULT_HOME: HomeContent = {
 };
 
 export async function getSettings(): Promise<Settings> {
-  return readDoc<Settings>("settings", DEFAULT_SETTINGS);
+  return readDoc<Settings>("settings-2026", DEFAULT_SETTINGS);
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
-  await writeDoc("settings", settings);
+  await writeDoc("settings-2026", settings);
 }
 
 export async function getHomeContent(): Promise<HomeContent> {

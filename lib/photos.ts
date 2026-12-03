@@ -230,7 +230,28 @@ export const PHOTOS: Record<string, Photo> = {
     "alt": "Colleagues working through a problem at a meeting table",
     "width": 1800,
     "height": 1200
-  }
+  },
+  "legal": {
+    "src": "/photos/render-black-ribs.jpg",
+    "alt": "Abstract render of polished black ribs curving into darkness",
+    "width": 2200,
+    "height": 1237,
+    "render": true
+  },
+  "trust": {
+    "src": "/photos/render-green-disc.jpg",
+    "alt": "Abstract render of a finely ribbed disc on dark green",
+    "width": 2200,
+    "height": 1238,
+    "render": true
+  },
+  "press": {
+    "src": "/photos/render-orange-form.jpg",
+    "alt": "Abstract render of a ribbed orange form floating on deep blue",
+    "width": 2200,
+    "height": 1238,
+    "render": true
+  },
 };
 
 /** Photo for a site path such as `/products/caro`; falls back to the section, then home. */

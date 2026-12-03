@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CellGrid, CheckList, CtaBanner, PageHero } from "@/components/sections";
 import { Button, Section, SectionHead } from "@/components/ui";
 import { getAbout } from "@/lib/sitecontent";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About Us",
   description:
-    "Dataplexor is a data & analytics, AI and agentic AI company. Learn about our mission, values and the way we work.",
-  alternates: { canonical: "/company/about" },
-};
+    "Dataplexor is a data, analytics and AI company. We build the software and systems enterprises run in production, and stay accountable for how they perform.",
+  path: "/company/about",
+});
 
 export default async function AboutPage() {
   const about = await getAbout();

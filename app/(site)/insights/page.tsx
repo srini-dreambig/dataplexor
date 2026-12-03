@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getPosts } from "@/lib/content";
 import { Arrow, Section } from "@/components/ui";
 import { CtaBanner, InsightCard, PageHero, PostMeta } from "@/components/sections";
 import { photoFor } from "@/lib/photos";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Insights",
   description:
-    "Research and field notes from Dataplexor on data platforms, analytics, AI and agentic systems.",
-  alternates: { canonical: "/insights" },
-};
+    "Research and field notes from Dataplexor on data platforms, analytics, AI and agentic systems, written by the people doing the work.",
+  path: "/insights",
+});
 
 export default async function InsightsPage() {
   const posts = await getPosts();

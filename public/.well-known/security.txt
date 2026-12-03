@@ -1,0 +1,6 @@
+Contact: mailto:info@dataplexor.com
+Contact: https://www.dataplexor.com/company/contact?topic=Security%20report
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.dataplexor.com/.well-known/security.txt
+Policy: https://www.dataplexor.com/legal/security

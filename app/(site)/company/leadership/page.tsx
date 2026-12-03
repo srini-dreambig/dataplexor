@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CtaBanner, PageHero } from "@/components/sections";
 import { Section, TextLink } from "@/components/ui";
 import { getLeadership } from "@/lib/sitecontent";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Leadership",
-  description: "Meet the leadership team behind Dataplexor.",
-  alternates: { canonical: "/company/leadership" },
-};
+  description:
+    "Meet the people who lead Dataplexor and the engagements we run for clients.",
+  path: "/company/leadership",
+});
 
 export default async function LeadershipPage() {
   const { hero, leaders } = await getLeadership();

@@ -1,7 +1,7 @@
 import productsSeed from "@/content/products-2026.json";
 import solutionsSeed from "@/content/solutions-2026.json";
 import industriesSeed from "@/content/industries-2026.json";
-import aboutSeed from "@/content/about-2026.json";
+import aboutSeed from "@/content/about-2026b.json";
 
 export type NavItem = {
   label: string;
@@ -112,6 +112,8 @@ export const NAV: NavItem[] = [
       { label: "About us", href: "/company/about", description: "Who we are and how we work" },
       { label: "Leadership", href: "/company/leadership", description: "The people accountable for the work" },
       { label: "Careers", href: "/company/careers", description: "Open roles and how we hire" },
+      { label: "Trust Center", href: "/company/trust", description: "Security, privacy and responsible AI" },
+      { label: "Press and brand", href: "/company/press", description: "Company facts, logos and media contact" },
       { label: "Contact", href: "/company/contact", description: "Start a conversation" },
     ],
   },
@@ -238,6 +240,8 @@ export const FOOTER_LINKS: { heading: string; links: { label: string; href: stri
       { label: "About us", href: "/company/about" },
       { label: "Leadership", href: "/company/leadership" },
       { label: "Careers", href: "/company/careers" },
+      { label: "Trust Center", href: "/company/trust" },
+      { label: "Press and brand", href: "/company/press" },
       { label: "Contact", href: "/company/contact" },
     ],
   },
@@ -387,15 +391,15 @@ export const CAREERS: CareersContent = {
   benefits: [
     { title: "Work on the frontier", body: "Ship production AI and agentic systems most engineers only read about — with the guardrails to do it responsibly." },
     { title: "Practitioners lead", body: "Your managers still write code, run models and sit with clients. Career paths reward craft, not just headcount." },
-    { title: "Flexible by design", body: "Remote-first with hubs in San Francisco, New York and London. Async-friendly, meeting-light." },
+    { title: "Flexible by design", body: "Remote-first with hubs in New Jersey, New York and London. Async-friendly, meeting-light." },
     { title: "Invest in you", body: "Annual learning budget, conference time, and 10% time for research and open source." },
     { title: "Own the upside", body: "Founding-stage equity for every early hire — join now and own a real piece of what we build." },
     { title: "Health, fully covered", body: "Comprehensive medical, dental and vision for you and your dependents, plus generous parental leave." },
   ],
   openings: [
-    { title: "Senior Data Engineer", team: "Platform Engineering", location: "San Francisco / Remote", type: "Full-time", applyHref: "/company/contact" },
+    { title: "Senior Data Engineer", team: "Platform Engineering", location: "Green Brook, NJ / Remote", type: "Full-time", applyHref: "/company/contact" },
     { title: "Machine Learning Engineer", team: "AI Practice", location: "Remote (US/EU)", type: "Full-time", applyHref: "/company/contact" },
-    { title: "Agentic Systems Engineer", team: "Agentic AI Practice", location: "San Francisco", type: "Full-time", applyHref: "/company/contact" },
+    { title: "Agentic Systems Engineer", team: "Agentic AI Practice", location: "Green Brook, NJ", type: "Full-time", applyHref: "/company/contact" },
     { title: "Principal Consultant, Data Strategy", team: "Consulting & Advisory", location: "New York / Remote", type: "Full-time", applyHref: "/company/contact" },
     { title: "Analytics Engineer", team: "PlexusIQ Product", location: "Remote (US)", type: "Full-time", applyHref: "/company/contact" },
     { title: "Engagement Manager", team: "Consulting & Advisory", location: "London", type: "Full-time", applyHref: "/company/contact" },
