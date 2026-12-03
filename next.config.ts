@@ -9,10 +9,13 @@ const nextConfig: NextConfig = {
   // Hero images are already sized and compressed; serve them directly rather
   // than through the image optimiser, which can fail or run out of quota.
   images: { unoptimized: true },
-  // One address for search engines: send the bare domain and the Vercel
-  // default domain to www.dataplexor.com, keeping the path.
+  // One address for search engines. The bare domain always goes to www.
+  // The Vercel default domain is redirected only once www.dataplexor.com
+  // points at Vercel: set REDIRECT_VERCEL_APP=1 in the Vercel project then.
   async redirects() {
-    return ["dataplexor.com", "dataplexor.vercel.app"].map((host) => ({
+    const hosts = ["dataplexor.com"];
+    if (process.env.REDIRECT_VERCEL_APP === "1") hosts.push("dataplexor.vercel.app");
+    return hosts.map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
       destination: "https://www.dataplexor.com/:path*",

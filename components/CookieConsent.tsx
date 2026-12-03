@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { Container } from "@/components/ui";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CATEGORIES,
+  COOKIES,
   CONSENT_COOKIE,
   CONSENT_DAYS,
   CONSENT_VERSION,
@@ -171,6 +174,8 @@ export function CookieConsent() {
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [gpc, setGpc] = useState(false);
+  // The saved choice in force, as opposed to the switches being edited in the dialog
+  const [active, setActive] = useState<Consent | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
@@ -181,6 +186,7 @@ export function CookieConsent() {
     setMarketing(c?.marketing ?? false);
     setBanner(!c);
     setReady(true);
+    setActive(c);
     applyConsent(c);
 
     const open = () => {
@@ -190,7 +196,11 @@ export function CookieConsent() {
       returnFocus.current = document.activeElement as HTMLElement | null;
       setDialog(true);
     };
-    const change = (e: Event) => applyConsent((e as CustomEvent<Consent>).detail);
+    const change = (e: Event) => {
+      const next = (e as CustomEvent<Consent>).detail;
+      setActive(next);
+      applyConsent(next);
+    };
     window.addEventListener(OPEN_EVENT, open);
     window.addEventListener(CHANGE_EVENT, change);
     return () => {
@@ -244,12 +254,18 @@ export function CookieConsent() {
   if (!ready) return null;
 
   const services: Record<string, string> = {
-    analytics: GA_ID ? "Google Analytics" : "",
+    analytics: ["Vercel Web Analytics", "Vercel Speed Insights", GA_ID ? "Google Analytics" : ""].filter(Boolean).join(", "),
     marketing: LINKEDIN_ID ? "LinkedIn Insight Tag" : "",
   };
 
   return (
     <>
+      {active?.analytics ? (
+        <>
+          <Analytics />
+          <SpeedInsights />
+        </>
+      ) : null}
       {banner && !dialog ? (
         <div
           role="region"
@@ -334,6 +350,7 @@ export function CookieConsent() {
                           {services[cat.id] ? `Used by: ${services[cat.id]}` : "No service in this category is switched on at the moment."}
                         </p>
                       ) : null}
+                      <CookieList category={cat.id} />
                       {cat.id === "marketing" && gpc ? (
                         <p className="mt-1.5 text-[13.5px] text-brand">
                           Your browser sends a Global Privacy Control signal, so marketing cookies stay off.
@@ -366,6 +383,41 @@ export function CookieConsent() {
         </div>
       ) : null}
     </>
+  );
+}
+
+/** Expandable list of the cookies and services behind a category. */
+function CookieList({ category }: { category: string }) {
+  const items = COOKIES.filter(
+    (c) =>
+      c.category === category &&
+      (!c.conditional || (c.provider === "Google Analytics" ? GA_ID : c.provider === "LinkedIn" ? LINKEDIN_ID : true)),
+  );
+  const cookieless = category === "analytics";
+  if (!items.length && !cookieless) return null;
+  return (
+    <details className="group mt-2.5">
+      <summary className="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-medium text-brand">
+        <span className="group-open:hidden">Show details</span>
+        <span className="hidden group-open:inline">Hide details</span>
+        <svg viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-open:rotate-180" aria-hidden>
+          <path d="M2 4.25 6 8l4-3.75" stroke="currentColor" strokeWidth="1.6" fill="none" />
+        </svg>
+      </summary>
+      <ul className="mt-3 border-t border-rule">
+        {cookieless ? (
+          <li className="border-b border-rule py-2.5 text-[13.5px] leading-relaxed text-ink-soft">
+            <span className="font-medium text-ink">Vercel Web Analytics and Speed Insights</span> (Vercel). Count page
+            views and measure page speed without cookies or cross-site tracking.
+          </li>
+        ) : null}
+        {items.map((c) => (
+          <li key={c.name} className="border-b border-rule py-2.5 text-[13.5px] leading-relaxed text-ink-soft">
+            <span className="font-mono text-[12.5px] text-ink">{c.name}</span> ({c.provider}, {c.duration}). {c.purpose}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
