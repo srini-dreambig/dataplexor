@@ -96,8 +96,8 @@ export default async function PrivacyPage() {
       <ul>
         <li>
           <strong>Service providers</strong> that process it for us under contract: website hosting
-          (Vercel), our content and message database (Neon), and, only if you allow them, Google
-          Analytics and LinkedIn for measurement.
+          (Vercel), our content and message database (Neon), and, only if you allow them, Vercel
+          Web Analytics, Google Analytics and LinkedIn for measurement.
         </li>
         <li><strong>Professional advisers</strong> such as lawyers and accountants, under confidentiality.</li>
         <li><strong>A buyer or successor</strong> if our business is reorganized, merged or sold.</li>
