@@ -12,7 +12,7 @@ export default async function AdminLeadershipPage() {
         title="Leadership & team"
         subtitle="Add or remove team members, edit roles and bios, and upload a photo for each person."
       />
-      <DocumentEditor doc="leadership" initial={leadership} />
+      <DocumentEditor doc="leadership-2026" initial={leadership} />
     </>
   );
 }

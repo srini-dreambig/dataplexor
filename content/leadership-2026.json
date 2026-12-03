@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "title": "The founding team",
+    "subtitle": "A team built by people with decades in the field. Everyone who leads at Dataplexor still works the craft they lead, on your engagement, not from a corner office."
+  },
+  "leaders": [
+    {
+      "name": "Madhu Reddy",
+      "role": "Co-founder & Chief Executive Officer",
+      "bio": "Two decades in enterprise data and analytics. Madhu founded Dataplexor to close the gap between data strategy and the systems that deliver it.",
+      "photo": "",
+      "linkedin": ""
+    }
+  ]
+}
