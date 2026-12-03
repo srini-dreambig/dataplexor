@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { Container } from "@/components/ui";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 import { FOOTER_LINKS, type Product } from "@/lib/site";
 import type { Settings } from "@/lib/content";
 
@@ -113,20 +114,24 @@ export function Footer({
                 </a>
               </li>
             ))}
+            {[
+              ["Privacy", "/legal/privacy"],
+              ["Terms", "/legal/terms"],
+              ["Cookies", "/legal/cookies"],
+              ["Your Privacy Choices", "/legal/privacy-choices"],
+              ["Accessibility", "/legal/accessibility"],
+              ["Legal", "/legal"],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="underline-offset-4 hover:text-white hover:underline">
+                  {label}
+                </Link>
+              </li>
+            ))}
             <li>
-              <Link href="/legal/privacy" className="underline-offset-4 hover:text-white hover:underline">
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link href="/legal/terms" className="underline-offset-4 hover:text-white hover:underline">
-                Terms
-              </Link>
-            </li>
-            <li>
-              <Link href="/legal/cookies" className="underline-offset-4 hover:text-white hover:underline">
-                Cookies
-              </Link>
+              <CookieSettingsButton className="underline-offset-4 hover:text-white hover:underline">
+                Cookie settings
+              </CookieSettingsButton>
             </li>
           </ul>
         </div>

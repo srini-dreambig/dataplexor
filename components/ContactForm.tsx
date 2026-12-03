@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Arrow } from "@/components/ui";
 
 const TOPICS = [
@@ -10,13 +10,23 @@ const TOPICS = [
   "Products and demos",
   "Services & Consulting",
   "Careers",
-  "Press & Other",
+  "Press & media",
+  "Privacy request",
+  "Security report",
+  "Other",
 ];
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle"
   );
+
+  // Preselect a topic from ?topic=, for links such as the privacy request page
+  const [topic, setTopic] = useState("");
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("topic");
+    if (t && TOPICS.includes(t)) setTopic(t);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,6 +42,7 @@ export function ContactForm() {
       if (!res.ok) throw new Error("failed");
       setStatus("sent");
       form.reset();
+      setTopic("");
     } catch {
       setStatus("error");
     }
@@ -78,7 +89,7 @@ export function ContactForm() {
           <label htmlFor="topic" className="mb-2 block text-[14px] font-medium text-ink">
             Topic *
           </label>
-          <select id="topic" name="topic" required className={`${inputCls} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M2 4.25 6 8l4-3.75%27 stroke=%27%230c0e14%27 stroke-width=%271.7%27 fill=%27none%27/%3E%3C/svg%3E")] bg-[length:12px] bg-[right_16px_center] bg-no-repeat pr-10`} defaultValue="">
+          <select id="topic" name="topic" required value={topic} onChange={(e) => setTopic(e.target.value)} className={`${inputCls} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M2 4.25 6 8l4-3.75%27 stroke=%27%230c0e14%27 stroke-width=%271.7%27 fill=%27none%27/%3E%3C/svg%3E")] bg-[length:12px] bg-[right_16px_center] bg-no-repeat pr-10`}>
             <option value="" disabled>
               Select a topic
             </option>

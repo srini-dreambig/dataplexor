@@ -9,6 +9,7 @@ import {
   getSolutions,
 } from "@/lib/sitecontent";
 import { buildMenus } from "@/lib/menu";
+import { CookieConsent } from "@/components/CookieConsent";
 
 export default async function SiteLayout({
   children,
@@ -117,6 +118,7 @@ export default async function SiteLayout({
         <Header menus={menus} />
         <main className="flex-1">{children}</main>
         <Footer settings={settings} products={products} />
+        <CookieConsent />
       </div>
     </>
   );
