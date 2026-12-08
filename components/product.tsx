@@ -118,6 +118,126 @@ export function ProductIdea({ product }: { product: Product }) {
   );
 }
 
+type Specimen = NonNullable<NonNullable<Product["story"]>["specimen"]>;
+
+/** Splits "label    value" rows into their two parts. */
+function splitRow(text: string) {
+  const m = text.match(/^(\S[^\s]*(?: \S+)?)\s{2,}(.+)$/);
+  return m ? { label: m[1], value: m[2] } : { label: "", value: text };
+}
+
+/**
+ * A light, illustrated reading of the specimen: the request at the top, each
+ * step on a connected path, and the result picked out in a card.
+ */
+function SpecimenFlow({ product, specimen }: { product: Product; specimen: Specimen }) {
+  return (
+    <div className="relative overflow-hidden border border-rule bg-mist">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-70"
+        style={{
+          backgroundImage: "radial-gradient(var(--color-line) 1.2px, transparent 1.2px)",
+          backgroundSize: "18px 18px",
+        }}
+      />
+      <svg
+        aria-hidden
+        viewBox="0 0 200 200"
+        className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 text-brand opacity-[0.12]"
+        fill="none"
+        stroke="currentColor"
+      >
+        <circle cx="100" cy="100" r="40" strokeWidth="10" />
+        <circle cx="100" cy="100" r="70" strokeWidth="2" />
+        <circle cx="100" cy="100" r="95" strokeWidth="1" strokeDasharray="3 6" />
+      </svg>
+      <div className="relative flex items-center gap-3 border-b border-line bg-white/70 px-6 py-4">
+        <ProductMark slug={product.slug} name={product.name} size="sm" />
+        <p className="text-[14.5px] font-medium leading-snug text-ink">{specimen.title}</p>
+      </div>
+      <ol className="relative px-6 py-7">
+        <span aria-hidden className="absolute bottom-10 left-[35px] top-10 w-px bg-brand/25" />
+        {specimen.lines.map((line, i) => {
+          const { label, value } = splitRow(line.text);
+          const failed = /:\s*failed$/i.test(value);
+          const shown = failed ? value.replace(/:\s*failed$/i, "") : value;
+          const node =
+            line.t === "cmd" ? (
+              <span className="relative z-10 mt-1 flex h-6 w-6 items-center justify-center bg-brand text-white">
+                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+                </svg>
+              </span>
+            ) : line.t === "out" ? (
+              <span className="relative z-10 mt-3.5 flex h-6 w-6 items-center justify-center border-2 border-brand bg-white">
+                <span className="h-2 w-2 bg-brand" />
+              </span>
+            ) : (
+              <span className="relative z-10 mt-1.5 flex h-6 w-6 items-center justify-center">
+                <span className="h-2.5 w-2.5 rounded-full border border-brand/50 bg-white" />
+              </span>
+            );
+          let body: React.ReactNode;
+          if (line.t === "cmd") {
+            const parts = value.split(/\s*\|\s*/);
+            body =
+              parts.length > 1 ? (
+                <div className="flex flex-wrap gap-2.5">
+                  {parts.map((part, k) => (
+                    <span
+                      key={part}
+                      className={`inline-flex h-10 items-center px-4 text-[14.5px] font-medium ${
+                        k === 0 ? "bg-brand text-white" : "border border-rule bg-white text-ink"
+                      }`}
+                    >
+                      {part}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p
+                  className={`border border-line bg-white px-4 py-3 text-ink shadow-[0_1px_2px_rgba(12,14,20,0.04)] ${
+                    value.endsWith("?") ? "text-[16.5px] font-medium leading-snug" : "break-words font-mono text-[14px] text-brand-dark"
+                  }`}
+                >
+                  {value.endsWith("?") ? `“${value}”` : value}
+                </p>
+              );
+          } else if (line.t === "out") {
+            body = (
+              <div className="border border-line border-l-2 border-l-brand bg-white px-4 py-3 shadow-[0_1px_2px_rgba(12,14,20,0.04)]">
+                {label ? <p className="text-[12.5px] font-medium uppercase tracking-[0.08em] text-brand">{label}</p> : null}
+                <p className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15.5px] font-medium leading-snug text-ink ${label ? "mt-1" : ""}`}>
+                  {shown}
+                  {failed ? (
+                    <span className="inline-flex items-center bg-[#fdecea] px-2 py-0.5 text-[12.5px] font-medium text-[#b42318]">Failed</span>
+                  ) : null}
+                </p>
+              </div>
+            );
+          } else {
+            body = label ? (
+              <p className="text-[15px] leading-snug">
+                <span className="mr-2 text-[12.5px] font-medium uppercase tracking-[0.08em] text-muted">{label}</span>
+                <span className="text-ink-soft">{value}</span>
+              </p>
+            ) : (
+              <p className="text-[15px] leading-relaxed text-ink-soft">{value}</p>
+            );
+          }
+          return (
+            <li key={i} className="grid grid-cols-[1.5rem_1fr] gap-x-4 py-2">
+              {node}
+              <div className="min-w-0">{body}</div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
 /** 4. How it works, beside a sample of what the product itself says. */
 export function ProductHow({ product }: { product: Product }) {
   const steps = product.story?.steps;
@@ -144,28 +264,7 @@ export function ProductHow({ product }: { product: Product }) {
         ) : null}
         {specimen ? (
           <figure className={`lg:sticky lg:top-32 lg:self-start ${steps?.items.length ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-8"}`}>
-            <div className="bg-ink text-white">
-              <p className="border-b border-white/15 px-6 py-3.5 text-[14px] font-medium text-white/70">
-                {specimen.title}
-              </p>
-              <div className="space-y-3.5 overflow-x-auto px-6 py-7 font-mono text-[14.5px] leading-relaxed">
-                {specimen.lines.map((line, i) => (
-                  <p
-                    key={i}
-                    className={
-                      line.t === "cmd"
-                        ? "text-[var(--color-brand-light)]"
-                        : line.t === "dim"
-                          ? "text-white/60"
-                          : "text-white"
-                    }
-                  >
-                    {line.t === "cmd" ? <span className="mr-3 text-white/40">$</span> : null}
-                    {line.text}
-                  </p>
-                ))}
-              </div>
-            </div>
+            <SpecimenFlow product={product} specimen={specimen} />
             <figcaption className="mt-4 text-[15px] leading-relaxed text-ink-soft">{specimen.caption}</figcaption>
           </figure>
         ) : null}
