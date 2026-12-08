@@ -4,20 +4,28 @@ import { Diagram, type DiagramSpec } from "@/components/Diagram";
 /**
  * Minimal markdown renderer for admin-authored post bodies.
  * Supports: ## / ### headings, paragraphs, unordered (-) and ordered (1.)
- * lists, blockquotes (>), **bold** and *italic* inline marks.
+ * lists, blockquotes (>), **bold**, *italic* and [links](https://...) inline.
  * Renders through React elements only — no raw HTML injection.
  */
 
 function inline(text: string, keyBase: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
-  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  const regex = /(\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let i = 0;
   while ((match = regex.exec(text)) !== null) {
     if (match.index > last) parts.push(text.slice(last, match.index));
     const token = match[0];
-    if (token.startsWith("**")) {
+    const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) {
+      const external = /^https?:/.test(link[2]);
+      parts.push(
+        <a key={`${keyBase}-a${i}`} href={link[2]} {...(external ? { rel: "noopener noreferrer", target: "_blank" } : {})}>
+          {link[1]}
+        </a>,
+      );
+    } else if (token.startsWith("**")) {
       parts.push(<strong key={`${keyBase}-b${i}`}>{token.slice(2, -2)}</strong>);
     } else {
       parts.push(<em key={`${keyBase}-i${i}`}>{token.slice(1, -1)}</em>);

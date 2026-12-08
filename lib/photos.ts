@@ -171,6 +171,48 @@ export const PHOTOS: Record<string, Photo> = {
     "width": 1800,
     "height": 1200
   },
+  "insights-quality-gate-before-the-read": {
+    "src": "/photos/insights-quality-gate-before-the-read.jpg",
+    "alt": "A woman working on a laptop in a server room",
+    "width": 1800,
+    "height": 1202
+  },
+  "insights-partner-data-contracts": {
+    "src": "/photos/insights-partner-data-contracts.jpg",
+    "alt": "A team working together around a table with laptops and tablets, seen from above",
+    "width": 1800,
+    "height": 1201
+  },
+  "insights-ai-agents-production-writes": {
+    "src": "/photos/insights-ai-agents-production-writes.jpg",
+    "alt": "A developer working at a desk with several monitors of code",
+    "width": 1800,
+    "height": 1201
+  },
+  "insights-semantic-layer-one-definition": {
+    "src": "/photos/insights-semantic-layer-one-definition.jpg",
+    "alt": "Printed charts and a notebook beside a laptop",
+    "width": 1800,
+    "height": 1192
+  },
+  "insights-plain-language-questions-databricks": {
+    "src": "/photos/insights-plain-language-questions-databricks.jpg",
+    "alt": "A person using a laptop showing a line chart",
+    "width": 1800,
+    "height": 1201
+  },
+  "insights-silent-stream-stalls": {
+    "src": "/photos/insights-silent-stream-stalls.jpg",
+    "alt": "Fiber optic cables connected to network equipment",
+    "width": 1800,
+    "height": 1198
+  },
+  "insights-protocol-amendments-ich-m11": {
+    "src": "/photos/insights-protocol-amendments-ich-m11.jpg",
+    "alt": "A laboratory scientist in gloves holding sample vials",
+    "width": 1800,
+    "height": 1200
+  },
   "insights-the-agentic-enterprise": {
     "src": "/photos/insights-the-agentic-enterprise.jpg",
     "alt": "A robotic hand reaching toward a human hand",
