@@ -39,3 +39,10 @@ All photographs are from [Pexels](https://www.pexels.com) and used under the Pex
 | `insights-evaluating-llms-in-production.jpg` | https://www.pexels.com/photo/577585/ |
 | `insights-modern-data-platform-blueprint.jpg` | https://www.pexels.com/photo/2582937/ |
 | `insights-consulting-in-the-age-of-ai.jpg` | https://www.pexels.com/photo/3184360/ |
+| `insights-quality-gate-before-the-read.jpg` | https://www.pexels.com/photo/1181354/ |
+| `insights-partner-data-contracts.jpg` | https://www.pexels.com/photo/3182773/ |
+| `insights-ai-agents-production-writes.jpg` | https://www.pexels.com/photo/3861958/ |
+| `insights-semantic-layer-one-definition.jpg` | https://www.pexels.com/photo/669619/ |
+| `insights-plain-language-questions-databricks.jpg` | https://www.pexels.com/photo/3912976/ |
+| `insights-silent-stream-stalls.jpg` | https://www.pexels.com/photo/2881229/ |
+| `insights-protocol-amendments-ich-m11.jpg` | https://www.pexels.com/photo/3735747/ |
