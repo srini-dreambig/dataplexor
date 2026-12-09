@@ -234,5 +234,41 @@ details > summary::-webkit-details-marker {
   margin: 2rem 0;
 }
 
+.prose-dpx ol.numbered {
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  border-top: 1px solid var(--color-rule);
+}
+.prose-dpx ol.numbered > li {
+  counter-increment: step;
+  position: relative;
+  margin: 0;
+  padding: 0.9rem 0 0.9rem 2.75rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.prose-dpx ol.numbered > li::before {
+  content: counter(step, decimal-leading-zero);
+  width: auto;
+  height: auto;
+  background: none;
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  color: var(--color-brand);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+/* Rich article blocks opt out of the prose list styling */
+.prose-dpx .not-prose li {
+  margin: 0;
+  padding-left: 0;
+}
+.prose-dpx .not-prose li::before {
+  content: none;
+}
+
 /* Diagrams break out of the article column; never let that widen the page */
 body { overflow-x: clip; }
