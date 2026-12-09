@@ -27,7 +27,15 @@ export async function PUT(request: Request, { params }: Ctx) {
   if (index === -1) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
-  posts[index] = { slug, ...clean };
+  // Keep fields the editor form does not send (deck, sources, research note).
+  const prev = posts[index];
+  posts[index] = {
+    ...(prev.subtitle ? { subtitle: prev.subtitle } : {}),
+    ...(prev.method ? { method: prev.method } : {}),
+    ...(prev.sources ? { sources: prev.sources } : {}),
+    slug,
+    ...clean,
+  };
   try {
     await savePosts(posts);
   } catch (err) {

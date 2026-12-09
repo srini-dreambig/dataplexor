@@ -41,10 +41,17 @@ export type Post = {
   excerpt: string;
   body: string;
   takeaways?: string[];
+  /** Deck under the title. */
+  subtitle?: string;
+  /** Numbered sources that stats, charts and ^[n] marks cite. */
+  sources?: { title: string; publisher: string; url: string; date?: string }[];
+  /** How the article was researched, shown above the sources. */
+  method?: string;
 };
 
 export function readingTime(body: string): number {
-  return Math.max(2, Math.round(body.split(/\s+/).length / 220));
+  const words = body.replace(/```[\s\S]*?```/g, (m) => m.replace(/"[a-z]+":/g, "")).split(/\s+/).length;
+  return Math.max(2, Math.round(words / 220));
 }
 
 export type ContactMessage = {
@@ -133,6 +140,19 @@ export function sanitizePost(data: Partial<Post>): Omit<Post, "slug"> | null {
     : undefined;
   const authorRole = String(data.authorRole || "").trim();
   const cover = String(data.cover || "").trim();
+  const subtitle = String(data.subtitle || "").trim();
+  const method = String(data.method || "").trim();
+  const sources = Array.isArray(data.sources)
+    ? data.sources
+        .map((s) => ({
+          title: String(s?.title || "").trim(),
+          publisher: String(s?.publisher || "").trim(),
+          url: String(s?.url || "").trim(),
+          ...(s?.date ? { date: String(s.date).trim() } : {}),
+        }))
+        .filter((s) => s.title && /^https?:\/\//.test(s.url))
+        .slice(0, 30)
+    : undefined;
   return {
     title,
     excerpt,
@@ -143,6 +163,9 @@ export function sanitizePost(data: Partial<Post>): Omit<Post, "slug"> | null {
     ...(authorRole ? { authorRole } : {}),
     ...(cover ? { cover } : {}),
     ...(takeaways && takeaways.length ? { takeaways } : {}),
+    ...(subtitle ? { subtitle } : {}),
+    ...(method ? { method } : {}),
+    ...(sources && sources.length ? { sources } : {}),
   };
 }
 
