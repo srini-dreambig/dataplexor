@@ -120,7 +120,8 @@ export function ChartBlock({ spec }: { spec: ChartSpec }) {
             ))}
           </div>
         ) : null}
-        <table className="sr-only">
+        <div className="sr-only">
+        <table>
           <caption>{spec.title}</caption>
           <tbody>
             {spec.data.map((d) => (
@@ -131,6 +132,7 @@ export function ChartBlock({ spec }: { spec: ChartSpec }) {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
       {spec.caption || spec.source ? (
         <p className="border-t border-rule px-5 py-3.5 text-[14px] leading-relaxed text-muted sm:px-7">
@@ -185,7 +187,7 @@ export function CardsBlock({ spec }: { spec: CardsSpec }) {
               <p className="mt-2 text-[16.5px] leading-relaxed text-ink-soft">{c.body}</p>
               {c.stat ? (
                 <p className="mt-4 flex items-baseline gap-3 border-t border-rule pt-4">
-                  <span className="figures font-serif text-[1.9rem] leading-none text-brand">{c.stat.value}</span>
+                  <span className="figures whitespace-nowrap font-serif text-[1.9rem] leading-none text-brand">{c.stat.value}</span>
                   <span className="text-[14.5px] leading-snug text-ink-soft">
                     {c.stat.label}
                     <CiteMark n={c.stat.source} />
